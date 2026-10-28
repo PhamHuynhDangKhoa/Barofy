@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Keyboard } from "react-native";
+import { useRouter } from "expo-router";
 import { useMutation } from "@tanstack/react-query";
 import Toast from "react-native-toast-message";
 import { authService } from "@/services/auth";
@@ -13,6 +14,7 @@ type LoginErrors = {
 };
 
 export function useLogin() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<LoginErrors>({});
@@ -36,6 +38,7 @@ export function useLogin() {
         text1: "Welcome back!",
         text2: `Logged in as ${user.name}`,
       });
+      router.replace("/(tabs)" as any);
     },
     onError: (error) => {
       Toast.show({
