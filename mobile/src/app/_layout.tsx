@@ -5,6 +5,7 @@ import { StatusBar } from "expo-status-bar";
 import { Stack } from "expo-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Toast from "react-native-toast-message";
+import { toastConfig } from "@/components/common/AppToast";
 import { THEME } from "@/constants/theme";
 import { authActions } from "@/store/useAuthStore";
 
@@ -25,7 +26,7 @@ export default function Layout() {
             contentStyle: { backgroundColor: THEME.colors.background },
           }}
         />
-        <Toast />
+        <Toast config={toastConfig} position="top" topOffset={55} />
       </SafeAreaProvider>
     </QueryClientProvider>
   );
