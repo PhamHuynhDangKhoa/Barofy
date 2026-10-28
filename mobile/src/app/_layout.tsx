@@ -5,15 +5,14 @@ import { StatusBar } from "expo-status-bar";
 import { Stack } from "expo-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { THEME } from "@/constants/theme";
-import { useAuthStore } from "@/store/useAuthStore";
+import { authActions } from "@/store/useAuthStore";
 
 export default function Layout() {
   const [queryClient] = useState(() => new QueryClient());
 
-  const initAuth = useAuthStore((state) => state.initAuth);
   useEffect(() => {
-    initAuth();
-  }, [initAuth]);
+    authActions.initAuth();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

@@ -1,6 +1,6 @@
 import { create } from "axios";
 import { API_BASE_URL } from "@/constants/api";
-import { getAccessToken } from "./token";
+import { tokenService } from "./token";
 
 export const api = create({
   baseURL: API_BASE_URL,
@@ -13,7 +13,7 @@ export const api = create({
 
 api.interceptors.request.use(
   async (config) => {
-    const token = await getAccessToken();
+    const token = await tokenService.getAccessToken();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
