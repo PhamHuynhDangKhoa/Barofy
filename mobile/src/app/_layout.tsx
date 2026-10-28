@@ -4,6 +4,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { Stack } from "expo-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import Toast from "react-native-toast-message";
 import { THEME } from "@/constants/theme";
 import { authActions } from "@/store/useAuthStore";
 
@@ -24,6 +25,7 @@ export default function Layout() {
             contentStyle: { backgroundColor: THEME.colors.background },
           }}
         />
+        <Toast />
       </SafeAreaProvider>
     </QueryClientProvider>
   );

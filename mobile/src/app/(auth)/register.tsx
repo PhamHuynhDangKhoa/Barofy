@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   View,
   Text,
@@ -15,19 +15,24 @@ import { THEME } from "@/constants/theme";
 import { BarofyNeonLogo } from "@/components/common/BarofyNeonLogo";
 import { AppInput } from "@/components/common/AppInput";
 import { AppButton } from "@/components/common/AppButton";
+import { useRegister } from "@/hooks/useRegister";
 
 export default function RegisterScreen() {
   const router = useRouter();
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-
-  const handleRegister = () => {
-    Keyboard.dismiss();
-    // TODO: implement logic in here
-  };
+  const {
+    name,
+    setName,
+    email,
+    setEmail,
+    password,
+    setPassword,
+    confirmPassword,
+    setConfirmPassword,
+    errors,
+    isPending,
+    onSubmit,
+  } = useRegister();
 
   return (
     <KeyboardAvoidingView
@@ -69,6 +74,7 @@ export default function RegisterScreen() {
               autoCapitalize="words"
               value={name}
               onChangeText={setName}
+              error={errors.name}
             />
 
             <AppInput
@@ -80,6 +86,7 @@ export default function RegisterScreen() {
               autoCorrect={false}
               value={email}
               onChangeText={setEmail}
+              error={errors.email}
             />
 
             <AppInput
@@ -89,6 +96,7 @@ export default function RegisterScreen() {
               isPassword
               value={password}
               onChangeText={setPassword}
+              error={errors.password}
             />
 
             <AppInput
@@ -98,11 +106,17 @@ export default function RegisterScreen() {
               isPassword
               value={confirmPassword}
               onChangeText={setConfirmPassword}
+              error={errors.confirmPassword}
             />
           </View>
 
           {/* Submit Action Button */}
-          <AppButton title="Create Account" variant="primary" onPress={handleRegister} />
+          <AppButton
+            title="Create Account"
+            variant="primary"
+            loading={isPending}
+            onPress={onSubmit}
+          />
 
           {/* Switch to Login Screen */}
           <View className="mt-8 flex-row items-center justify-center">

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   View,
   Text,
@@ -10,22 +10,16 @@ import {
   TouchableOpacity,
 } from "react-native";
 import { useRouter } from "expo-router";
+import Toast from "react-native-toast-message";
 import { THEME } from "@/constants/theme";
 import { BarofyNeonLogo } from "@/components/common/BarofyNeonLogo";
 import { AppInput } from "@/components/common/AppInput";
 import { AppButton } from "@/components/common/AppButton";
+import { useLogin } from "@/hooks/useLogin";
 
 export default function LoginScreen() {
   const router = useRouter();
-
-  // Form input states
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-
-  const handleLogin = () => {
-    Keyboard.dismiss();
-    // UI placeholder - will integrate with useLogin hook
-  };
+  const { email, setEmail, password, setPassword, errors, isPending, onSubmit } = useLogin();
 
   return (
     <KeyboardAvoidingView
@@ -60,6 +54,7 @@ export default function LoginScreen() {
               autoCorrect={false}
               value={email}
               onChangeText={setEmail}
+              error={errors.email}
             />
 
             <AppInput
@@ -69,11 +64,12 @@ export default function LoginScreen() {
               isPassword
               value={password}
               onChangeText={setPassword}
+              error={errors.password}
             />
           </View>
 
           {/* Submit Action Button */}
-          <AppButton title="Log In" variant="primary" onPress={handleLogin} />
+          <AppButton title="Log In" variant="primary" loading={isPending} onPress={onSubmit} />
 
           {/* Divider */}
           <View className="my-5 flex-row items-center">
@@ -81,27 +77,31 @@ export default function LoginScreen() {
               className="h-[1px] flex-1"
               style={{ backgroundColor: THEME.colors.borderLight }}
             />
-            <Text className="mx-4 text-xs font-semibold uppercase tracking-wider text-text-secondary">
-              or
-            </Text>
+            <Text className="mx-4 flex-shrink-0 text-xs font-semibold text-text-secondary">OR</Text>
             <View
               className="h-[1px] flex-1"
               style={{ backgroundColor: THEME.colors.borderLight }}
             />
           </View>
 
-          {/* Google Login Button (Visual dummy with Spotify neon green theme) */}
+          {/* Google Login Button */}
           <AppButton
             title="Continue with Google"
             variant="outline-primary"
             leftIcon="logo-google"
-            onPress={() => {}}
+            onPress={() => {
+              Toast.show({
+                type: "info",
+                text1: "Google Sign-In",
+                text2: "Google authentication will be done coming soon",
+              });
+            }}
           />
 
           {/* Switch to Register Screen */}
           <View className="mt-6 flex-row items-center justify-center">
             <Text className="text-sm text-text-secondary">{"Don't have an account? "}</Text>
-            <TouchableOpacity onPress={() => router.push("/(auth)/register" as any)}>
+            <TouchableOpacity onPress={() => router.push("/(auth)/register")}>
               <Text className="text-sm font-bold text-primary">Sign up for free</Text>
             </TouchableOpacity>
           </View>
