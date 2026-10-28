@@ -20,11 +20,13 @@ const SIGNATURE_LENGTH = 850;
 interface BarofyNeonLogoProps {
   loop?: boolean;
   loopInterval?: number;
+  scale?: number;
 }
 
 export const BarofyNeonLogo: React.FC<BarofyNeonLogoProps> = ({
   loop = false,
   loopInterval = 7000,
+  scale = 1,
 }) => {
   const cartProgress = useSharedValue(CART_LENGTH);
   const connectorProgress = useSharedValue(CONNECTOR_LENGTH);
@@ -101,8 +103,10 @@ export const BarofyNeonLogo: React.FC<BarofyNeonLogoProps> = ({
     opacity: taglineOpacity.value,
   }));
 
-  const width = 342;
-  const height = 104;
+  const baseWidth = 342;
+  const baseHeight = 104;
+  const width = baseWidth * scale;
+  const height = baseHeight * scale;
 
   return (
     <View className="my-2 items-center justify-center">
