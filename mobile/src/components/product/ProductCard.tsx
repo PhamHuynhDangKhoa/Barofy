@@ -26,7 +26,7 @@ export function ProductCard({
     <TouchableOpacity
       activeOpacity={0.85}
       onPress={onPress}
-      className="mb-3.5 flex-1 overflow-hidden rounded-2xl border border-white/15 bg-surface shadow-sm"
+      className="mb-2.5 flex-1 overflow-hidden rounded-2xl border border-white/15 bg-surface shadow-sm"
     >
       {/* Product Image Box */}
       <View className="bg-card relative aspect-square w-full items-center justify-center overflow-hidden">
@@ -40,8 +40,8 @@ export function ProductCard({
         ) : null}
 
         {/* Category Pill Tag */}
-        <View className="absolute left-2.5 top-2.5 rounded-md border border-white/20 bg-black/60 px-2 py-0.5">
-          <Text className="text-[10px] font-bold uppercase tracking-wider text-white">
+        <View className="absolute left-2 top-2 rounded-md border border-white/20 bg-black/60 px-1.5 py-0.5">
+          <Text className="text-[9px] font-bold uppercase tracking-wider text-white">
             {product.category.name}
           </Text>
         </View>
@@ -50,11 +50,11 @@ export function ProductCard({
         <TouchableOpacity
           activeOpacity={0.7}
           onPress={onWishlistPress}
-          className="absolute right-2.5 top-2.5 h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/50"
+          className="absolute right-2 top-2 h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-black/50"
         >
           <Ionicons
             name={isWishlisted ? "heart" : "heart-outline"}
-            size={16}
+            size={14}
             color={isWishlisted ? "#1DB954" : "#FFFFFF"}
           />
         </TouchableOpacity>
@@ -62,42 +62,42 @@ export function ProductCard({
         {/* Sold Out Overlay */}
         {isOutOfStock ? (
           <View className="absolute inset-0 items-center justify-center bg-black/70">
-            <View className="rounded-full border border-red-500/40 bg-black/90 px-3 py-1">
-              <Text className="text-[11px] font-black tracking-widest text-red-500">SOLD OUT</Text>
+            <View className="rounded-full border border-red-500/40 bg-black/90 px-2.5 py-0.5">
+              <Text className="text-[10px] font-black tracking-widest text-red-500">SOLD OUT</Text>
             </View>
           </View>
         ) : null}
       </View>
 
       {/* Product Details */}
-      <View className="p-3">
+      <View className="p-2.5">
         {/* Name */}
-        <Text numberOfLines={1} className="text-sm font-bold tracking-tight text-white">
+        <Text numberOfLines={1} className="text-xs font-bold tracking-tight text-white">
           {product.name}
         </Text>
 
-        {/* Rating & Reviews (Direct values) */}
-        <View className="mt-1 flex-row items-center gap-1">
-          <Ionicons name="star" size={11} color="#FFC107" />
-          <Text className="text-xs font-semibold text-zinc-300">
+        {/* Rating & Reviews */}
+        <View className="mt-0.5 flex-row items-center gap-1">
+          <Ionicons name="star" size={10} color="#FFC107" />
+          <Text className="text-[11px] font-semibold text-zinc-300">
             {Number(product.averageRating).toFixed(1)}
           </Text>
-          <Text className="text-[11px] text-zinc-500">({product.totalReviews})</Text>
+          <Text className="text-[10px] text-zinc-500">({product.totalReviews})</Text>
         </View>
 
         {/* Price & Quick Add to Cart Button */}
-        <View className="mt-2.5 flex-row items-center justify-between">
-          <Text className="text-base font-extrabold text-primary">{formatVND(product.price)}</Text>
+        <View className="mt-1.5 flex-row items-center justify-between">
+          <Text className="text-sm font-black text-primary">{formatVND(product.price)}</Text>
 
           <TouchableOpacity
             activeOpacity={0.7}
             onPress={onCartPress}
             disabled={isOutOfStock}
-            className={`h-8 w-8 items-center justify-center rounded-full ${
+            className={`h-7 w-7 items-center justify-center rounded-full ${
               isOutOfStock ? "bg-zinc-800 opacity-40" : "bg-primary shadow-sm"
             }`}
           >
-            <Ionicons name="bag-add" size={15} color={isOutOfStock ? "#71717A" : "#000000"} />
+            <Ionicons name="bag-add" size={13} color={isOutOfStock ? "#71717A" : "#000000"} />
           </TouchableOpacity>
         </View>
       </View>

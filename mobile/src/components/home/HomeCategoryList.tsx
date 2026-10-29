@@ -36,7 +36,7 @@ export function HomeCategoryList({
         ) : null}
       </View>
 
-      {/* Horizontal Photo Cards */}
+      {/* Horizontal Square Poster Cards */}
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -45,9 +45,9 @@ export function HomeCategoryList({
         {categories.map((cat) => (
           <TouchableOpacity
             key={cat.id}
-            activeOpacity={0.85}
+            activeOpacity={0.88}
             onPress={() => onCategoryPress?.(cat)}
-            className="bg-card relative h-44 w-32 overflow-hidden rounded-2xl border border-white/15 shadow-md"
+            className="bg-card relative h-36 w-36 overflow-hidden rounded-2xl border border-white/15 shadow-md"
           >
             {/* Category Photo */}
             {cat.imageUrl ? (
@@ -61,15 +61,14 @@ export function HomeCategoryList({
               <View className="h-full w-full bg-surface" />
             )}
 
-            {/* Dark Vignette Overlay */}
-            <View className="absolute inset-0 bg-black/45" />
+            {/* Dark Vignette Overlay for Crisp Readability */}
+            <View className="absolute inset-0 bg-black/40" />
 
-            {/* Bottom Label Box */}
+            {/* Bottom Label Box Inside Frame */}
             <View className="absolute inset-x-0 bottom-0 p-3">
-              <Text numberOfLines={1} className="text-sm font-extrabold tracking-tight text-white">
+              <Text numberOfLines={1} className="text-sm font-black tracking-tight text-white">
                 {cat.name}
               </Text>
-              <Text className="mt-0.5 text-[10px] font-semibold text-primary">View Drops</Text>
             </View>
           </TouchableOpacity>
         ))}
