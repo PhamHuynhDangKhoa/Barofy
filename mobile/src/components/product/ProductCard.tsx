@@ -29,13 +29,15 @@ export function ProductCard({
       className="mb-3.5 flex-1 overflow-hidden rounded-2xl border border-white/15 bg-surface shadow-sm"
     >
       {/* Product Image Box */}
-      <View className="bg-card relative aspect-square w-full">
-        <Image
-          source={{ uri: product.imageUrl }}
-          contentFit="cover"
-          transition={200}
-          className="h-full w-full"
-        />
+      <View className="bg-card relative aspect-square w-full items-center justify-center overflow-hidden">
+        {product.imageUrl ? (
+          <Image
+            source={{ uri: product.imageUrl }}
+            contentFit="contain"
+            transition={200}
+            style={{ width: "100%", height: "100%" }}
+          />
+        ) : null}
 
         {/* Category Pill Tag */}
         <View className="absolute left-2.5 top-2.5 rounded-md border border-white/20 bg-black/60 px-2 py-0.5">
@@ -74,21 +76,13 @@ export function ProductCard({
           {product.name}
         </Text>
 
-        {/* Rating & Reviews */}
+        {/* Rating & Reviews (Direct values) */}
         <View className="mt-1 flex-row items-center gap-1">
-          {product.averageRating > 0 ? (
-            <>
-              <Ionicons name="star" size={11} color="#FFC107" />
-              <Text className="text-xs font-semibold text-zinc-300">
-                {product.averageRating.toFixed(1)}
-              </Text>
-              <Text className="text-[11px] text-zinc-500">({product.totalReviews})</Text>
-            </>
-          ) : (
-            <View className="rounded bg-primary/15 px-1.5 py-0.5">
-              <Text className="text-[10px] font-bold text-primary">NEW</Text>
-            </View>
-          )}
+          <Ionicons name="star" size={11} color="#FFC107" />
+          <Text className="text-xs font-semibold text-zinc-300">
+            {Number(product.averageRating).toFixed(1)}
+          </Text>
+          <Text className="text-[11px] text-zinc-500">({product.totalReviews})</Text>
         </View>
 
         {/* Price & Quick Add to Cart Button */}
