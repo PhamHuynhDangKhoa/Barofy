@@ -5,9 +5,19 @@ import { CategorySummaryResponse } from "@/types/category";
 
 interface HomeCategoryListProps {
   categories: CategorySummaryResponse[];
+  onSeeAllPress?: () => void;
+  onCategoryPress?: (category: CategorySummaryResponse) => void;
 }
 
-export function HomeCategoryList({ categories }: HomeCategoryListProps) {
+export function HomeCategoryList({
+  categories,
+  onSeeAllPress,
+  onCategoryPress,
+}: HomeCategoryListProps) {
+  if (categories.length === 0) {
+    return null;
+  }
+
   return (
     <View className="mt-5">
       {/* Section Title Row */}
@@ -19,9 +29,11 @@ export function HomeCategoryList({ categories }: HomeCategoryListProps) {
           </Text>
         </View>
 
-        <TouchableOpacity activeOpacity={0.7} className="px-2 py-1">
-          <Text className="text-xs font-bold text-primary">See All</Text>
-        </TouchableOpacity>
+        {onSeeAllPress ? (
+          <TouchableOpacity activeOpacity={0.7} onPress={onSeeAllPress} className="px-2 py-1">
+            <Text className="text-xs font-bold text-primary">See All</Text>
+          </TouchableOpacity>
+        ) : null}
       </View>
 
       {/* Horizontal Photo Cards */}
@@ -34,6 +46,7 @@ export function HomeCategoryList({ categories }: HomeCategoryListProps) {
           <TouchableOpacity
             key={cat.id}
             activeOpacity={0.85}
+            onPress={() => onCategoryPress?.(cat)}
             className="bg-card relative h-44 w-32 overflow-hidden rounded-2xl border border-white/15 shadow-md"
           >
             {/* Category Photo */}
@@ -49,7 +62,7 @@ export function HomeCategoryList({ categories }: HomeCategoryListProps) {
             )}
 
             {/* Dark Vignette Overlay */}
-            <View className="absolute inset-0 bg-black/40" />
+            <View className="absolute inset-0 bg-black/45" />
 
             {/* Bottom Label Box */}
             <View className="absolute inset-x-0 bottom-0 p-3">

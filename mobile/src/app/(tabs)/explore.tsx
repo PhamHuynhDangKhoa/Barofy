@@ -23,13 +23,26 @@ export default function ExploreScreen() {
   const [filters, setFilters] = useState<ExploreFilters>(DEFAULT_EXPLORE_FILTERS);
 
   // Fetch data from backend
-  const { data: categories = [] } = useCategories();
+  // Lấy refetch cho cả categories lẫn products
+  const {
+    data: categories = [],
+    isRefetching: isCategoriesRefetching,
+    refetch: refetchCategories,
+  } = useCategories();
+
   const {
     data: products = [],
     isLoading: isProductsLoading,
-    isRefetching,
-    refetch,
+    isRefetching: isProductsRefetching,
+    refetch: refetchProducts,
   } = useProducts();
+
+  const isRefreshing = isCategoriesRefetching || isProductsRefetching;
+
+  const handleRefresh = () => {
+    refetchCategories();
+    refetchProducts();
+  };
 
   // Filter and sort products in memory
   const filteredProducts = useMemo(() => filterProducts(products, filters), [products, filters]);
@@ -101,10 +114,8 @@ export default function ExploreScreen() {
         className="flex-1"
         refreshControl={
           <RefreshControl
-            refreshing={isRefetching}
-            onRefresh={() => {
-              refetch();
-            }}
+            refreshing={isRefreshing}
+            onRefresh={handleRefresh}
             tintColor="#1DB954"
             colors={["#1DB954"]}
           />
