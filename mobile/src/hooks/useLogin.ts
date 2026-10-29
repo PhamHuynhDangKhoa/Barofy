@@ -38,7 +38,7 @@ export function useLogin() {
         text1: "Welcome back!",
         text2: `Logged in as ${user.name}`,
       });
-      router.replace("/(tabs)" as any);
+      router.replace("/(tabs)");
     },
     onError: (error) => {
       Toast.show({

@@ -1,28 +1,24 @@
 import { create } from "zustand";
 import { User } from "@/types/auth";
-import { tokenService } from "@/services/token";
+import { storageService } from "@/services/storage";
 import Toast from "react-native-toast-message";
 
 interface AuthState {
   user: User | null;
-  isAuthenticated: boolean;
-  isInitialized: boolean;
 }
 
 export const useAuthStore = create<AuthState>(() => ({
   user: null,
-  isAuthenticated: false,
-  isInitialized: false,
 }));
 
 async function setAuth(user: User, accessToken: string, refreshToken: string): Promise<void> {
-  await tokenService.setTokens(accessToken, refreshToken);
-  useAuthStore.setState({ user, isAuthenticated: true });
+  await storageService.setAuthSession(accessToken, refreshToken, user);
+  useAuthStore.setState({ user });
 }
 
 async function logout(message?: string): Promise<void> {
-  await tokenService.clearTokens();
-  useAuthStore.setState({ user: null, isAuthenticated: false });
+  await storageService.clearAuth();
+  useAuthStore.setState({ user: null });
 
   if (message) {
     Toast.show({
@@ -34,11 +30,14 @@ async function logout(message?: string): Promise<void> {
 }
 
 async function initAuth(): Promise<void> {
-  const token = await tokenService.getAccessToken();
-  useAuthStore.setState({
-    isAuthenticated: Boolean(token),
-    isInitialized: true,
-  });
+  const token = await storageService.getAccessToken();
+  if (!token) {
+    useAuthStore.setState({ user: null });
+    return;
+  }
+
+  const user = await storageService.getUser();
+  useAuthStore.setState({ user });
 }
 
 export const authActions = {

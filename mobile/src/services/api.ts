@@ -1,7 +1,7 @@
 import { create, InternalAxiosRequestConfig } from "axios";
 import { API_BASE_URL, API_ENDPOINTS } from "@/constants/api";
 import { ERROR_MESSAGES } from "@/constants/error";
-import { tokenService } from "./token";
+import { storageService } from "./storage";
 import { authService } from "./auth";
 import { authActions } from "@/store/useAuthStore";
 import { ApiError } from "@/types/api";
@@ -21,7 +21,7 @@ export const api = create({
 
 api.interceptors.request.use(
   async (config) => {
-    const token = await tokenService.getAccessToken();
+    const token = await storageService.getAccessToken();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -49,7 +49,7 @@ api.interceptors.response.use(
     originalRequest._retry = true;
 
     try {
-      const refreshToken = await tokenService.getRefreshToken();
+      const refreshToken = await storageService.getRefreshToken();
       if (!refreshToken) {
         throw new Error("No refresh token available");
       }
@@ -57,7 +57,7 @@ api.interceptors.response.use(
       const { accessToken, refreshToken: newRefreshToken } = await authService.refresh({
         refreshToken,
       });
-      await tokenService.setTokens(accessToken, newRefreshToken);
+      await storageService.setTokens(accessToken, newRefreshToken);
 
       originalRequest.headers.Authorization = `Bearer ${accessToken}`;
       return api(originalRequest);
