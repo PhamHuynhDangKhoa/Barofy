@@ -3,7 +3,8 @@ import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuthStore, authActions } from "@/store/useAuthStore";
-import { ScreenHeader } from "@/components/common/ScreenHeader";
+import { ScreenHeader, HeaderIconButton } from "@/components/common/ScreenHeader";
+import { BrandFooter } from "@/components/common/BrandFooter";
 import { ProfileCard } from "@/components/profile/ProfileCard";
 import { ProfileMenuItem } from "@/components/profile/ProfileMenuItem";
 
@@ -17,7 +18,17 @@ export default function ProfileScreen() {
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-background">
       {/* Screen Header */}
-      <ScreenHeader title="Profile" subtitle="Account settings & order activity" />
+      <ScreenHeader
+        title="Profile"
+        subtitle="Account settings & order activity"
+        rightElement={
+          <HeaderIconButton
+            icon="notifications-outline"
+            hasBadge={true}
+            accessibilityLabel="Notifications"
+          />
+        }
+      />
 
       <ScrollView
         contentContainerStyle={{ paddingTop: 8, paddingBottom: 48 }}
@@ -70,6 +81,9 @@ export default function ProfileScreen() {
             <Text className="text-base font-bold tracking-wide text-red-500">Log Out</Text>
           </TouchableOpacity>
         ) : null}
+
+        {/* Minimalist Brand Footer */}
+        <BrandFooter />
       </ScrollView>
     </SafeAreaView>
   );

@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { ScreenHeader } from "@/components/common/ScreenHeader";
+import { ScreenHeader, HeaderIconButton } from "@/components/common/ScreenHeader";
 import { ExploreSearchBar } from "@/components/explore/ExploreSearchBar";
 import { CategoryChipList } from "@/components/explore/CategoryChipList";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -111,7 +111,20 @@ export default function ExploreScreen() {
         }
       >
         {/* Screen Header */}
-        <ScreenHeader title="Explore" subtitle="Streetwear collections & latest drops" />
+        <ScreenHeader
+          title="Explore"
+          subtitle="Streetwear collections & latest drops"
+          rightElement={
+            <>
+              <HeaderIconButton icon="heart-outline" accessibilityLabel="Wishlist" />
+              <HeaderIconButton
+                icon="notifications-outline"
+                hasBadge={true}
+                accessibilityLabel="Notifications"
+              />
+            </>
+          }
+        />
 
         {/* Search Input Bar */}
         <View className="px-4">
