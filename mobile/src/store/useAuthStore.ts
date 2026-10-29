@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { User } from "@/types/auth";
 import { tokenService } from "@/services/token";
+import Toast from "react-native-toast-message";
 
 interface AuthState {
   user: User | null;
@@ -19,9 +20,17 @@ async function setAuth(user: User, accessToken: string, refreshToken: string): P
   useAuthStore.setState({ user, isAuthenticated: true });
 }
 
-async function logout(): Promise<void> {
+async function logout(message?: string): Promise<void> {
   await tokenService.clearTokens();
   useAuthStore.setState({ user: null, isAuthenticated: false });
+
+  if (message) {
+    Toast.show({
+      type: "info",
+      text1: "Session Expired",
+      text2: message,
+    });
+  }
 }
 
 async function initAuth(): Promise<void> {

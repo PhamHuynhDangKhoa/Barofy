@@ -1,6 +1,11 @@
 import { ApiError } from "@/types/api";
 
 export const ERROR_MESSAGES: Record<string, string> = {
+  // Auth
+  AUTH_ACCESS_TOKEN_EXPIRED: "Session expired. Please sign in again.",
+  AUTH_INVALID_CREDENTIALS: "Invalid email or password.",
+
+  // Server
   INVALID_INPUT: "Invalid information. Please check again.",
   NETWORK_ERROR: "No internet connection. Please retry.",
   TIMEOUT_ERROR: "Request timed out. Please retry.",

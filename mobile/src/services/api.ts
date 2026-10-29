@@ -1,7 +1,14 @@
-import { create } from "axios";
-import { API_BASE_URL } from "@/constants/api";
+import { create, InternalAxiosRequestConfig } from "axios";
+import { API_BASE_URL, API_ENDPOINTS } from "@/constants/api";
+import { ERROR_MESSAGES } from "@/constants/error";
 import { tokenService } from "./token";
+import { authService } from "./auth";
+import { authActions } from "@/store/useAuthStore";
 import { ApiError } from "@/types/api";
+
+interface RetryConfig extends InternalAxiosRequestConfig {
+  _retry?: boolean;
+}
 
 export const api = create({
   baseURL: API_BASE_URL,
@@ -27,28 +34,38 @@ api.interceptors.request.use(
 
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
-    return Promise.reject(error);
+  async (error: ApiError) => {
+    const originalRequest = error.config as RetryConfig | undefined;
+
+    const isTokenExpired = error.response?.data?.errorCode === "AUTH_ACCESS_TOKEN_EXPIRED";
+    const isRefreshEndpoint = originalRequest?.url?.includes(API_ENDPOINTS.AUTH.REFRESH);
+
+    // Guard Clause: Exit immediately if refresh conditions are not met.
+    if (!originalRequest || !isTokenExpired || originalRequest._retry || isRefreshEndpoint) {
+      return Promise.reject(error);
+    }
+
+    // originalRequest definitely exists
+    originalRequest._retry = true;
+
+    try {
+      const refreshToken = await tokenService.getRefreshToken();
+      if (!refreshToken) {
+        throw new Error("No refresh token available");
+      }
+
+      const { accessToken, refreshToken: newRefreshToken } = await authService.refresh({
+        refreshToken,
+      });
+      await tokenService.setTokens(accessToken, newRefreshToken);
+
+      originalRequest.headers.Authorization = `Bearer ${accessToken}`;
+      return api(originalRequest);
+    } catch {
+      await authActions.logout(ERROR_MESSAGES.AUTH_ACCESS_TOKEN_EXPIRED);
+      return Promise.reject(error);
+    }
   },
 );
-
-if (__DEV__) {
-  api.interceptors.response.use(
-    (response) => response,
-    (error) => {
-      logApiError(error);
-      return Promise.reject(error);
-    },
-  );
-}
-
-function logApiError(error: ApiError) {
-  const method = (error.config?.method?.toUpperCase() ?? "GET").padEnd(6);
-  const status = String(error.response?.status ?? "ERR").padEnd(6);
-  const message = error.response?.data?.message ?? error.message;
-  const errorCode = error.response?.data?.errorCode ? ` [${error.response.data.errorCode}]` : "";
-
-  console.log(`[HTTP ERROR] <-- ${status} ${method} ${error.config?.url} | ${message}${errorCode}`);
-}
 
 export default api;
