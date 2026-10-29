@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -33,59 +33,89 @@ export const PRICE_PRESETS = [
   { id: "over_2m", label: "> 2M", min: 2000000, max: 0 },
 ];
 
+export interface FilterResult {
+  sort: string;
+  minPrice: number;
+  maxPrice: number;
+}
+
 interface ExploreFilterModalProps {
   visible: boolean;
   onClose: () => void;
-  selectedSort: string;
-  onSelectSort: (id: string) => void;
-  minPrice: number;
-  maxPrice: number;
-  onPriceChange: (min: number, max: number) => void;
-  onReset: () => void;
+  initialSort: string;
+  initialMinPrice: number;
+  initialMaxPrice: number;
+  onApply: (result: FilterResult) => void;
+}
+
+// Strip non-numeric characters and convert to integer
+function parseNumberInput(text: string): number {
+  const digitsOnly = text.replace(/[^0-9]/g, "");
+  return digitsOnly ? parseInt(digitsOnly, 10) : 0;
 }
 
 export function ExploreFilterModal({
   visible,
   onClose,
-  selectedSort,
-  onSelectSort,
-  minPrice,
-  maxPrice,
-  onPriceChange,
-  onReset,
+  initialSort,
+  initialMinPrice,
+  initialMaxPrice,
+  onApply,
 }: ExploreFilterModalProps) {
-  const handleMinChange = (text: string) => {
-    const raw = text.replace(/[^0-9]/g, "");
-    const parsed = raw ? parseInt(raw, 10) : 0;
-    onPriceChange(parsed, maxPrice);
+  // Single consolidated draft state inside modal
+  const [draft, setDraft] = useState<FilterResult>({
+    sort: initialSort,
+    minPrice: initialMinPrice,
+    maxPrice: initialMaxPrice,
+  });
+
+  const isPriceInvalid = draft.maxPrice > 0 && draft.minPrice > draft.maxPrice;
+
+  // Sync draft state with parent values right when the modal is shown
+  const handleModalShow = () => {
+    setDraft({
+      sort: initialSort,
+      minPrice: initialMinPrice,
+      maxPrice: initialMaxPrice,
+    });
   };
 
-  const handleMaxChange = (text: string) => {
-    const raw = text.replace(/[^0-9]/g, "");
-    const parsed = raw ? parseInt(raw, 10) : 0;
-    onPriceChange(minPrice, parsed);
+  const handleReset = () => {
+    setDraft({
+      sort: "featured",
+      minPrice: 0,
+      maxPrice: 0,
+    });
+  };
+
+  const handleApply = () => {
+    if (isPriceInvalid) return;
+    Keyboard.dismiss();
+    onApply(draft);
+    onClose();
   };
 
   const getPriceRangeLabel = () => {
-    if (minPrice > 0 && maxPrice > 0) {
-      return `${formatVND(minPrice)} — ${formatVND(maxPrice)}`;
+    if (draft.minPrice > 0 && draft.maxPrice > 0) {
+      return `${formatVND(draft.minPrice)} — ${formatVND(draft.maxPrice)}`;
     }
-    if (minPrice > 0) {
-      return `From ${formatVND(minPrice)}`;
+    if (draft.minPrice > 0) {
+      return `From ${formatVND(draft.minPrice)}`;
     }
-    if (maxPrice > 0) {
-      return `Under ${formatVND(maxPrice)}`;
+    if (draft.maxPrice > 0) {
+      return `Under ${formatVND(draft.maxPrice)}`;
     }
     return "All prices";
   };
 
-  const handleApply = () => {
-    Keyboard.dismiss();
-    onClose();
-  };
-
   return (
-    <Modal visible={visible} transparent={true} animationType="slide" onRequestClose={onClose}>
+    <Modal
+      visible={visible}
+      transparent={true}
+      animationType="slide"
+      onRequestClose={onClose}
+      onShow={handleModalShow}
+    >
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <Pressable onPress={onClose} className="flex-1 justify-end bg-black/60">
           <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}>
@@ -108,7 +138,7 @@ export function ExploreFilterModal({
                   </Text>
                 </View>
 
-                <TouchableOpacity activeOpacity={0.7} onPress={onReset} className="px-2 py-1">
+                <TouchableOpacity activeOpacity={0.7} onPress={handleReset} className="px-2 py-1">
                   <Text className="text-xs font-bold uppercase tracking-wider text-primary">
                     Reset
                   </Text>
@@ -122,20 +152,21 @@ export function ExploreFilterModal({
                 </Text>
                 <View className="flex-row flex-wrap gap-2">
                   {SORT_OPTIONS.map((opt) => {
-                    const isSelected = selectedSort === opt.id;
+                    const isSelected = draft.sort === opt.id;
                     return (
                       <TouchableOpacity
                         key={opt.id}
                         activeOpacity={0.8}
-                        onPress={() => onSelectSort(opt.id)}
-                        className={`rounded-full border px-3.5 py-2 ${
-                          isSelected ? "border-primary bg-primary/15" : "bg-card border-white/15"
-                        }`}
+                        onPress={() => setDraft((prev) => ({ ...prev, sort: opt.id }))}
+                        style={{
+                          backgroundColor: isSelected ? "rgba(29, 185, 84, 0.15)" : "#181818",
+                          borderColor: isSelected ? "#1DB954" : "rgba(255, 255, 255, 0.15)",
+                        }}
+                        className="rounded-full border px-3.5 py-2"
                       >
                         <Text
-                          className={`text-xs ${
-                            isSelected ? "font-bold text-primary" : "font-medium text-zinc-300"
-                          }`}
+                          style={{ color: isSelected ? "#1DB954" : "#D4D4D8" }}
+                          className="text-xs font-semibold"
                         >
                           {opt.label}
                         </Text>
@@ -166,8 +197,10 @@ export function ExploreFilterModal({
                     <View className="mt-1 flex-row items-center justify-between">
                       <TextInput
                         keyboardType="number-pad"
-                        value={minPrice > 0 ? minPrice.toLocaleString("vi-VN") : ""}
-                        onChangeText={handleMinChange}
+                        value={draft.minPrice > 0 ? draft.minPrice.toLocaleString("vi-VN") : ""}
+                        onChangeText={(text) =>
+                          setDraft((prev) => ({ ...prev, minPrice: parseNumberInput(text) }))
+                        }
                         placeholder="0"
                         placeholderTextColor="#52525B"
                         className="flex-1 p-0 text-sm font-bold text-white"
@@ -186,8 +219,10 @@ export function ExploreFilterModal({
                     <View className="mt-1 flex-row items-center justify-between">
                       <TextInput
                         keyboardType="number-pad"
-                        value={maxPrice > 0 ? maxPrice.toLocaleString("vi-VN") : ""}
-                        onChangeText={handleMaxChange}
+                        value={draft.maxPrice > 0 ? draft.maxPrice.toLocaleString("vi-VN") : ""}
+                        onChangeText={(text) =>
+                          setDraft((prev) => ({ ...prev, maxPrice: parseNumberInput(text) }))
+                        }
                         placeholder="No limit"
                         placeholderTextColor="#52525B"
                         className="flex-1 p-0 text-sm font-bold text-white"
@@ -197,23 +232,37 @@ export function ExploreFilterModal({
                   </View>
                 </View>
 
+                {/* Validation Error Message */}
+                {isPriceInvalid ? (
+                  <Text className="mt-2 text-xs font-semibold text-red-400">
+                    - Min price cannot exceed max price
+                  </Text>
+                ) : null}
+
                 {/* Quick Preset Chips */}
                 <View className="mt-3 flex-row flex-wrap gap-2">
                   {PRICE_PRESETS.map((preset) => {
-                    const isActive = minPrice === preset.min && maxPrice === preset.max;
+                    const isActive = draft.minPrice === preset.min && draft.maxPrice === preset.max;
                     return (
                       <TouchableOpacity
                         key={preset.id}
                         activeOpacity={0.7}
-                        onPress={() => onPriceChange(preset.min, preset.max)}
-                        className={`rounded-full border px-3 py-1.5 ${
-                          isActive ? "border-primary bg-primary/20" : "border-white/10 bg-surface"
-                        }`}
+                        onPress={() =>
+                          setDraft((prev) => ({
+                            ...prev,
+                            minPrice: preset.min,
+                            maxPrice: preset.max,
+                          }))
+                        }
+                        style={{
+                          backgroundColor: isActive ? "rgba(29, 185, 84, 0.2)" : "#282828",
+                          borderColor: isActive ? "#1DB954" : "rgba(255, 255, 255, 0.1)",
+                        }}
+                        className="rounded-full border px-3 py-1.5"
                       >
                         <Text
-                          className={`text-xs ${
-                            isActive ? "font-bold text-primary" : "font-medium text-zinc-400"
-                          }`}
+                          style={{ color: isActive ? "#1DB954" : "#A1A1AA" }}
+                          className="text-xs font-medium"
                         >
                           {preset.label}
                         </Text>
@@ -227,10 +276,22 @@ export function ExploreFilterModal({
               <TouchableOpacity
                 activeOpacity={0.85}
                 onPress={handleApply}
-                className="flex-row items-center justify-center gap-2 rounded-full bg-primary py-3.5 shadow-md"
+                disabled={isPriceInvalid}
+                style={{
+                  backgroundColor: isPriceInvalid ? "#27272A" : "#1DB954",
+                  opacity: isPriceInvalid ? 0.5 : 1,
+                }}
+                className="flex-row items-center justify-center gap-2 rounded-full py-3.5 shadow-md"
               >
-                <Ionicons name="checkmark-sharp" size={18} color="#000000" />
-                <Text className="text-base font-extrabold tracking-wide text-black">
+                <Ionicons
+                  name="checkmark-sharp"
+                  size={18}
+                  color={isPriceInvalid ? "#71717A" : "#000000"}
+                />
+                <Text
+                  style={{ color: isPriceInvalid ? "#71717A" : "#000000" }}
+                  className="text-base font-extrabold tracking-wide"
+                >
                   Apply Filters
                 </Text>
               </TouchableOpacity>

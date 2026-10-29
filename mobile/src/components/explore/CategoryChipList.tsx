@@ -36,14 +36,18 @@ export function CategoryChipList({
             key={cat.id}
             activeOpacity={0.8}
             onPress={() => onSelectCategory(cat.id)}
-            className={`rounded-full border px-4 py-2 transition-all ${
-              isSelected ? "border-primary bg-primary shadow-sm" : "border-white/20 bg-surface"
-            }`}
+            style={{
+              backgroundColor: isSelected ? "#1DB954" : "#282828",
+              borderColor: isSelected ? "#1DB954" : "rgba(255, 255, 255, 0.15)",
+            }}
+            className="rounded-full border px-4 py-2"
           >
             <Text
-              className={`text-xs uppercase tracking-wider ${
-                isSelected ? "font-extrabold text-black" : "font-semibold text-white"
-              }`}
+              style={{
+                color: isSelected ? "#000000" : "#FFFFFF",
+                fontWeight: isSelected ? "800" : "600",
+              }}
+              className="text-xs uppercase tracking-wider"
             >
               {cat.name}
             </Text>

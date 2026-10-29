@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import {
   View,
   Text,
@@ -16,13 +16,13 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { ExploreFilterModal } from "@/components/explore/ExploreFilterModal";
 import { useCategories } from "@/hooks/useCategories";
 import { useProducts } from "@/hooks/useProducts";
+import { ExploreFilters, DEFAULT_EXPLORE_FILTERS, filterProducts } from "@/utils/filter";
 
 export default function ExploreScreen() {
   const [isFilterModalVisible, setIsFilterModalVisible] = useState(false);
-  const [selectedSort, setSelectedSort] = useState("featured");
-  const [minPrice, setMinPrice] = useState(0);
-  const [maxPrice, setMaxPrice] = useState(0);
+  const [filters, setFilters] = useState<ExploreFilters>(DEFAULT_EXPLORE_FILTERS);
 
+  // Fetch data from backend
   const { data: categories = [] } = useCategories();
   const {
     data: products = [],
@@ -31,17 +31,66 @@ export default function ExploreScreen() {
     refetch,
   } = useProducts();
 
-  const hasActiveFilter = selectedSort !== "featured" || minPrice > 0 || maxPrice > 0;
+  // Filter and sort products in memory
+  const filteredProducts = useMemo(() => filterProducts(products, filters), [products, filters]);
 
-  const handlePriceChange = (min: number, max: number) => {
-    setMinPrice(min);
-    setMaxPrice(max);
+  const hasActiveFilter =
+    filters.sort !== "featured" || filters.minPrice > 0 || filters.maxPrice > 0;
+
+  const updateFilters = (newValues: Partial<ExploreFilters>) => {
+    setFilters((prev) => ({ ...prev, ...newValues }));
   };
 
-  const handleResetFilters = () => {
-    setSelectedSort("featured");
-    setMinPrice(0);
-    setMaxPrice(0);
+  const renderProductContent = () => {
+    if (isProductsLoading) {
+      return (
+        <View className="items-center justify-center py-20">
+          <ActivityIndicator size="large" color="#1DB954" />
+          <Text className="mt-3 text-xs font-semibold text-zinc-400">
+            Fetching latest streetwear drops...
+          </Text>
+        </View>
+      );
+    }
+    if (products.length === 0) {
+      return (
+        <View className="items-center justify-center px-4 py-20">
+          <Ionicons name="cube-outline" size={48} color="#52525B" />
+          <Text className="mt-3 text-sm font-bold text-zinc-300">No products available</Text>
+          <Text className="mt-1 text-center text-xs text-zinc-500">
+            There are currently no items in stock. Pull down to refresh.
+          </Text>
+        </View>
+      );
+    }
+
+    if (filteredProducts.length === 0) {
+      return (
+        <View className="items-center justify-center px-4 py-16">
+          <Ionicons name="filter-outline" size={44} color="#71717A" />
+          <Text className="mt-3 text-sm font-bold text-zinc-300">No matching products</Text>
+          <Text className="mt-1 text-center text-xs text-zinc-500">
+            Try adjusting your search query, category, or price range.
+          </Text>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={() => setFilters(DEFAULT_EXPLORE_FILTERS)}
+            className="mt-4 rounded-full border border-primary/40 bg-primary/10 px-4 py-2"
+          >
+            <Text className="text-xs font-bold text-primary">Clear All Filters</Text>
+          </TouchableOpacity>
+        </View>
+      );
+    }
+    return (
+      <View className="flex-row flex-wrap px-2.5">
+        {filteredProducts.map((product) => (
+          <View key={product.id} className="w-1/2 px-1.5">
+            <ProductCard product={product} />
+          </View>
+        ))}
+      </View>
+    );
   };
 
   return (
@@ -66,20 +115,24 @@ export default function ExploreScreen() {
 
         {/* Search Input Bar */}
         <View className="px-4">
-          <ExploreSearchBar value="" onChangeText={() => {}} onClear={() => {}} />
+          <ExploreSearchBar
+            value={filters.search}
+            onChangeText={(text) => updateFilters({ search: text })}
+            onClear={() => updateFilters({ search: "" })}
+          />
         </View>
 
         {/* Horizontal Category Chips */}
         <CategoryChipList
           categories={categories}
-          selectedCategoryId="ALL"
-          onSelectCategory={() => {}}
+          selectedCategoryId={filters.categoryId}
+          onSelectCategory={(categoryId) => updateFilters({ categoryId })}
         />
 
         {/* Status Count & Filter / Sort Button */}
         <View className="mb-3 mt-3 flex-row items-center justify-between px-4">
           <Text className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-            {products.length} Items Found
+            {filteredProducts.length} Items Found
           </Text>
 
           <TouchableOpacity
@@ -97,43 +150,18 @@ export default function ExploreScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* 2-Column Product Grid (From API) */}
-        {isProductsLoading ? (
-          <View className="items-center justify-center py-20">
-            <ActivityIndicator size="large" color="#1DB954" />
-            <Text className="mt-3 text-xs font-semibold text-zinc-400">
-              Fetching latest streetwear drops...
-            </Text>
-          </View>
-        ) : products.length === 0 ? (
-          <View className="items-center justify-center px-4 py-20">
-            <Ionicons name="cube-outline" size={48} color="#52525B" />
-            <Text className="mt-3 text-sm font-bold text-zinc-300">No products available</Text>
-            <Text className="mt-1 text-center text-xs text-zinc-500">
-              There are currently no items in stock. Pull down to refresh.
-            </Text>
-          </View>
-        ) : (
-          <View className="flex-row flex-wrap px-2.5">
-            {products.map((product) => (
-              <View key={product.id} className="w-1/2 px-1.5">
-                <ProductCard product={product} />
-              </View>
-            ))}
-          </View>
-        )}
+        {/* 2-Column Product Grid (From API with In-Memory Filter) */}
+        {renderProductContent()}
       </ScrollView>
 
-      {/* Filter & Sort Bottom Sheet Modal */}
+      {/* Filter & Sort Bottom Sheet Modal (Buffered Draft State) */}
       <ExploreFilterModal
         visible={isFilterModalVisible}
         onClose={() => setIsFilterModalVisible(false)}
-        selectedSort={selectedSort}
-        onSelectSort={setSelectedSort}
-        minPrice={minPrice}
-        maxPrice={maxPrice}
-        onPriceChange={handlePriceChange}
-        onReset={handleResetFilters}
+        initialSort={filters.sort}
+        initialMinPrice={filters.minPrice}
+        initialMaxPrice={filters.maxPrice}
+        onApply={(result) => updateFilters(result)}
       />
     </SafeAreaView>
   );
