@@ -9,4 +9,12 @@ export const API_ENDPOINTS = {
     REFRESH: "/auth/refresh",
     LOGOUT: "/auth/logout",
   },
+  CATEGORIES: {
+    LIST: "/categories",
+    DETAIL: (id: string) => `/categories/${id}`,
+  },
+  PRODUCTS: {
+    LIST: "/products",
+    DETAIL: (id: string) => `/products/${id}`,
+  },
 } as const;

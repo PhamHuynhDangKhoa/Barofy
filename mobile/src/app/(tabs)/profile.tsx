@@ -16,11 +16,11 @@ export default function ProfileScreen() {
 
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-background">
-      {/* Centered White Screen Header */}
-      <ScreenHeader title="Profile" />
+      {/* Screen Header */}
+      <ScreenHeader title="Profile" subtitle="Account settings & order activity" />
 
       <ScrollView
-        contentContainerStyle={{ paddingTop: 16, paddingBottom: 48 }}
+        contentContainerStyle={{ paddingTop: 8, paddingBottom: 48 }}
         showsVerticalScrollIndicator={false}
         className="flex-1 px-4"
       >

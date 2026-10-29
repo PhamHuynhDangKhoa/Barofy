@@ -3,12 +3,16 @@ import { View, Text } from "react-native";
 
 interface ScreenHeaderProps {
   title: string;
+  subtitle?: string;
 }
 
-export function ScreenHeader({ title }: ScreenHeaderProps) {
+export function ScreenHeader({ title, subtitle }: ScreenHeaderProps) {
   return (
-    <View className="items-center justify-center border-b border-white/20 px-4 py-4">
-      <Text className="text-center text-2xl font-extrabold tracking-tight text-white">{title}</Text>
+    <View className="px-4 pb-3 pt-2">
+      <Text className="text-2xl font-black tracking-tight text-white">{title}</Text>
+      {subtitle ? (
+        <Text className="mt-0.5 text-xs font-medium text-zinc-400">{subtitle}</Text>
+      ) : null}
     </View>
   );
 }
