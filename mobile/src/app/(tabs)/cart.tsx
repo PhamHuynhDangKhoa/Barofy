@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { View, Text, ScrollView, TouchableOpacity, Alert } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import Toast from "react-native-toast-message";
@@ -8,6 +8,7 @@ import { BrandFooter } from "@/components/common/BrandFooter";
 import { CartItemCard } from "@/components/cart/CartItemCard";
 import { CartSummary } from "@/components/cart/CartSummary";
 import { CartEmptyState } from "@/components/cart/CartEmptyState";
+import { confirm } from "@/store/useConfirmStore";
 import { MOCK_CART } from "@/mocks/cart";
 import { MOCK_PRICING_CONFIG } from "@/mocks/config";
 import { CartItemResponse } from "@/types/cart";
@@ -110,29 +111,23 @@ export default function CartScreen() {
   const handleRemoveSelected = () => {
     if (selectedIds.length === 0) return;
 
-    Alert.alert(
-      "Remove Items",
-      `Are you sure you want to remove ${selectedItems.length} selected ${
+    confirm({
+      title: "Remove Items",
+      message: `Are you sure you want to remove ${selectedItems.length} selected ${
         selectedItems.length === 1 ? "item" : "items"
       } from your bag?`,
-      [
-        { text: "Cancel", style: "cancel" },
-        {
-          text: "Remove",
-          style: "destructive",
-          onPress: () => {
-            const count = selectedItems.length;
-            setItems((prev) => prev.filter((item) => !selectedIds.includes(item.id)));
-            setSelectedIds([]);
-            Toast.show({
-              type: "info",
-              text1: "Removed from Bag",
-              text2: `${count} ${count === 1 ? "item" : "items"} removed`,
-            });
-          },
-        },
-      ],
-    );
+      confirmText: "Remove",
+      onConfirm: () => {
+        const count = selectedItems.length;
+        setItems((prev) => prev.filter((item) => !selectedIds.includes(item.id)));
+        setSelectedIds([]);
+        Toast.show({
+          type: "info",
+          text1: "Removed from Bag",
+          text2: `${count} ${count === 1 ? "item" : "items"} removed`,
+        });
+      },
+    });
   };
 
   const handleCheckout = () => {

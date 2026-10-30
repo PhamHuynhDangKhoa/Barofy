@@ -7,12 +7,20 @@ import { ScreenHeader, HeaderIconButton } from "@/components/common/ScreenHeader
 import { BrandFooter } from "@/components/common/BrandFooter";
 import { ProfileCard } from "@/components/profile/ProfileCard";
 import { ProfileMenuItem } from "@/components/profile/ProfileMenuItem";
+import { confirm } from "@/store/useConfirmStore";
 
 export default function ProfileScreen() {
   const user = useAuthStore((state) => state.user);
 
-  const handleLogout = async () => {
-    await authActions.logout();
+  const handleLogout = () => {
+    confirm({
+      title: "Sign Out",
+      message: "Are you sure you want to sign out of your account?",
+      confirmText: "Sign Out",
+      onConfirm: async () => {
+        await authActions.logout();
+      },
+    });
   };
 
   return (
