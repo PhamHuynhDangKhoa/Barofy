@@ -1,13 +1,13 @@
 import React from "react";
 import { View, Text, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
+import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { ProductSummaryResponse } from "@/types/product";
 import { formatVND } from "@/utils/format";
 
 interface ProductCardProps {
   product: ProductSummaryResponse;
-  onPress?: () => void;
   onWishlistPress?: () => void;
   onCartPress?: () => void;
   isWishlisted?: boolean;
@@ -15,17 +15,17 @@ interface ProductCardProps {
 
 export function ProductCard({
   product,
-  onPress,
   onWishlistPress,
   onCartPress,
   isWishlisted = false,
 }: ProductCardProps) {
+  const router = useRouter();
   const isOutOfStock = product.stock <= 0;
 
   return (
     <TouchableOpacity
       activeOpacity={0.85}
-      onPress={onPress}
+      onPress={() => router.push(`/product/${product.id}`)}
       className="mb-2.5 flex-1 overflow-hidden rounded-2xl border border-white/15 bg-surface shadow-sm"
     >
       {/* Product Image Box */}
@@ -50,28 +50,30 @@ export function ProductCard({
         <TouchableOpacity
           activeOpacity={0.7}
           onPress={onWishlistPress}
-          className="absolute right-2 top-2 h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-black/50"
+          className="absolute right-2 top-2 h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-black/60"
         >
           <Ionicons
             name={isWishlisted ? "heart" : "heart-outline"}
-            size={14}
+            size={13}
             color={isWishlisted ? "#1DB954" : "#FFFFFF"}
           />
         </TouchableOpacity>
 
-        {/* Sold Out Overlay */}
-        {isOutOfStock ? (
+        {/* Out of Stock Overlay */}
+        {isOutOfStock && (
           <View className="absolute inset-0 items-center justify-center bg-black/70">
-            <View className="rounded-full border border-red-500/40 bg-black/90 px-2.5 py-0.5">
-              <Text className="text-[10px] font-black tracking-widest text-red-500">SOLD OUT</Text>
+            <View className="rounded-md border border-red-500/30 bg-red-950/80 px-2 py-0.5">
+              <Text className="text-[10px] font-bold uppercase tracking-widest text-red-400">
+                Sold Out
+              </Text>
             </View>
           </View>
-        ) : null}
+        )}
       </View>
 
-      {/* Product Details */}
+      {/* Product Information */}
       <View className="p-2.5">
-        {/* Name */}
+        {/* Title */}
         <Text numberOfLines={1} className="text-xs font-bold tracking-tight text-white">
           {product.name}
         </Text>
