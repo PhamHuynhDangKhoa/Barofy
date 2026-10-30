@@ -89,7 +89,9 @@ export function ProductCard({
 
         {/* Price & Quick Add to Cart Button */}
         <View className="mt-1.5 flex-row items-center justify-between">
-          <Text className="text-sm font-black text-primary">{formatVND(product.price)}</Text>
+          <Text numberOfLines={1} className="mr-1.5 flex-1 text-sm font-black text-primary">
+            {formatVND(product.price)}
+          </Text>
 
           <TouchableOpacity
             activeOpacity={0.7}

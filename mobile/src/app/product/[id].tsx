@@ -186,8 +186,11 @@ export default function ProductDetailScreen() {
           <Text className="mt-3 text-2xl font-black tracking-tight text-white">{product.name}</Text>
 
           {/* Price & Rating Row */}
-          <View className="mt-3 flex-row items-baseline justify-between">
-            <Text className="text-2xl font-black tracking-tight text-primary">
+          <View className="mt-3 flex-row items-baseline justify-between gap-3">
+            <Text
+              numberOfLines={1}
+              className="flex-1 text-2xl font-black tracking-tight text-primary"
+            >
               {formatVND(product.price)}
             </Text>
 

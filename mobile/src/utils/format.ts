@@ -1,11 +1,12 @@
-/**
- * Formats a number into Vietnamese Dong (VND) currency format.
- * E.g., 450000 -> "450.000 ₫"
- */
-export function formatVND(amount: number | null | undefined): string {
-  if (amount == null || isNaN(amount)) {
-    return "0 ₫";
+export function formatVND(amount: number | string | null | undefined): string {
+  if (amount == null) {
+    return "0\u00A0₫";
   }
 
-  return `${amount.toLocaleString("vi-VN")} ₫`;
+  const num = typeof amount === "number" ? amount : Number(amount);
+  if (isNaN(num)) {
+    return "0\u00A0₫";
+  }
+
+  return `${num.toLocaleString("vi-VN")}\u00A0₫`;
 }
