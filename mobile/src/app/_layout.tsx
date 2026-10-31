@@ -1,10 +1,11 @@
 import "../global.css";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { Stack } from "expo-router";
 import { DarkTheme, ThemeProvider } from "@react-navigation/native";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "@/libs/queryClient";
 import Toast from "react-native-toast-message";
 import { toastConfig } from "@/components/common/AppToast";
 import { AppConfirmModal } from "@/components/common/AppConfirmModal";
@@ -21,8 +22,6 @@ const navDarkTheme = {
 };
 
 export default function Layout() {
-  const [queryClient] = useState(() => new QueryClient());
-
   useEffect(() => {
     authActions.initAuth();
   }, []);
