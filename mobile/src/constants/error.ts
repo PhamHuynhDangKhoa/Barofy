@@ -1,4 +1,5 @@
-import { ApiError } from "@/types/api";
+import { ApiResponse } from "@/types/api";
+import { isAxiosError } from "axios";
 
 export const ERROR_MESSAGES = {
   // Auth
@@ -15,22 +16,38 @@ export const ERROR_MESSAGES = {
 export type ErrorCode = keyof typeof ERROR_MESSAGES;
 
 export function getErrorMessage(error: unknown): string {
-  const apiError = error as ApiError;
-  if (!apiError?.response) {
-    if (apiError?.code === "ECONNABORTED") {
-      return ERROR_MESSAGES.TIMEOUT_ERROR;
+  // 1. Error by Axios
+  if (isAxiosError<ApiResponse>(error)) {
+    // No response from server
+    if (!error.response) {
+      if (error.code === "ECONNABORTED") {
+        return ERROR_MESSAGES.TIMEOUT_ERROR;
+      }
+      if (error.code === "ERR_NETWORK" || error.message?.includes("Network Error")) {
+        return ERROR_MESSAGES.NETWORK_ERROR;
+      }
+      return ERROR_MESSAGES.INTERNAL_SERVER_ERROR;
     }
-    if (apiError?.code === "ERR_NETWORK") {
-      return ERROR_MESSAGES.NETWORK_ERROR;
+
+    // Have response from server
+    const { errorCode, message: backendMessage } = error.response.data ?? {};
+
+    if (errorCode && errorCode in ERROR_MESSAGES) {
+      return ERROR_MESSAGES[errorCode as ErrorCode];
     }
-    return ERROR_MESSAGES.INTERNAL_SERVER_ERROR;
+
+    return backendMessage || ERROR_MESSAGES.INTERNAL_SERVER_ERROR;
   }
 
-  const { errorCode, message } = apiError.response.data || {};
-
-  if (errorCode && errorCode in ERROR_MESSAGES) {
-    return ERROR_MESSAGES[errorCode as ErrorCode];
+  // 2. Error by JS
+  if (error instanceof Error) {
+    return error.message || ERROR_MESSAGES.INTERNAL_SERVER_ERROR;
   }
 
-  return message || ERROR_MESSAGES.INTERNAL_SERVER_ERROR;
+  // 3. Error is string
+  if (typeof error === "string") {
+    return error;
+  }
+
+  return ERROR_MESSAGES.INTERNAL_SERVER_ERROR;
 }

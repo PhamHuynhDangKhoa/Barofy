@@ -1,10 +1,9 @@
-import { create, InternalAxiosRequestConfig } from "axios";
 import { API_BASE_URL, API_ENDPOINTS } from "@/constants/api";
-import { ERROR_MESSAGES } from "@/constants/error";
-import { storageService } from "./storage";
+import { authActions, useAuthStore } from "@/store/useAuthStore";
+import { create, InternalAxiosRequestConfig, isAxiosError } from "axios";
 import { authService } from "./auth";
-import { authActions } from "@/store/useAuthStore";
-import { ApiError } from "@/types/api";
+import { ApiResponse } from "@/types/api";
+import { ERROR_MESSAGES } from "@/constants/error";
 
 interface RetryConfig extends InternalAxiosRequestConfig {
   _retry?: boolean;
@@ -19,50 +18,87 @@ export const api = create({
   },
 });
 
+let refreshPromise: Promise<string> | null = null;
+
+async function handleRefreshToken(): Promise<string> {
+  try {
+    const refreshToken = useAuthStore.getState().refreshToken;
+    if (!refreshToken) {
+      // this error is trigger for catch
+      throw new Error(ERROR_MESSAGES.AUTH_ACCESS_TOKEN_EXPIRED);
+    }
+
+    const { accessToken, refreshToken: newRefreshToken } = await authService.refresh({
+      refreshToken,
+    });
+
+    // Update tokens in both SecureStore and Zustand RAM
+    await authActions.setTokens(accessToken, newRefreshToken);
+    return accessToken;
+  } catch (error) {
+    await authActions.logout();
+    throw error;
+  } finally {
+    refreshPromise = null;
+  }
+}
+
+// Request Interceptor
 api.interceptors.request.use(
-  async (config) => {
-    const token = await storageService.getAccessToken();
+  (config) => {
+    const token = useAuthStore.getState().accessToken;
+
     if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+      if (config.headers?.set) {
+        config.headers.set("Authorization", `Bearer ${token}`);
+      } else {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
     }
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  },
+  (error: unknown) => Promise.reject(error),
 );
 
+// Response Interceptor
 api.interceptors.response.use(
   (response) => response,
-  async (error: ApiError) => {
-    const originalRequest = error.config as RetryConfig | undefined;
+  async (error: unknown) => {
+    // 1. Guard check: only process Axios errors
+    if (!isAxiosError<ApiResponse>(error)) {
+      return Promise.reject(error);
+    }
 
-    const isTokenExpired = error.response?.data?.errorCode === "AUTH_ACCESS_TOKEN_EXPIRED";
+    const originalRequest = error.config as RetryConfig | undefined;
+    const { errorCode } = error.response?.data ?? {};
+    const isTokenExpired = errorCode === "AUTH_ACCESS_TOKEN_EXPIRED";
     const isRefreshEndpoint = originalRequest?.url?.includes(API_ENDPOINTS.AUTH.REFRESH);
 
-    // Guard Clause: Exit immediately if refresh conditions are not met.
+    // 2. Guard check: bypass if not an expired token, already retried, or coming from the refresh API itself
     if (!originalRequest || !isTokenExpired || originalRequest._retry || isRefreshEndpoint) {
       return Promise.reject(error);
     }
 
-    // originalRequest definitely exists
+    // Mark request as retried to avoid infinite loops
     originalRequest._retry = true;
 
     try {
-      const refreshToken = await storageService.getRefreshToken();
-      if (!refreshToken) {
-        throw new Error("No refresh token available");
+      // Reuse existing Promise if a refresh is already in-flight
+      if (!refreshPromise) {
+        refreshPromise = handleRefreshToken();
       }
 
-      const { accessToken, refreshToken: newRefreshToken } = await authService.refresh({
-        refreshToken,
-      });
-      await storageService.setTokens(accessToken, newRefreshToken);
+      const newAccessToken = await refreshPromise;
 
-      originalRequest.headers.Authorization = `Bearer ${accessToken}`;
+      // Update Authorization header for retry
+      if (originalRequest.headers?.set) {
+        originalRequest.headers.set("Authorization", `Bearer ${newAccessToken}`);
+      } else {
+        originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+      }
+
       return api(originalRequest);
     } catch {
-      await authActions.logout(ERROR_MESSAGES.AUTH_ACCESS_TOKEN_EXPIRED);
       return Promise.reject(error);
     }
   },

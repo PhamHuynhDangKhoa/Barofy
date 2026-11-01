@@ -6,32 +6,16 @@ const REFRESH_TOKEN_KEY = "barofy_refresh_token";
 const USER_KEY = "barofy_user";
 
 async function getAccessToken(): Promise<string | null> {
-  try {
-    return await SecureStore.getItemAsync(ACCESS_TOKEN_KEY);
-  } catch {
-    return null;
-  }
+  return SecureStore.getItemAsync(ACCESS_TOKEN_KEY);
 }
 
 async function getRefreshToken(): Promise<string | null> {
-  try {
-    return await SecureStore.getItemAsync(REFRESH_TOKEN_KEY);
-  } catch {
-    return null;
-  }
+  return SecureStore.getItemAsync(REFRESH_TOKEN_KEY);
 }
 
 async function getUser(): Promise<User | null> {
-  try {
-    const json = await SecureStore.getItemAsync(USER_KEY);
-    return json ? (JSON.parse(json) as User) : null;
-  } catch {
-    return null;
-  }
-}
-
-async function setUser(user: User): Promise<void> {
-  await SecureStore.setItemAsync(USER_KEY, JSON.stringify(user));
+  const json = await SecureStore.getItemAsync(USER_KEY);
+  return json ? (JSON.parse(json) as User) : null;
 }
 
 async function setTokens(accessToken: string, refreshToken: string): Promise<void> {
@@ -65,7 +49,6 @@ export const storageService = {
   getAccessToken,
   getRefreshToken,
   getUser,
-  setUser,
   setTokens,
   setAuthSession,
   clearAuth,

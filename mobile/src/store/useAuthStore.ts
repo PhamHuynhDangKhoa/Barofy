@@ -1,47 +1,53 @@
 import { create } from "zustand";
 import { User } from "@/types/auth";
 import { storageService } from "@/services/storage";
-import Toast from "react-native-toast-message";
+import { queryClient } from "@/libs/queryClient";
 
 interface AuthState {
   user: User | null;
+  accessToken: string | null;
+  refreshToken: string | null;
 }
 
 export const useAuthStore = create<AuthState>(() => ({
   user: null,
+  accessToken: null,
+  refreshToken: null,
 }));
 
 async function setAuth(user: User, accessToken: string, refreshToken: string): Promise<void> {
   await storageService.setAuthSession(accessToken, refreshToken, user);
-  useAuthStore.setState({ user });
+  useAuthStore.setState({ user, accessToken, refreshToken });
+}
+
+async function setTokens(accessToken: string, refreshToken: string): Promise<void> {
+  await storageService.setTokens(accessToken, refreshToken);
+  useAuthStore.setState({ accessToken, refreshToken });
 }
 
 async function logout(message?: string): Promise<void> {
   await storageService.clearAuth();
-  useAuthStore.setState({ user: null });
-
-  if (message) {
-    Toast.show({
-      type: "info",
-      text1: "Session Expired",
-      text2: message,
-    });
-  }
+  useAuthStore.setState({ user: null, accessToken: null, refreshToken: null });
+  queryClient.clear();
 }
 
 async function initAuth(): Promise<void> {
-  const token = await storageService.getAccessToken();
-  if (!token) {
-    useAuthStore.setState({ user: null });
-    return;
-  }
+  const [accessToken, refreshToken, user] = await Promise.all([
+    storageService.getAccessToken(),
+    storageService.getRefreshToken(),
+    storageService.getUser(),
+  ]);
 
-  const user = await storageService.getUser();
-  useAuthStore.setState({ user });
+  if (accessToken && refreshToken && user) {
+    useAuthStore.setState({ user, accessToken, refreshToken });
+  } else {
+    useAuthStore.setState({ user: null, accessToken: null, refreshToken: null });
+  }
 }
 
 export const authActions = {
   setAuth,
+  setTokens,
   logout,
   initAuth,
 };
