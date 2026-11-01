@@ -1,4 +1,4 @@
-import { api } from "./api";
+import { api } from "@/libs/axios";
 import { API_ENDPOINTS } from "@/constants/api";
 import { ApiResponse } from "@/types/api";
 import {

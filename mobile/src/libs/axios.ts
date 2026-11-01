@@ -1,7 +1,7 @@
 import { API_BASE_URL, API_ENDPOINTS } from "@/constants/api";
 import { authActions, useAuthStore } from "@/store/useAuthStore";
 import { create, InternalAxiosRequestConfig, isAxiosError } from "axios";
-import { authService } from "./auth";
+import { authService } from "@/services/auth";
 import { ApiResponse } from "@/types/api";
 import { ERROR_MESSAGES } from "@/constants/error";
 
@@ -24,7 +24,6 @@ async function handleRefreshToken(): Promise<string> {
   try {
     const refreshToken = useAuthStore.getState().refreshToken;
     if (!refreshToken) {
-      // this error is trigger for catch
       throw new Error(ERROR_MESSAGES.AUTH_ACCESS_TOKEN_EXPIRED);
     }
 
