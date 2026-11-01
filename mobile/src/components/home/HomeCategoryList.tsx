@@ -1,23 +1,21 @@
 import React from "react";
-import { View, Text, ScrollView, TouchableOpacity } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
 import { Image } from "expo-image";
 import { CategorySummaryResponse } from "@/types/category";
 
 interface HomeCategoryListProps {
   categories: CategorySummaryResponse[];
+  isLoading?: boolean;
   onSeeAllPress?: () => void;
   onCategoryPress?: (category: CategorySummaryResponse) => void;
 }
 
 export function HomeCategoryList({
   categories,
+  isLoading = false,
   onSeeAllPress,
   onCategoryPress,
 }: HomeCategoryListProps) {
-  if (categories.length === 0) {
-    return null;
-  }
-
   return (
     <View className="mt-5">
       {/* Section Title Row */}
@@ -36,43 +34,55 @@ export function HomeCategoryList({
         ) : null}
       </View>
 
-      {/* Horizontal Square Poster Cards */}
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}
-      >
-        {categories.map((cat) => (
-          <TouchableOpacity
-            key={cat.id}
-            activeOpacity={0.88}
-            onPress={() => onCategoryPress?.(cat)}
-            className="bg-card relative h-36 w-36 overflow-hidden rounded-2xl border border-white/15 shadow-md"
-          >
-            {/* Category Photo */}
-            {cat.imageUrl ? (
-              <Image
-                source={{ uri: cat.imageUrl }}
-                style={{ width: "100%", height: "100%" }}
-                contentFit="cover"
-                transition={200}
-              />
-            ) : (
-              <View className="h-full w-full bg-surface" />
-            )}
+      {/* Content */}
+      {isLoading ? (
+        <View className="items-center justify-center py-8">
+          <ActivityIndicator size="small" color="#1DB954" />
+          <Text className="mt-2.5 text-xs font-semibold text-zinc-500">Loading collections...</Text>
+        </View>
+      ) : categories.length === 0 ? (
+        <View className="items-center justify-center py-6">
+          <Text className="text-xs font-semibold text-zinc-500">No collections available</Text>
+        </View>
+      ) : (
+        /* Horizontal Square Poster Cards */
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}
+        >
+          {categories.map((cat) => (
+            <TouchableOpacity
+              key={cat.id}
+              activeOpacity={0.88}
+              onPress={() => onCategoryPress?.(cat)}
+              className="bg-card relative h-36 w-36 overflow-hidden rounded-2xl border border-white/15 shadow-md"
+            >
+              {/* Category Photo */}
+              {cat.imageUrl ? (
+                <Image
+                  source={{ uri: cat.imageUrl }}
+                  style={{ width: "100%", height: "100%" }}
+                  contentFit="cover"
+                  transition={200}
+                />
+              ) : (
+                <View className="h-full w-full bg-surface" />
+              )}
 
-            {/* Dark Vignette Overlay for Crisp Readability */}
-            <View className="absolute inset-0 bg-black/40" />
+              {/* Dark Vignette Overlay for Crisp Readability */}
+              <View className="absolute inset-0 bg-black/40" />
 
-            {/* Bottom Label Box Inside Frame */}
-            <View className="absolute inset-x-0 bottom-0 p-3">
-              <Text numberOfLines={1} className="text-sm font-black tracking-tight text-white">
-                {cat.name}
-              </Text>
-            </View>
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
+              {/* Bottom Label Box Inside Frame */}
+              <View className="absolute inset-x-0 bottom-0 p-3">
+                <Text numberOfLines={1} className="text-sm font-black tracking-tight text-white">
+                  {cat.name}
+                </Text>
+              </View>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      )}
     </View>
   );
 }
