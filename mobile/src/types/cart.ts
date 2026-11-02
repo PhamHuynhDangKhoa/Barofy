@@ -20,3 +20,8 @@ export interface CartResponse {
   totalPrice: number;
   items: CartItemResponse[];
 }
+
+export interface AddToCartRequest {
+  productId: string;
+  quantity: number;
+}

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity } from "react-native";
+import { View, Text, TouchableOpacity, ActivityIndicator } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { THEME } from "@/constants/theme";
@@ -7,9 +7,14 @@ import { THEME } from "@/constants/theme";
 interface ProductBottomBarProps {
   maxStock: number;
   onAddToCart: (quantity: number) => void;
+  isLoading?: boolean;
 }
 
-export function ProductBottomBar({ maxStock, onAddToCart }: ProductBottomBarProps) {
+export function ProductBottomBar({
+  maxStock,
+  onAddToCart,
+  isLoading = false,
+}: ProductBottomBarProps) {
   const insets = useSafeAreaInsets();
   const [quantity, setQuantity] = useState(1);
 
@@ -41,11 +46,11 @@ export function ProductBottomBar({ maxStock, onAddToCart }: ProductBottomBarProp
         <View className="bg-card flex-row items-center rounded-full border border-white/20 px-2 py-1">
           <TouchableOpacity
             onPress={handleDecrease}
-            disabled={quantity <= 1 || isOutOfStock}
+            disabled={quantity <= 1 || isOutOfStock || isLoading}
             activeOpacity={0.7}
             accessibilityLabel="Decrease quantity"
             className={`h-9 w-9 items-center justify-center rounded-full ${
-              quantity <= 1 || isOutOfStock ? "opacity-30" : "bg-white/10"
+              quantity <= 1 || isOutOfStock || isLoading ? "opacity-30" : "bg-white/10"
             }`}
           >
             <Ionicons name="remove" size={18} color="#FFFFFF" />
@@ -55,11 +60,11 @@ export function ProductBottomBar({ maxStock, onAddToCart }: ProductBottomBarProp
 
           <TouchableOpacity
             onPress={handleIncrease}
-            disabled={isOutOfStock || quantity >= maxStock}
+            disabled={isOutOfStock || quantity >= maxStock || isLoading}
             activeOpacity={0.7}
             accessibilityLabel="Increase quantity"
             className={`h-9 w-9 items-center justify-center rounded-full ${
-              isOutOfStock || quantity >= maxStock ? "opacity-30" : "bg-white/10"
+              isOutOfStock || quantity >= maxStock || isLoading ? "opacity-30" : "bg-white/10"
             }`}
           >
             <Ionicons name="add" size={18} color="#FFFFFF" />
@@ -69,25 +74,31 @@ export function ProductBottomBar({ maxStock, onAddToCart }: ProductBottomBarProp
         {/* Add to Cart Button */}
         <TouchableOpacity
           onPress={() => onAddToCart(quantity)}
-          disabled={isOutOfStock}
+          disabled={isOutOfStock || isLoading}
           activeOpacity={0.85}
           className={`flex-1 flex-row items-center justify-center gap-2 rounded-full px-4 py-3.5 shadow-md ${
             isOutOfStock ? "bg-zinc-800" : "bg-primary"
           }`}
         >
-          <Ionicons
-            name={isOutOfStock ? "close-circle-outline" : "bag-handle-outline"}
-            size={18}
-            color={isOutOfStock ? "#71717A" : "#000000"}
-          />
-          <Text
-            numberOfLines={1}
-            className={`text-sm font-black tracking-wide ${
-              isOutOfStock ? "text-zinc-500" : "text-black"
-            }`}
-          >
-            {isOutOfStock ? "Out of Stock" : "Add to Cart"}
-          </Text>
+          {isLoading ? (
+            <ActivityIndicator size="small" color="#000000" />
+          ) : (
+            <>
+              <Ionicons
+                name={isOutOfStock ? "close-circle-outline" : "bag-handle-outline"}
+                size={18}
+                color={isOutOfStock ? "#71717A" : "#000000"}
+              />
+              <Text
+                numberOfLines={1}
+                className={`text-sm font-black tracking-wide ${
+                  isOutOfStock ? "text-zinc-500" : "text-black"
+                }`}
+              >
+                {isOutOfStock ? "Out of Stock" : "Add to Cart"}
+              </Text>
+            </>
+          )}
         </TouchableOpacity>
       </View>
     </View>

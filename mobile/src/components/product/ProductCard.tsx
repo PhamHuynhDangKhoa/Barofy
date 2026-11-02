@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity } from "react-native";
+import { View, Text, TouchableOpacity, ActivityIndicator } from "react-native";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
@@ -7,6 +7,7 @@ import Toast from "react-native-toast-message";
 import { ProductSummaryResponse } from "@/types/product";
 import { formatVND } from "@/utils/format";
 import { executeWithAuth } from "@/utils/auth";
+import { useAddToCart } from "@/hooks/useCart";
 
 interface ProductCardProps {
   product: ProductSummaryResponse;
@@ -14,6 +15,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const router = useRouter();
+  const { addToCart, isPending } = useAddToCart();
   const [isWishlisted, setIsWishlisted] = useState(false);
   const isOutOfStock = product.stock <= 0;
 
@@ -26,19 +28,15 @@ export function ProductCard({ product }: ProductCardProps) {
         text1: nextState ? "Added to Wishlist" : "Removed from Wishlist",
         text2: product.name,
       });
-    }, "Sign in to save to your wishlist. Tap here to Sign in");
+    }, "Sign in to save to your wishlist. Tap here to login.");
   };
 
   const handleCartPress = () => {
     if (isOutOfStock) return;
 
     executeWithAuth(() => {
-      Toast.show({
-        type: "success",
-        text1: "Added to Bag",
-        text2: `1x ${product.name}`,
-      });
-    }, "Sign in to add items to your bag. Tap here to Sign in");
+      addToCart({ productId: product.id, quantity: 1 });
+    }, "Sign in to add items to your bag. Tap here to login.");
   };
 
   return (
@@ -115,12 +113,16 @@ export function ProductCard({ product }: ProductCardProps) {
           <TouchableOpacity
             activeOpacity={0.7}
             onPress={handleCartPress}
-            disabled={isOutOfStock}
+            disabled={isOutOfStock || isPending}
             className={`h-7 w-7 items-center justify-center rounded-full ${
               isOutOfStock ? "bg-zinc-800 opacity-40" : "bg-primary shadow-sm"
             }`}
           >
-            <Ionicons name="bag-add" size={13} color={isOutOfStock ? "#71717A" : "#000000"} />
+            {isPending ? (
+              <ActivityIndicator size={12} color="#000000" />
+            ) : (
+              <Ionicons name="bag-add" size={13} color={isOutOfStock ? "#71717A" : "#000000"} />
+            )}
           </TouchableOpacity>
         </View>
       </View>

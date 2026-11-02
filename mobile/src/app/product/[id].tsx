@@ -19,6 +19,8 @@ import { SimilarProducts } from "@/components/product/SimilarProducts";
 import { ProductBottomBar } from "@/components/product/ProductBottomBar";
 import { BrandFooter } from "@/components/common/BrandFooter";
 import { formatVND } from "@/utils/format";
+import { executeWithAuth } from "@/utils/auth";
+import { useAddToCart } from "@/hooks/useCart";
 
 export default function ProductDetailScreen() {
   // Route Params & Navigation
@@ -53,24 +55,28 @@ export default function ProductDetailScreen() {
     }
   };
 
+  const { addToCart, isPending } = useAddToCart();
+
   const handleAddToCart = (qty: number) => {
     if (!product || isOutOfStock) return;
-    Toast.show({
-      type: "success",
-      text1: "Added to Cart",
-      text2: `${qty}x ${product.name}`,
-    });
+
+    executeWithAuth(() => {
+      addToCart({ productId: product.id, quantity: qty });
+    }, "Sign in to add items to your bag. Tap here to login.");
   };
 
   const handleToggleWishlist = () => {
     if (!product) return;
-    const nextState = !isWishlisted;
-    setIsWishlisted(nextState);
-    Toast.show({
-      type: "info",
-      text1: nextState ? "Added to Wishlist" : "Removed from Wishlist",
-      text2: product.name,
-    });
+
+    executeWithAuth(() => {
+      const nextState = !isWishlisted;
+      setIsWishlisted(nextState);
+      Toast.show({
+        type: "info",
+        text1: nextState ? "Added to Wishlist" : "Removed from Wishlist",
+        text2: product.name,
+      });
+    }, "Sign in to save items to your wishlist. Tap here to login.");
   };
 
   // 6. Early Returns: Loading & 404 Not Found
@@ -241,7 +247,11 @@ export default function ProductDetailScreen() {
       </ScrollView>
 
       {/* Sticky Bottom Action Bar */}
-      <ProductBottomBar maxStock={product.stock} onAddToCart={handleAddToCart} />
+      <ProductBottomBar
+        maxStock={product.stock}
+        onAddToCart={handleAddToCart}
+        isLoading={isPending}
+      />
     </View>
   );
 }

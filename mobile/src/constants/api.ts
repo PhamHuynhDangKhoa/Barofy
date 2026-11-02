@@ -17,4 +17,11 @@ export const API_ENDPOINTS = {
     LIST: "/products",
     DETAIL: (id: string) => `/products/${id}`,
   },
+  CART: {
+    GET: "/cart",
+    ADD_ITEM: "/cart/items",
+    UPDATE_ITEM: (productId: string) => `/cart/items/${productId}`,
+    REMOVE_ITEM: (productId: string) => `/cart/items/${productId}`,
+    CLEAR: "/cart",
+  },
 } as const;

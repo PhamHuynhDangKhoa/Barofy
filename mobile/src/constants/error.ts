@@ -6,6 +6,14 @@ export const ERROR_MESSAGES = {
   AUTH_ACCESS_TOKEN_EXPIRED: "Session expired. Please sign in again.",
   AUTH_INVALID_CREDENTIALS: "Invalid email or password.",
 
+  // Cart & Product
+  INSUFFICIENT_STOCK: "Not enough items in stock.",
+  CART_ITEM_MAX_QUANTITY_EXCEEDED: "Limit of 99 items per product.",
+  PRODUCT_NOT_FOUND: "Product no longer exists.",
+  PRODUCT_NOT_AVAILABLE: "Product is currently unavailable.",
+  CART_ITEM_NOT_FOUND: "Item not found in cart.",
+  CART_EMPTY: "Your cart is currently empty.",
+
   // Network & System
   INVALID_INPUT: "Invalid information. Please check again.",
   NETWORK_ERROR: "No internet connection. Please retry.",
