@@ -28,11 +28,6 @@ export function ProductBottomBar({ maxStock, onAddToCart }: ProductBottomBarProp
     }
   };
 
-  const handleAddToCart = () => {
-    if (isOutOfStock) return;
-    onAddToCart(quantity);
-  };
-
   return (
     <View
       style={{
@@ -73,19 +68,20 @@ export function ProductBottomBar({ maxStock, onAddToCart }: ProductBottomBarProp
 
         {/* Add to Cart Button */}
         <TouchableOpacity
-          onPress={handleAddToCart}
+          onPress={() => onAddToCart(quantity)}
           disabled={isOutOfStock}
           activeOpacity={0.85}
-          className={`flex-1 flex-row items-center justify-center gap-2 rounded-full py-3.5 shadow-md ${
+          className={`flex-1 flex-row items-center justify-center gap-2 rounded-full px-4 py-3.5 shadow-md ${
             isOutOfStock ? "bg-zinc-800" : "bg-primary"
           }`}
         >
           <Ionicons
             name={isOutOfStock ? "close-circle-outline" : "bag-handle-outline"}
-            size={19}
+            size={18}
             color={isOutOfStock ? "#71717A" : "#000000"}
           />
           <Text
+            numberOfLines={1}
             className={`text-sm font-black tracking-wide ${
               isOutOfStock ? "text-zinc-500" : "text-black"
             }`}

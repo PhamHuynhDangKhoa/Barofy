@@ -9,18 +9,26 @@ export interface ConfirmConfig {
   onCancel?: () => void;
 }
 
-interface ConfirmStore {
+interface ConfirmState {
   config: ConfirmConfig | null;
-  open: (config: ConfirmConfig) => void;
-  close: () => void;
 }
 
-export const useConfirmStore = create<ConfirmStore>((set) => ({
+export const useConfirmStore = create<ConfirmState>(() => ({
   config: null,
-  open: (config) => set({ config }),
-  close: () => set({ config: null }),
 }));
 
-export const confirm = (config: ConfirmConfig) => {
-  useConfirmStore.getState().open(config);
+const open = (config: ConfirmConfig) => {
+  useConfirmStore.setState({ config });
 };
+
+const close = () => {
+  useConfirmStore.setState({ config: null });
+};
+
+export const confirmActions = {
+  open,
+  close,
+};
+
+// Alias for existing callers (cart.tsx, profile.tsx)
+export const confirm = open;

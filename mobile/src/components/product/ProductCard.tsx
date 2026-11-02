@@ -3,8 +3,10 @@ import { View, Text, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import Toast from "react-native-toast-message";
 import { ProductSummaryResponse } from "@/types/product";
 import { formatVND } from "@/utils/format";
+import { executeWithAuth } from "@/utils/auth";
 
 interface ProductCardProps {
   product: ProductSummaryResponse;
@@ -21,6 +23,36 @@ export function ProductCard({
 }: ProductCardProps) {
   const router = useRouter();
   const isOutOfStock = product.stock <= 0;
+
+  const handleWishlistPress = () => {
+    executeWithAuth(() => {
+      if (onWishlistPress) {
+        onWishlistPress();
+      } else {
+        Toast.show({
+          type: "success",
+          text1: "Wishlist",
+          text2: `Saved ${product.name} to wishlist`,
+        });
+      }
+    }, "Sign in to save to your wishlist. Tap here to Sign in");
+  };
+
+  const handleCartPress = () => {
+    if (isOutOfStock) return;
+
+    executeWithAuth(() => {
+      if (onCartPress) {
+        onCartPress();
+      } else {
+        Toast.show({
+          type: "success",
+          text1: "Added to Bag",
+          text2: `1x ${product.name}`,
+        });
+      }
+    }, "Sign in to add items to your bag. Tap here to Sign in");
+  };
 
   return (
     <TouchableOpacity
@@ -49,7 +81,7 @@ export function ProductCard({
         {/* Wishlist Heart Icon Button */}
         <TouchableOpacity
           activeOpacity={0.7}
-          onPress={onWishlistPress}
+          onPress={handleWishlistPress}
           className="absolute right-2 top-2 h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-black/60"
         >
           <Ionicons
@@ -95,7 +127,7 @@ export function ProductCard({
 
           <TouchableOpacity
             activeOpacity={0.7}
-            onPress={onCartPress}
+            onPress={handleCartPress}
             disabled={isOutOfStock}
             className={`h-7 w-7 items-center justify-center rounded-full ${
               isOutOfStock ? "bg-zinc-800 opacity-40" : "bg-primary shadow-sm"

@@ -5,6 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import Toast from "react-native-toast-message";
 import { ScreenHeader, HeaderIconButton } from "@/components/common/ScreenHeader";
 import { BrandFooter } from "@/components/common/BrandFooter";
+import { AuthGuard } from "@/components/common/AuthGuard";
 import { CartItemCard } from "@/components/cart/CartItemCard";
 import { CartSummary } from "@/components/cart/CartSummary";
 import { CartEmptyState } from "@/components/cart/CartEmptyState";
@@ -180,79 +181,85 @@ export default function CartScreen() {
         }
       />
 
-      {/* Main Cart Content */}
-      {hasItems ? (
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingTop: 8, paddingBottom: 48 }}
-          className="flex-1 px-4"
-        >
-          {/* Select All Bar */}
-          <View className="mb-3 flex-row items-center justify-between px-1">
-            <TouchableOpacity
-              onPress={handleToggleSelectAll}
-              activeOpacity={0.7}
-              className="flex-row items-center gap-2.5"
-            >
-              <View
-                className={`h-5 w-5 items-center justify-center rounded-full border ${
-                  isAllSelected ? "border-primary bg-primary" : "border-white/40 bg-transparent"
-                }`}
-              >
-                {isAllSelected && <Ionicons name="checkmark" size={13} color="#000000" />}
-              </View>
-              <Text className="text-xs font-bold text-white">
-                Select All ({availableItems.length})
-              </Text>
-            </TouchableOpacity>
-
-            {selectedItems.length > 0 ? (
+      {/* Guarded Main Cart Content */}
+      <AuthGuard
+        icon="bag-handle-outline"
+        title="Your Cart is Waiting"
+        subtitle="Sign in to view items in your bag, sync across devices, and proceed to checkout."
+      >
+        {hasItems ? (
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ paddingTop: 8, paddingBottom: 48 }}
+            className="flex-1 px-4"
+          >
+            {/* Select All Bar */}
+            <View className="mb-3 flex-row items-center justify-between px-1">
               <TouchableOpacity
-                onPress={handleRemoveSelected}
+                onPress={handleToggleSelectAll}
                 activeOpacity={0.7}
-                className="flex-row items-center gap-1.5 rounded-lg border border-red-500/20 bg-red-500/10 px-2.5 py-1"
+                className="flex-row items-center gap-2.5"
               >
-                <Ionicons name="trash-outline" size={13} color="#F87171" />
-                <Text className="text-xs font-semibold text-red-400">
-                  Delete ({selectedItems.length})
+                <View
+                  className={`h-5 w-5 items-center justify-center rounded-full border ${
+                    isAllSelected ? "border-primary bg-primary" : "border-white/40 bg-transparent"
+                  }`}
+                >
+                  {isAllSelected && <Ionicons name="checkmark" size={13} color="#000000" />}
+                </View>
+                <Text className="text-xs font-bold text-white">
+                  Select All ({availableItems.length})
                 </Text>
               </TouchableOpacity>
-            ) : (
-              <Text className="text-xs text-zinc-400">
-                Selected: <Text className="font-bold text-primary">0</Text>
-              </Text>
-            )}
-          </View>
 
-          {/* Cart Item Cards List */}
-          <View className="mb-3">
-            {items.map((item) => (
-              <CartItemCard
-                key={item.id}
-                item={item}
-                isSelected={selectedIds.includes(item.id)}
-                onToggleSelect={handleToggleSelect}
-                onIncrease={handleIncrease}
-                onDecrease={handleDecrease}
-                onRemove={handleRemove}
-              />
-            ))}
-          </View>
+              {selectedItems.length > 0 ? (
+                <TouchableOpacity
+                  onPress={handleRemoveSelected}
+                  activeOpacity={0.7}
+                  className="flex-row items-center gap-1.5 rounded-lg border border-red-500/20 bg-red-500/10 px-2.5 py-1"
+                >
+                  <Ionicons name="trash-outline" size={13} color="#F87171" />
+                  <Text className="text-xs font-semibold text-red-400">
+                    Delete ({selectedItems.length})
+                  </Text>
+                </TouchableOpacity>
+              ) : (
+                <Text className="text-xs text-zinc-400">
+                  Selected: <Text className="font-bold text-primary">0</Text>
+                </Text>
+              )}
+            </View>
 
-          {/* Order Summary with Subtotal & Integrated Freeship Bar */}
-          <CartSummary
-            selectedCount={selectedCount}
-            subtotal={subtotal}
-            config={MOCK_PRICING_CONFIG}
-            onCheckout={handleCheckout}
-          />
+            {/* Cart Item Cards List */}
+            <View className="mb-3">
+              {items.map((item) => (
+                <CartItemCard
+                  key={item.id}
+                  item={item}
+                  isSelected={selectedIds.includes(item.id)}
+                  onToggleSelect={handleToggleSelect}
+                  onIncrease={handleIncrease}
+                  onDecrease={handleDecrease}
+                  onRemove={handleRemove}
+                />
+              ))}
+            </View>
 
-          {/* Minimalist Brand Footer */}
-          <BrandFooter />
-        </ScrollView>
-      ) : (
-        <CartEmptyState />
-      )}
+            {/* Order Summary with Subtotal & Integrated Freeship Bar */}
+            <CartSummary
+              selectedCount={selectedCount}
+              subtotal={subtotal}
+              config={MOCK_PRICING_CONFIG}
+              onCheckout={handleCheckout}
+            />
+
+            {/* Minimalist Brand Footer */}
+            <BrandFooter />
+          </ScrollView>
+        ) : (
+          <CartEmptyState />
+        )}
+      </AuthGuard>
     </SafeAreaView>
   );
 }

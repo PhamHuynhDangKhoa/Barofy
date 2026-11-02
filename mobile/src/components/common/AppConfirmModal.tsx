@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { View, Text, TouchableOpacity, Modal, Pressable, ActivityIndicator } from "react-native";
-import { useConfirmStore } from "@/store/useConfirmStore";
+import { confirmActions, useConfirmStore } from "@/store/useConfirmStore";
 
 export function AppConfirmModal() {
-  const { config, close } = useConfirmStore();
+  const config = useConfirmStore((state) => state.config);
   const [isLoading, setIsLoading] = useState(false);
 
   if (!config) return null;
@@ -22,9 +22,9 @@ export function AppConfirmModal() {
     try {
       setIsLoading(true);
       await onConfirm();
-      close();
+      confirmActions.close();
     } catch {
-      close();
+      confirmActions.close();
     } finally {
       setIsLoading(false);
     }
@@ -33,7 +33,7 @@ export function AppConfirmModal() {
   const handleCancel = () => {
     if (isLoading) return;
     onCancel?.();
-    close();
+    confirmActions.close();
   };
 
   return (
