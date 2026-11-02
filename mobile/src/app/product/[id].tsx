@@ -16,60 +16,64 @@ import { useProducts } from "@/hooks/useProducts";
 import { ProductImageGallery } from "@/components/product/ProductImageGallery";
 import { ProductPerks } from "@/components/product/ProductPerks";
 import { SimilarProducts } from "@/components/product/SimilarProducts";
+import { ProductBottomBar } from "@/components/product/ProductBottomBar";
 import { BrandFooter } from "@/components/common/BrandFooter";
 import { formatVND } from "@/utils/format";
 
 export default function ProductDetailScreen() {
+  // Route Params & Navigation
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
-  const { data: product, isLoading, isError, refetch, isRefetching } = useProductDetail(id || "");
-  const { data: allProducts } = useProducts();
+  // Server State
+  const { data: product, isLoading, isError, refetch, isRefetching } = useProductDetail(id);
+  const categoryId = product?.category?.id;
+  const { data: categoryProducts = [] } = useProducts(categoryId ? { categoryId } : undefined, {
+    enabled: Boolean(categoryId),
+  });
 
-  const similarProducts = useMemo(() => {
-    if (!allProducts || !product) return [];
-    return allProducts
-      .filter((p) => p.category?.id === product.category?.id && p.id !== product.id)
-      .slice(0, 6);
-  }, [allProducts, product]);
-
-  const [quantity, setQuantity] = useState(1);
+  // Client UI State
   const [isWishlisted, setIsWishlisted] = useState(false);
 
+  // Derived State
   const isOutOfStock = !product || product.stock <= 0;
 
-  const handleDecreaseQuantity = () => {
-    if (quantity > 1) {
-      setQuantity((prev) => prev - 1);
+  const similarProducts = useMemo(() => {
+    if (!product) return [];
+    return categoryProducts.filter((p) => p.id !== product.id).slice(0, 6);
+  }, [categoryProducts, product]);
+
+  // Handlers
+  const handleGoBack = () => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace("/(tabs)");
     }
   };
 
-  const handleIncreaseQuantity = () => {
-    if (product && quantity < product.stock) {
-      setQuantity((prev) => prev + 1);
-    }
-  };
-
-  const handleAddToCart = () => {
+  const handleAddToCart = (qty: number) => {
     if (!product || isOutOfStock) return;
     Toast.show({
       type: "success",
-      text1: "Added to Bag",
-      text2: `${quantity}x ${product.name}`,
+      text1: "Added to Cart",
+      text2: `${qty}x ${product.name}`,
     });
   };
 
   const handleToggleWishlist = () => {
+    if (!product) return;
     const nextState = !isWishlisted;
     setIsWishlisted(nextState);
     Toast.show({
       type: "info",
       text1: nextState ? "Added to Wishlist" : "Removed from Wishlist",
-      text2: product?.name,
+      text2: product.name,
     });
   };
 
+  // 6. Early Returns: Loading & 404 Not Found
   if (isLoading) {
     return (
       <View className="flex-1 items-center justify-center bg-background">
@@ -90,7 +94,7 @@ export default function ProductDetailScreen() {
           This drop might have ended or is no longer available.
         </Text>
         <TouchableOpacity
-          onPress={() => router.back()}
+          onPress={handleGoBack}
           activeOpacity={0.8}
           className="mt-6 rounded-full bg-primary px-6 py-3"
         >
@@ -100,6 +104,7 @@ export default function ProductDetailScreen() {
     );
   }
 
+  // 7. Main Screen Render
   return (
     <View className="flex-1 bg-background">
       {/* Floating Top Navigation Bar */}
@@ -109,8 +114,9 @@ export default function ProductDetailScreen() {
       >
         {/* Back Button */}
         <TouchableOpacity
-          onPress={() => router.back()}
+          onPress={handleGoBack}
           activeOpacity={0.7}
+          accessibilityLabel="Go back"
           className="h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/60 shadow-md backdrop-blur-md"
         >
           <Ionicons name="chevron-back" size={22} color="#FFFFFF" />
@@ -121,6 +127,7 @@ export default function ProductDetailScreen() {
           <TouchableOpacity
             onPress={handleToggleWishlist}
             activeOpacity={0.7}
+            accessibilityLabel="Toggle wishlist"
             className="h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/60 shadow-md backdrop-blur-md"
           >
             <Ionicons
@@ -133,6 +140,7 @@ export default function ProductDetailScreen() {
           <TouchableOpacity
             onPress={() => router.push("/(tabs)/cart")}
             activeOpacity={0.7}
+            accessibilityLabel="Open cart"
             className="h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/60 shadow-md backdrop-blur-md"
           >
             <Ionicons name="bag-handle-outline" size={20} color="#FFFFFF" />
@@ -197,9 +205,9 @@ export default function ProductDetailScreen() {
             <View className="flex-row items-center gap-1">
               <Ionicons name="star" size={15} color="#1DB954" />
               <Text className="text-sm font-bold text-white">
-                {Number(product.averageRating).toFixed(1)}
+                {Number(product.averageRating || 0).toFixed(1)}
               </Text>
-              <Text className="text-xs text-zinc-400">({product.totalReviews} reviews)</Text>
+              <Text className="text-xs text-zinc-400">({product.totalReviews || 0} reviews)</Text>
             </View>
           </View>
 
@@ -233,62 +241,7 @@ export default function ProductDetailScreen() {
       </ScrollView>
 
       {/* Sticky Bottom Action Bar */}
-      <View
-        style={{ paddingBottom: Math.max(insets.bottom, 16) }}
-        className="absolute bottom-0 left-0 right-0 border-t border-white/15 bg-surface/95 px-5 pt-3.5 shadow-lg backdrop-blur-lg"
-      >
-        <View className="flex-row items-center gap-3">
-          {/* Quantity Selector */}
-          <View className="bg-card flex-row items-center rounded-full border border-white/20 px-2 py-1">
-            <TouchableOpacity
-              onPress={handleDecreaseQuantity}
-              disabled={quantity <= 1 || isOutOfStock}
-              activeOpacity={0.7}
-              className={`h-9 w-9 items-center justify-center rounded-full ${
-                quantity <= 1 || isOutOfStock ? "opacity-30" : "bg-white/10"
-              }`}
-            >
-              <Ionicons name="remove" size={18} color="#FFFFFF" />
-            </TouchableOpacity>
-
-            <Text className="w-8 text-center text-base font-bold text-white">{quantity}</Text>
-
-            <TouchableOpacity
-              onPress={handleIncreaseQuantity}
-              disabled={isOutOfStock || quantity >= product.stock}
-              activeOpacity={0.7}
-              className={`h-9 w-9 items-center justify-center rounded-full ${
-                isOutOfStock || quantity >= product.stock ? "opacity-30" : "bg-white/10"
-              }`}
-            >
-              <Ionicons name="add" size={18} color="#FFFFFF" />
-            </TouchableOpacity>
-          </View>
-
-          {/* Add to Cart Button */}
-          <TouchableOpacity
-            onPress={handleAddToCart}
-            disabled={isOutOfStock}
-            activeOpacity={0.85}
-            className={`flex-1 flex-row items-center justify-center gap-2 rounded-full py-3.5 shadow-md ${
-              isOutOfStock ? "bg-zinc-800" : "bg-primary"
-            }`}
-          >
-            <Ionicons
-              name={isOutOfStock ? "close-circle-outline" : "bag-handle-outline"}
-              size={19}
-              color={isOutOfStock ? "#71717A" : "#000000"}
-            />
-            <Text
-              className={`text-sm font-black tracking-wide ${
-                isOutOfStock ? "text-zinc-500" : "text-black"
-              }`}
-            >
-              {isOutOfStock ? "Out of Stock" : "Add to Bag"}
-            </Text>
-          </TouchableOpacity>
-        </View>
-      </View>
+      <ProductBottomBar maxStock={product.stock} onAddToCart={handleAddToCart} />
     </View>
   );
 }
