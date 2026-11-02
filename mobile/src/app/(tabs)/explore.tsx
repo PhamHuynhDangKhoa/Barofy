@@ -1,21 +1,29 @@
-import React, { useState, useMemo } from "react";
-import { View, Text, ScrollView, TouchableOpacity, RefreshControl } from "react-native";
+import React from "react";
+import { View, ScrollView, RefreshControl } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
 import { ScreenHeader, HeaderIconButton } from "@/components/common/ScreenHeader";
 import { ExploreSearchBar } from "@/components/explore/ExploreSearchBar";
 import { CategoryChipList } from "@/components/explore/CategoryChipList";
+import { ExploreFilterBar } from "@/components/explore/ExploreFilterBar";
 import { ExploreProductGrid } from "@/components/explore/ExploreProductGrid";
 import { ExploreFilterModal } from "@/components/explore/ExploreFilterModal";
 import { useCategories } from "@/hooks/useCategories";
 import { useProducts } from "@/hooks/useProducts";
-import { ExploreFilters, DEFAULT_EXPLORE_FILTERS, filterProducts } from "@/utils/filter";
+import { useExploreFilters } from "@/hooks/useExploreFilters";
 
 export default function ExploreScreen() {
-  const [isFilterModalVisible, setIsFilterModalVisible] = useState(false);
-  const [filters, setFilters] = useState<ExploreFilters>(DEFAULT_EXPLORE_FILTERS);
+  const {
+    filters,
+    filterParams,
+    isFilterModalVisible,
+    hasActiveFilter,
+    hasFilters,
+    updateFilters,
+    resetFilters,
+    openFilterModal,
+    closeFilterModal,
+  } = useExploreFilters();
 
-  // Fetch data from backend
   const {
     data: categories = [],
     isRefetching: isCategoriesRefetching,
@@ -27,30 +35,13 @@ export default function ExploreScreen() {
     isLoading: isProductsLoading,
     isRefetching: isProductsRefetching,
     refetch: refetchProducts,
-  } = useProducts();
+  } = useProducts(filterParams);
 
   const isRefreshing = isCategoriesRefetching || isProductsRefetching;
 
   const handleRefresh = () => {
     refetchCategories();
     refetchProducts();
-  };
-
-  // Filter and sort products in memory
-  const filteredProducts = useMemo(() => filterProducts(products, filters), [products, filters]);
-
-  const hasActiveFilter =
-    filters.sort !== "featured" || filters.minPrice > 0 || filters.maxPrice > 0;
-
-  const hasFilters =
-    Boolean(filters.search.trim()) ||
-    filters.categoryId !== "ALL" ||
-    filters.minPrice > 0 ||
-    filters.maxPrice > 0 ||
-    filters.sort !== "featured";
-
-  const updateFilters = (newValues: Partial<ExploreFilters>) => {
-    setFilters((prev) => ({ ...prev, ...newValues }));
   };
 
   return (
@@ -88,7 +79,7 @@ export default function ExploreScreen() {
         <View className="px-4">
           <ExploreSearchBar
             value={filters.search}
-            onChangeText={(text) => updateFilters({ search: text })}
+            onChangeText={(search) => updateFilters({ search })}
             onClear={() => updateFilters({ search: "" })}
           />
         </View>
@@ -101,43 +92,29 @@ export default function ExploreScreen() {
         />
 
         {/* Status Count & Filter / Sort Button */}
-        <View className="mb-3 mt-3 flex-row items-center justify-between px-4">
-          <Text className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-            {filteredProducts.length} Items Found
-          </Text>
+        <ExploreFilterBar
+          itemCount={products.length}
+          hasActiveFilter={hasActiveFilter}
+          onPressFilter={openFilterModal}
+        />
 
-          <TouchableOpacity
-            activeOpacity={0.7}
-            onPress={() => setIsFilterModalVisible(true)}
-            className="flex-row items-center gap-1.5 rounded-full border border-white/20 bg-surface px-3.5 py-1.5 shadow-sm"
-          >
-            <Ionicons name="options-outline" size={13} color="#1DB954" />
-            <Text className="text-xs font-bold text-white">Filter & Sort</Text>
-            {hasActiveFilter ? (
-              <View className="h-1.5 w-1.5 rounded-full bg-primary" />
-            ) : (
-              <Ionicons name="chevron-down" size={12} color="#A1A1AA" />
-            )}
-          </TouchableOpacity>
-        </View>
-
-        {/* 2-Column Product Grid (From API with In-Memory Filter) */}
+        {/* 2-Column Product Grid (Server-Side Filtered & Sorted by Spring Boot) */}
         <ExploreProductGrid
-          products={filteredProducts}
+          products={products}
           isLoading={isProductsLoading}
           hasFilters={hasFilters}
-          onClearFilters={() => setFilters(DEFAULT_EXPLORE_FILTERS)}
+          onClearFilters={resetFilters}
         />
       </ScrollView>
 
-      {/* Filter & Sort Bottom Sheet Modal (Buffered Draft State) */}
+      {/* Filter & Sort Bottom Sheet Modal */}
       <ExploreFilterModal
         visible={isFilterModalVisible}
-        onClose={() => setIsFilterModalVisible(false)}
+        onClose={closeFilterModal}
         initialSort={filters.sort}
         initialMinPrice={filters.minPrice}
         initialMaxPrice={filters.maxPrice}
-        onApply={(result) => updateFilters(result)}
+        onApply={updateFilters}
       />
     </SafeAreaView>
   );

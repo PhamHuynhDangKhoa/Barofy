@@ -11,8 +11,10 @@ import { BarofyClubCard } from "@/components/home/BarofyClubCard";
 import { HomeStorePerks } from "@/components/home/HomeStorePerks";
 import { useCategories } from "@/hooks/useCategories";
 import { useProducts } from "@/hooks/useProducts";
-import { filterProducts, DEFAULT_EXPLORE_FILTERS } from "@/utils/filter";
 import { MOCK_HERO_BANNERS } from "@/mocks/home";
+import type { ProductFilterParams } from "@/types/product";
+
+const TRENDING_PARAMS: ProductFilterParams = { sort: "rating" };
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -29,16 +31,11 @@ export default function HomeScreen() {
     isLoading: isProductsLoading,
     isRefetching: isProductsRefetching,
     refetch: refetchProducts,
-  } = useProducts();
+  } = useProducts(TRENDING_PARAMS);
 
   const featuredCategories = useMemo(() => categories.slice(0, 6), [categories]);
 
-  const trendingProducts = useMemo(() => {
-    return filterProducts(products, {
-      ...DEFAULT_EXPLORE_FILTERS,
-      sort: "rating",
-    }).slice(0, 6);
-  }, [products]);
+  const trendingProducts = useMemo(() => products.slice(0, 6), [products]);
 
   const isRefreshing = isCategoriesRefetching || isProductsRefetching;
 

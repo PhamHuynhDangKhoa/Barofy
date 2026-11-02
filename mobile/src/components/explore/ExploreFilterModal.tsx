@@ -13,14 +13,15 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { formatVND } from "@/utils/format";
+import { ExploreFilters } from "./types";
 
 export interface FilterOption {
-  id: string;
+  id: ExploreFilters["sort"];
   label: string;
 }
 
 export const SORT_OPTIONS: FilterOption[] = [
-  { id: "featured", label: "Featured Drops" },
+  { id: "newest", label: "Newest Arrivals" },
   { id: "price_asc", label: "Price: Low to High" },
   { id: "price_desc", label: "Price: High to Low" },
   { id: "rating", label: "Top Customer Rated" },
@@ -34,7 +35,7 @@ export const PRICE_PRESETS = [
 ];
 
 export interface FilterResult {
-  sort: string;
+  sort: ExploreFilters["sort"];
   minPrice: number;
   maxPrice: number;
 }
@@ -42,7 +43,7 @@ export interface FilterResult {
 interface ExploreFilterModalProps {
   visible: boolean;
   onClose: () => void;
-  initialSort: string;
+  initialSort: ExploreFilters["sort"];
   initialMinPrice: number;
   initialMaxPrice: number;
   onApply: (result: FilterResult) => void;
@@ -82,7 +83,7 @@ export function ExploreFilterModal({
 
   const handleReset = () => {
     setDraft({
-      sort: "featured",
+      sort: "newest",
       minPrice: 0,
       maxPrice: 0,
     });

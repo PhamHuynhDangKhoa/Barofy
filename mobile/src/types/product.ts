@@ -25,3 +25,13 @@ export interface ProductDetailResponse {
   averageRating: number;
   totalReviews: number;
 }
+
+export type ProductSortOption = "price_asc" | "price_desc" | "rating";
+
+export interface ProductFilterParams {
+  search?: string;
+  categoryId?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  sort?: ProductSortOption;
+}
