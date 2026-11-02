@@ -71,7 +71,9 @@ export function AppConfirmModal() {
                 isLoading ? "opacity-30" : "active:bg-white/10"
               }`}
             >
-              <Text className="text-center text-sm font-semibold text-zinc-300">{cancelText}</Text>
+              <Text numberOfLines={1} className="text-center text-sm font-semibold text-zinc-300">
+                {cancelText}
+              </Text>
             </TouchableOpacity>
 
             {/* Confirm Button */}
@@ -87,8 +89,9 @@ export function AppConfirmModal() {
                 <ActivityIndicator size="small" color="#000000" />
               ) : (
                 <Text
+                  numberOfLines={1}
                   className="text-center text-sm font-bold text-black"
-                  style={{ includeFontPadding: false }} // 👈 Khử padding dư thừa trên Android
+                  style={{ includeFontPadding: false }}
                 >
                   {confirmText}
                 </Text>

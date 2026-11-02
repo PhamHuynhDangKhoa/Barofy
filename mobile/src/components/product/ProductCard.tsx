@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { View, Text, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
@@ -10,31 +10,22 @@ import { executeWithAuth } from "@/utils/auth";
 
 interface ProductCardProps {
   product: ProductSummaryResponse;
-  onWishlistPress?: () => void;
-  onCartPress?: () => void;
-  isWishlisted?: boolean;
 }
 
-export function ProductCard({
-  product,
-  onWishlistPress,
-  onCartPress,
-  isWishlisted = false,
-}: ProductCardProps) {
+export function ProductCard({ product }: ProductCardProps) {
   const router = useRouter();
+  const [isWishlisted, setIsWishlisted] = useState(false);
   const isOutOfStock = product.stock <= 0;
 
   const handleWishlistPress = () => {
     executeWithAuth(() => {
-      if (onWishlistPress) {
-        onWishlistPress();
-      } else {
-        Toast.show({
-          type: "success",
-          text1: "Wishlist",
-          text2: `Saved ${product.name} to wishlist`,
-        });
-      }
+      const nextState = !isWishlisted;
+      setIsWishlisted(nextState);
+      Toast.show({
+        type: "info",
+        text1: nextState ? "Added to Wishlist" : "Removed from Wishlist",
+        text2: product.name,
+      });
     }, "Sign in to save to your wishlist. Tap here to Sign in");
   };
 
@@ -42,15 +33,11 @@ export function ProductCard({
     if (isOutOfStock) return;
 
     executeWithAuth(() => {
-      if (onCartPress) {
-        onCartPress();
-      } else {
-        Toast.show({
-          type: "success",
-          text1: "Added to Bag",
-          text2: `1x ${product.name}`,
-        });
-      }
+      Toast.show({
+        type: "success",
+        text1: "Added to Bag",
+        text2: `1x ${product.name}`,
+      });
     }, "Sign in to add items to your bag. Tap here to Sign in");
   };
 

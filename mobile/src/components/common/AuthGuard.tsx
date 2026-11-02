@@ -45,7 +45,9 @@ export function AuthGuard({
           className="mt-6 w-full max-w-xs flex-row items-center justify-center gap-2 rounded-full bg-primary py-3.5 shadow-md active:bg-primary/90"
         >
           <Ionicons name="log-in-outline" size={18} color="#000000" />
-          <Text className="text-sm font-black tracking-wide text-black">{actionLabel}</Text>
+          <Text numberOfLines={1} className="text-sm font-black tracking-wide text-black">
+            {actionLabel}
+          </Text>
         </TouchableOpacity>
       </View>
     );
