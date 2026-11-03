@@ -1,6 +1,7 @@
 import React from "react";
 import { View, ScrollView, RefreshControl } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
 import { ScreenHeader, HeaderIconButton } from "@/components/common/ScreenHeader";
 import { ExploreSearchBar } from "@/components/explore/ExploreSearchBar";
 import { CategoryChipList } from "@/components/explore/CategoryChipList";
@@ -12,6 +13,8 @@ import { useProducts } from "@/hooks/useProducts";
 import { useExploreFilters } from "@/hooks/useExploreFilters";
 
 export default function ExploreScreen() {
+  const router = useRouter();
+
   const {
     filters,
     filterParams,
@@ -65,7 +68,11 @@ export default function ExploreScreen() {
           subtitle="Streetwear collections & latest drops"
           rightElement={
             <>
-              <HeaderIconButton icon="heart-outline" accessibilityLabel="Wishlist" />
+              <HeaderIconButton
+                icon="heart-outline"
+                accessibilityLabel="Wishlist"
+                onPress={() => router.push("/wishlist")}
+              />
               <HeaderIconButton
                 icon="notifications-outline"
                 hasBadge={true}

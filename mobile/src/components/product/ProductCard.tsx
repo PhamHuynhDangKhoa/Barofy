@@ -43,7 +43,7 @@ export function ProductCard({ product }: ProductCardProps) {
       className="mb-2.5 flex-1 overflow-hidden rounded-2xl border border-white/15 bg-surface shadow-sm"
     >
       {/* Product Image Box */}
-      <View className="bg-card relative aspect-square w-full items-center justify-center overflow-hidden">
+      <View className="relative aspect-square w-full items-center justify-center overflow-hidden border-b border-white/10 bg-black/30">
         {product.imageUrl ? (
           <Image
             source={{ uri: product.imageUrl }}

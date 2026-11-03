@@ -83,7 +83,7 @@ export function WishlistItemCard({ item }: WishlistItemCardProps) {
   return (
     <View className="mb-3.5 overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-sm">
       {/* Product Image Box */}
-      <View className="bg-card relative aspect-square w-full items-center justify-center overflow-hidden">
+      <View className="relative aspect-square w-full items-center justify-center overflow-hidden border-b border-white/10 bg-black/30">
         <TouchableOpacity
           activeOpacity={0.85}
           onPress={() => router.push(`/product/${product.id}`)}

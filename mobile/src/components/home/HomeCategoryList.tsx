@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
 import { Image } from "expo-image";
+import { Ionicons } from "@expo/vector-icons";
 import { CategorySummaryResponse } from "@/types/category";
 
 interface HomeCategoryListProps {
@@ -28,8 +29,13 @@ export function HomeCategoryList({
         </View>
 
         {onSeeAllPress ? (
-          <TouchableOpacity activeOpacity={0.7} onPress={onSeeAllPress} className="px-2 py-1">
-            <Text className="text-xs font-bold text-primary">See All</Text>
+          <TouchableOpacity
+            activeOpacity={0.7}
+            onPress={onSeeAllPress}
+            className="flex-row items-center gap-1 rounded-full border border-white/15 bg-surface px-3 py-1"
+          >
+            <Text className="text-xs font-bold text-white">See All</Text>
+            <Ionicons name="arrow-forward" size={12} color="#1DB954" />
           </TouchableOpacity>
         ) : null}
       </View>

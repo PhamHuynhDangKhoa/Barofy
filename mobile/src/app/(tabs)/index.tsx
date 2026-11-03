@@ -69,7 +69,11 @@ export default function HomeScreen() {
           subtitle="Urban Streetwear & Culture"
           rightElement={
             <>
-              <HeaderIconButton icon="heart-outline" accessibilityLabel="Wishlist" />
+              <HeaderIconButton
+                icon="heart-outline"
+                accessibilityLabel="Wishlist"
+                onPress={() => router.push("/wishlist")}
+              />
               <HeaderIconButton
                 icon="notifications-outline"
                 hasBadge={true}
