@@ -5,30 +5,42 @@ import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { CartItemResponse } from "@/types/cart";
 import { formatVND } from "@/utils/format";
+import { useUpdateCartQuantity, useRemoveCartItem } from "@/hooks/useCart";
 
 interface CartItemCardProps {
   item: CartItemResponse;
   isSelected: boolean;
   onToggleSelect: (itemId: string) => void;
-  onIncrease: (itemId: string) => void;
-  onDecrease: (itemId: string) => void;
-  onRemove: (itemId: string) => void;
 }
 
-export function CartItemCard({
-  item,
-  isSelected,
-  onToggleSelect,
-  onIncrease,
-  onDecrease,
-  onRemove,
-}: CartItemCardProps) {
+export function CartItemCard({ item, isSelected, onToggleSelect }: CartItemCardProps) {
   const router = useRouter();
   const { product, quantity, isAvailable, subtotal } = item;
+
+  const { updateQuantity, isPending: isUpdating } = useUpdateCartQuantity();
+  const { removeItem, isPending: isRemoving } = useRemoveCartItem();
 
   const isSoldOut = product.stock <= 0;
   const isLowStock = isAvailable && product.stock <= 5;
   const isMaxStock = quantity >= product.stock;
+
+  const handleIncrease = () => {
+    if (quantity < product.stock && !isUpdating) {
+      updateQuantity({ productId: product.id, quantity: quantity + 1 });
+    }
+  };
+
+  const handleDecrease = () => {
+    if (quantity > 1 && !isUpdating) {
+      updateQuantity({ productId: product.id, quantity: quantity - 1 });
+    }
+  };
+
+  const handleRemove = () => {
+    if (!isRemoving) {
+      removeItem(product.id);
+    }
+  };
 
   return (
     <View
@@ -53,7 +65,7 @@ export function CartItemCard({
           {isSelected && isAvailable && <Ionicons name="checkmark" size={13} color="#000000" />}
         </TouchableOpacity>
 
-        {/* Product Thumbnail (96px streetwear styling) */}
+        {/* Product Thumbnail */}
         <TouchableOpacity
           activeOpacity={0.85}
           onPress={() => router.push(`/product/${product.id}`)}
@@ -81,7 +93,7 @@ export function CartItemCard({
           )}
         </TouchableOpacity>
 
-        {/* Product Details (Height 24 matches thumbnail) */}
+        {/* Product Details */}
         <View className="h-24 flex-1 justify-between">
           {/* Top Row: Title & 1-Tap Delete */}
           <View>
@@ -97,9 +109,10 @@ export function CartItemCard({
               </TouchableOpacity>
 
               <TouchableOpacity
-                onPress={() => onRemove(item.id)}
+                onPress={handleRemove}
+                disabled={isRemoving}
                 activeOpacity={0.7}
-                className="rounded-full p-1"
+                className={`rounded-full p-1 ${isRemoving ? "opacity-30" : ""}`}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                 accessibilityLabel="Remove item"
               >
@@ -131,7 +144,7 @@ export function CartItemCard({
 
             {/* Right Group: Stock Status + Stepper */}
             <View className="flex-row items-center gap-2">
-              {/* English Stock Status Badge */}
+              {/* Stock Status Badge */}
               {!isAvailable ? (
                 <View
                   className={`rounded-md border px-2 py-0.5 ${
@@ -166,12 +179,12 @@ export function CartItemCard({
               {isAvailable ? (
                 <View className="bg-card flex-row items-center rounded-full border border-white/15 px-1 py-0.5">
                   <TouchableOpacity
-                    onPress={() => onDecrease(item.id)}
+                    onPress={handleDecrease}
                     activeOpacity={0.7}
-                    disabled={quantity <= 1}
+                    disabled={quantity <= 1 || isUpdating}
                     hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
                     className={`h-6 w-6 items-center justify-center rounded-full ${
-                      quantity <= 1 ? "opacity-30" : "bg-white/10"
+                      quantity <= 1 || isUpdating ? "opacity-30" : "bg-white/10"
                     }`}
                   >
                     <Ionicons name="remove" size={13} color="#FFFFFF" />
@@ -180,12 +193,12 @@ export function CartItemCard({
                   <Text className="w-5 text-center text-xs font-bold text-white">{quantity}</Text>
 
                   <TouchableOpacity
-                    onPress={() => onIncrease(item.id)}
+                    onPress={handleIncrease}
                     activeOpacity={0.7}
-                    disabled={isMaxStock}
+                    disabled={isMaxStock || isUpdating}
                     hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
                     className={`h-6 w-6 items-center justify-center rounded-full ${
-                      isMaxStock ? "opacity-30" : "bg-white/10"
+                      isMaxStock || isUpdating ? "opacity-30" : "bg-white/10"
                     }`}
                   >
                     <Ionicons name="add" size={13} color="#FFFFFF" />

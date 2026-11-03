@@ -22,6 +22,7 @@ export const API_ENDPOINTS = {
     ADD_ITEM: "/cart/items",
     UPDATE_ITEM: (productId: string) => `/cart/items/${productId}`,
     REMOVE_ITEM: (productId: string) => `/cart/items/${productId}`,
+    REMOVE_ITEMS: "/cart/items",
     CLEAR: "/cart",
   },
 } as const;

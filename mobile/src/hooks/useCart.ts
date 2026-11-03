@@ -1,37 +1,154 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient, QueryClient } from "@tanstack/react-query";
 import Toast from "react-native-toast-message";
 import { cartService } from "@/services/cart";
+import { useAuthStore } from "@/store/useAuthStore";
 import { getErrorMessage } from "@/constants/error";
-import { AddToCartRequest } from "@/types/cart";
+import { AddToCartRequest, CartResponse } from "@/types/cart";
 
 export const CART_QUERY_KEY = ["cart"] as const;
 
+interface ToastNotification {
+  text1: string;
+  text2: string;
+}
+
+// Shared helper to update cache and trigger success feedback toasts
+function syncCartCache(
+  queryClient: QueryClient,
+  updatedCart: CartResponse,
+  notification?: ToastNotification,
+) {
+  queryClient.setQueryData(CART_QUERY_KEY, updatedCart);
+  if (notification) {
+    Toast.show({
+      type: "success",
+      text1: notification.text1,
+      text2: notification.text2,
+    });
+  }
+}
+
+// Shared error handler
+function handleCartError(title: string, error: unknown) {
+  Toast.show({
+    type: "error",
+    text1: title,
+    text2: getErrorMessage(error),
+  });
+}
+
+// Query hook for fetching current user's cart
+export function useCart() {
+  const user = useAuthStore((state) => state.user);
+
+  const query = useQuery({
+    queryKey: CART_QUERY_KEY,
+    queryFn: () => cartService.getCart(),
+    enabled: !!user,
+  });
+
+  return {
+    cart: query.data,
+    items: query.data?.items ?? [],
+    isLoading: query.isLoading,
+    isRefetching: query.isRefetching,
+    refetch: query.refetch,
+  };
+}
+
+// Mutation hook to add an item to the cart
 export function useAddToCart() {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
     mutationFn: (request: AddToCartRequest) => cartService.addItemToCart(request),
-
-    onSuccess: (cart) => {
-      queryClient.setQueryData(CART_QUERY_KEY, cart);
-      Toast.show({
-        type: "success",
+    onSuccess: (cart) =>
+      syncCartCache(queryClient, cart, {
         text1: "Added to Bag",
         text2: "Item successfully added to your bag",
-      });
-    },
-
-    onError: (error) => {
-      Toast.show({
-        type: "error",
-        text1: "Failed to Add to Bag",
-        text2: getErrorMessage(error),
-      });
-    },
+      }),
+    onError: (error) => handleCartError("Failed to Add to Bag", error),
   });
 
   return {
     addToCart: mutation.mutate,
+    isPending: mutation.isPending,
+  };
+}
+
+// Mutation hook to update item quantity in the cart
+export function useUpdateCartQuantity() {
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation({
+    mutationFn: ({ productId, quantity }: { productId: string; quantity: number }) =>
+      cartService.updateCartItemQuantity(productId, { quantity }),
+    onSuccess: (updatedCart) => syncCartCache(queryClient, updatedCart),
+    onError: (error) => handleCartError("Update Failed", error),
+  });
+
+  return {
+    updateQuantity: mutation.mutate,
+    isPending: mutation.isPending,
+  };
+}
+
+// Mutation hook to remove a single item from the cart
+export function useRemoveCartItem() {
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation({
+    mutationFn: (productId: string) => cartService.removeItemFromCart(productId),
+    onSuccess: (updatedCart) =>
+      syncCartCache(queryClient, updatedCart, {
+        text1: "Removed from Bag",
+        text2: "Item was removed from your bag",
+      }),
+    onError: (error) => handleCartError("Delete Failed", error),
+  });
+
+  return {
+    removeItem: mutation.mutate,
+    isPending: mutation.isPending,
+  };
+}
+
+// Mutation hook to bulk remove multiple items from the cart
+export function useRemoveCartItems() {
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation({
+    mutationFn: (productIds: string[]) => cartService.removeItemsFromCart(productIds),
+    onSuccess: (updatedCart) =>
+      syncCartCache(queryClient, updatedCart, {
+        text1: "Removed from Bag",
+        text2: "Selected items removed from your bag",
+      }),
+    onError: (error) => handleCartError("Delete Failed", error),
+  });
+
+  return {
+    removeItems: mutation.mutate,
+    isPending: mutation.isPending,
+  };
+}
+
+// Mutation hook to clear all items from the cart
+export function useClearCart() {
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation({
+    mutationFn: () => cartService.clearCart(),
+    onSuccess: (updatedCart) =>
+      syncCartCache(queryClient, updatedCart, {
+        text1: "Bag Cleared",
+        text2: "All items removed from your bag",
+      }),
+    onError: (error) => handleCartError("Clear Failed", error),
+  });
+
+  return {
+    clearCart: mutation.mutate,
     isPending: mutation.isPending,
   };
 }

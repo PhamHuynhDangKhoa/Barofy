@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, TouchableOpacity } from "react-native";
+import { View, Text } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { PricingConfigResponse } from "@/types/config";
 import { formatVND } from "@/utils/format";
@@ -8,12 +8,9 @@ interface CartSummaryProps {
   selectedCount: number;
   subtotal: number;
   config: PricingConfigResponse;
-  onCheckout?: () => void;
 }
 
-export function CartSummary({ selectedCount, subtotal, config, onCheckout }: CartSummaryProps) {
-  const isCheckoutDisabled = selectedCount === 0;
-
+export function CartSummary({ selectedCount, subtotal, config }: CartSummaryProps) {
   const isFreeShipping = selectedCount > 0 && subtotal >= config.freeShippingThreshold;
   const isDiscountedShipping =
     selectedCount > 0 && !isFreeShipping && subtotal >= config.discountedShippingThreshold;
@@ -69,7 +66,7 @@ export function CartSummary({ selectedCount, subtotal, config, onCheckout }: Car
   };
 
   return (
-    <View className="mb-6 rounded-2xl border border-white/10 bg-surface p-4 shadow-sm">
+    <View className="mb-4 rounded-2xl border border-white/10 bg-surface p-4 shadow-sm">
       <Text className="text-sm font-bold uppercase tracking-wider text-white">Order Summary</Text>
 
       {/* Integrated Compact Free Shipping Tracker */}
@@ -143,31 +140,6 @@ export function CartSummary({ selectedCount, subtotal, config, onCheckout }: Car
           <Text className="text-xl font-black text-primary">{formatVND(totalAmount)}</Text>
         </View>
       </View>
-
-      {/* Checkout CTA */}
-      <TouchableOpacity
-        onPress={onCheckout}
-        disabled={isCheckoutDisabled}
-        activeOpacity={0.85}
-        className={`mt-5 flex-row items-center justify-center gap-2 rounded-full py-4 shadow-md ${
-          isCheckoutDisabled ? "bg-zinc-800" : "bg-primary"
-        }`}
-      >
-        <Text
-          className={`text-sm font-black tracking-wide ${
-            isCheckoutDisabled ? "text-zinc-500" : "text-black"
-          }`}
-        >
-          {selectedCount > 0
-            ? `Proceed to Checkout (${selectedCount})`
-            : "Select Items to Checkout"}
-        </Text>
-        <Ionicons
-          name="arrow-forward"
-          size={17}
-          color={isCheckoutDisabled ? "#71717A" : "#000000"}
-        />
-      </TouchableOpacity>
 
       {/* Trust Guarantees */}
       <View className="mt-4 flex-row items-center justify-around border-t border-white/5 pt-3">
