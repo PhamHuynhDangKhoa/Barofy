@@ -1,13 +1,13 @@
-import React, { useState } from "react";
+import React from "react";
 import { View, Text, TouchableOpacity, ActivityIndicator } from "react-native";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import Toast from "react-native-toast-message";
 import { ProductSummaryResponse } from "@/types/product";
 import { formatVND } from "@/utils/format";
 import { executeWithAuth } from "@/utils/auth";
 import { useAddToCart } from "@/hooks/useCart";
+import { useIsWishlisted, useToggleWishlist } from "@/hooks/useWishlist";
 
 interface ProductCardProps {
   product: ProductSummaryResponse;
@@ -15,19 +15,16 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const router = useRouter();
+
   const { addToCart, isPending } = useAddToCart();
-  const [isWishlisted, setIsWishlisted] = useState(false);
+  const isWishlisted = useIsWishlisted(product.id);
+  const { toggleWishlist, isPending: isTogglingWishlist } = useToggleWishlist();
+
   const isOutOfStock = product.stock <= 0;
 
   const handleWishlistPress = () => {
     executeWithAuth(() => {
-      const nextState = !isWishlisted;
-      setIsWishlisted(nextState);
-      Toast.show({
-        type: "info",
-        text1: nextState ? "Added to Wishlist" : "Removed from Wishlist",
-        text2: product.name,
-      });
+      toggleWishlist(product.id);
     }, "Sign in to save to your wishlist. Tap here to login.");
   };
 
@@ -67,13 +64,18 @@ export function ProductCard({ product }: ProductCardProps) {
         <TouchableOpacity
           activeOpacity={0.7}
           onPress={handleWishlistPress}
+          disabled={isTogglingWishlist}
           className="absolute right-2 top-2 h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-black/60"
         >
-          <Ionicons
-            name={isWishlisted ? "heart" : "heart-outline"}
-            size={13}
-            color={isWishlisted ? "#1DB954" : "#FFFFFF"}
-          />
+          {isTogglingWishlist ? (
+            <ActivityIndicator size={11} color="#1DB954" />
+          ) : (
+            <Ionicons
+              name={isWishlisted ? "heart" : "heart-outline"}
+              size={13}
+              color={isWishlisted ? "#1DB954" : "#FFFFFF"}
+            />
+          )}
         </TouchableOpacity>
 
         {/* Out of Stock Overlay */}

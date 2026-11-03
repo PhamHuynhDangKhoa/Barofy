@@ -25,4 +25,11 @@ export const API_ENDPOINTS = {
     REMOVE_ITEMS: "/cart/items",
     CLEAR: "/cart",
   },
+  WISHLIST: {
+    GET: "/wishlist",
+    ADD_ITEM: (productId: string) => `/wishlist/${productId}`,
+    REMOVE_ITEM: (productId: string) => `/wishlist/${productId}`,
+    REMOVE_ITEMS: "/wishlist/items",
+    CLEAR: "/wishlist",
+  },
 } as const;

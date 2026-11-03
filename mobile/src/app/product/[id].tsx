@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import {
   View,
   Text,
@@ -10,7 +10,6 @@ import {
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import Toast from "react-native-toast-message";
 import { useProductDetail } from "@/hooks/useProductDetail";
 import { useProducts } from "@/hooks/useProducts";
 import { ProductImageGallery } from "@/components/product/ProductImageGallery";
@@ -21,6 +20,7 @@ import { BrandFooter } from "@/components/common/BrandFooter";
 import { formatVND } from "@/utils/format";
 import { executeWithAuth } from "@/utils/auth";
 import { useAddToCart } from "@/hooks/useCart";
+import { useIsWishlisted, useToggleWishlist } from "@/hooks/useWishlist";
 
 export default function ProductDetailScreen() {
   // Route Params & Navigation
@@ -35,8 +35,9 @@ export default function ProductDetailScreen() {
     enabled: Boolean(categoryId),
   });
 
-  // Client UI State
-  const [isWishlisted, setIsWishlisted] = useState(false);
+  // Client Wishlist State
+  const isWishlisted = useIsWishlisted(id);
+  const { toggleWishlist, isPending: isTogglingWishlist } = useToggleWishlist();
 
   // Derived State
   const isOutOfStock = !product || product.stock <= 0;
@@ -69,13 +70,7 @@ export default function ProductDetailScreen() {
     if (!product) return;
 
     executeWithAuth(() => {
-      const nextState = !isWishlisted;
-      setIsWishlisted(nextState);
-      Toast.show({
-        type: "info",
-        text1: nextState ? "Added to Wishlist" : "Removed from Wishlist",
-        text2: product.name,
-      });
+      toggleWishlist(product.id);
     }, "Sign in to save items to your wishlist. Tap here to login.");
   };
 
@@ -132,15 +127,20 @@ export default function ProductDetailScreen() {
         <View className="flex-row items-center gap-2.5">
           <TouchableOpacity
             onPress={handleToggleWishlist}
+            disabled={isTogglingWishlist}
             activeOpacity={0.7}
             accessibilityLabel="Toggle wishlist"
             className="h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/60 shadow-md backdrop-blur-md"
           >
-            <Ionicons
-              name={isWishlisted ? "heart" : "heart-outline"}
-              size={20}
-              color={isWishlisted ? "#1DB954" : "#FFFFFF"}
-            />
+            {isTogglingWishlist ? (
+              <ActivityIndicator size={16} color="#1DB954" />
+            ) : (
+              <Ionicons
+                name={isWishlisted ? "heart" : "heart-outline"}
+                size={20}
+                color={isWishlisted ? "#1DB954" : "#FFFFFF"}
+              />
+            )}
           </TouchableOpacity>
 
           <TouchableOpacity
