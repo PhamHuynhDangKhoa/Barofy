@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuthStore, authActions } from "@/store/useAuthStore";
 import { ScreenHeader, HeaderIconButton } from "@/components/common/ScreenHeader";
@@ -10,6 +11,7 @@ import { ProfileMenuItem } from "@/components/profile/ProfileMenuItem";
 import { confirm } from "@/store/useConfirmStore";
 
 export default function ProfileScreen() {
+  const router = useRouter();
   const user = useAuthStore((state) => state.user);
 
   const handleLogout = () => {
@@ -53,7 +55,11 @@ export default function ProfileScreen() {
           </Text>
           <View className="overflow-hidden rounded-2xl border border-white/20 bg-surface">
             <ProfileMenuItem icon="receipt-outline" title="My Orders" />
-            <ProfileMenuItem icon="heart-outline" title="Wishlist" />
+            <ProfileMenuItem
+              icon="heart-outline"
+              title="Wishlist"
+              onPress={() => router.push("/wishlist")}
+            />
             <ProfileMenuItem icon="location-outline" title="Shipping Addresses" isLast={true} />
           </View>
         </View>

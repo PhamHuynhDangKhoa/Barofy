@@ -1,3 +1,8 @@
+export interface WishlistCategoryResponse {
+  id: string;
+  name: string;
+}
+
 export interface WishlistProductResponse {
   id: string;
   name: string;
@@ -5,6 +10,7 @@ export interface WishlistProductResponse {
   price: number;
   stock: number;
   isAvailable: boolean;
+  category?: WishlistCategoryResponse;
 }
 
 export interface WishlistItemResponse {
