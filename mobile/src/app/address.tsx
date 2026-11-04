@@ -1,5 +1,12 @@
 import React, { useState } from "react";
-import { View, Text, ScrollView, TouchableOpacity, RefreshControl } from "react-native";
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  RefreshControl,
+  ActivityIndicator,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
@@ -7,25 +14,17 @@ import { AuthGuard } from "@/components/common/AuthGuard";
 import { AddressCard } from "@/components/address/AddressCard";
 import { AddressEmptyState } from "@/components/address/AddressEmptyState";
 import { AddressFormModal } from "@/components/address/AddressFormModal";
-import { MOCK_ADDRESSES } from "@/mocks/address";
+import { useAddresses } from "@/hooks/useAddresses";
 import { AddressResponse } from "@/types/address";
 
 export default function AddressScreen() {
   const router = useRouter();
 
-  const [addresses] = useState<AddressResponse[]>(MOCK_ADDRESSES);
-  const [isRefreshing, setIsRefreshing] = useState(false);
+  const { addresses, isLoading, isRefetching, refetch } = useAddresses();
 
   // Form modal state
   const [isFormVisible, setIsFormVisible] = useState(false);
   const [editingAddress, setEditingAddress] = useState<AddressResponse | null>(null);
-
-  const handleRefresh = () => {
-    setIsRefreshing(true);
-    setTimeout(() => {
-      setIsRefreshing(false);
-    }, 600);
-  };
 
   const handleAddNew = () => {
     setEditingAddress(null);
@@ -57,7 +56,11 @@ export default function AddressScreen() {
 
       <AuthGuard>
         {/* Content Body */}
-        {addresses.length === 0 ? (
+        {isLoading ? (
+          <View className="flex-1 items-center justify-center">
+            <ActivityIndicator size="large" color="#1DB954" />
+          </View>
+        ) : addresses.length === 0 ? (
           <AddressEmptyState onAddNew={handleAddNew} />
         ) : (
           <View className="flex-1">
@@ -67,8 +70,10 @@ export default function AddressScreen() {
               className="flex-1"
               refreshControl={
                 <RefreshControl
-                  refreshing={isRefreshing}
-                  onRefresh={handleRefresh}
+                  refreshing={isRefetching}
+                  onRefresh={() => {
+                    refetch();
+                  }}
                   tintColor="#1DB954"
                   colors={["#1DB954"]}
                 />
@@ -84,7 +89,11 @@ export default function AddressScreen() {
 
               {/* Address Cards List */}
               {addresses.map((address) => (
-                <AddressCard key={address.id} address={address} onEdit={handleEdit} />
+                <AddressCard
+                  key={address.id}
+                  address={address}
+                  onEdit={() => handleEdit(address)}
+                />
               ))}
             </ScrollView>
 

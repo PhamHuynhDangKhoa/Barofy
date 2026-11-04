@@ -1,7 +1,7 @@
 import { useState } from "react";
-import Toast from "react-native-toast-message";
 import { AddressRequest, AddressResponse, EMPTY_ADDRESS_FORM } from "@/types/address";
 import { addressSchema } from "@/validators/address";
+import { useCreateAddress, useUpdateAddress } from "@/hooks/useAddresses";
 
 interface UseAddressFormProps {
   initialData?: AddressResponse | null;
@@ -17,6 +17,10 @@ export function useAddressForm({ initialData, onClose }: UseAddressFormProps) {
   const [form, setForm] = useState<AddressRequest>(() => getInitialForm(initialData));
   const [errors, setErrors] = useState<AddressFormErrors>({});
 
+  const { createAddress, isCreating } = useCreateAddress();
+  const { updateAddress, isUpdating } = useUpdateAddress();
+  const isSaving = isCreating || isUpdating;
+
   const resetForm = () => {
     setForm(getInitialForm(initialData));
     setErrors({});
@@ -27,10 +31,6 @@ export function useAddressForm({ initialData, onClose }: UseAddressFormProps) {
     if (errors[key]) {
       setErrors((prev) => ({ ...prev, [key]: undefined }));
     }
-  };
-
-  const handleSelectPreset = (preset: string) => {
-    updateField("label", preset === "Other" ? "" : preset);
   };
 
   const validate = (): boolean => {
@@ -51,27 +51,32 @@ export function useAddressForm({ initialData, onClose }: UseAddressFormProps) {
   };
 
   const handleSave = () => {
-    if (!validate()) return;
+    if (!validate() || isSaving) return;
 
-    Toast.show({
-      type: "success",
-      text1: initialData ? "Address Updated" : "Address Added",
-      text2: initialData
-        ? "Shipping address has been updated"
-        : "New shipping address added successfully",
-    });
-    onClose();
+    const payload: AddressRequest = {
+      label: form.label.trim(),
+      fullName: form.fullName.trim(),
+      phoneNumber: form.phoneNumber.trim(),
+      streetAddress: form.streetAddress.trim(),
+      ward: form.ward.trim(),
+      state: form.state.trim(),
+      city: form.city.trim(),
+      zipCode: form.zipCode?.trim() || undefined,
+      isDefault: form.isDefault,
+    };
+
+    if (initialData?.id) {
+      updateAddress({ id: initialData.id, data: payload }, { onSuccess: onClose });
+    } else {
+      createAddress(payload, { onSuccess: onClose });
+    }
   };
-
-  const activePreset =
-    form.label === "Home" ? "Home" : form.label === "Office" ? "Office" : "Other";
 
   return {
     form,
     errors,
-    activePreset,
+    isSaving,
     updateField,
-    handleSelectPreset,
     handleSave,
     resetForm,
   };

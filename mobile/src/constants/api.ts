@@ -32,4 +32,12 @@ export const API_ENDPOINTS = {
     REMOVE_ITEMS: "/wishlist/items",
     CLEAR: "/wishlist",
   },
+  ADDRESSES: {
+    LIST: "/addresses",
+    DEFAULT: "/addresses/default",
+    CREATE: "/addresses",
+    UPDATE: (id: string) => `/addresses/${id}`,
+    SET_DEFAULT: (id: string) => `/addresses/${id}/default`,
+    DELETE: (id: string) => `/addresses/${id}`,
+  },
 } as const;

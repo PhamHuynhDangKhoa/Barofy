@@ -11,6 +11,7 @@ import {
   TouchableWithoutFeedback,
   Keyboard,
   TextInput,
+  ActivityIndicator,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { AddressResponse } from "@/types/address";
@@ -28,9 +29,20 @@ const PRESET_LABELS: { label: string; icon: keyof typeof Ionicons.glyphMap }[] =
   { label: "Other", icon: "location-outline" },
 ];
 
+const getActivePreset = (label: string): string => {
+  if (label === "Home" || label === "Office") {
+    return label;
+  }
+  return "Other";
+};
+
 export function AddressFormModal({ visible, initialData, onClose }: AddressFormModalProps) {
-  const { form, errors, activePreset, updateField, handleSelectPreset, handleSave, resetForm } =
-    useAddressForm({ initialData, onClose });
+  const { form, errors, isSaving, updateField, handleSave, resetForm } = useAddressForm({
+    initialData,
+    onClose,
+  });
+
+  const activePreset = getActivePreset(form.label);
 
   return (
     <Modal
@@ -89,7 +101,9 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                       <TouchableOpacity
                         key={item.label}
                         activeOpacity={0.7}
-                        onPress={() => handleSelectPreset(item.label)}
+                        onPress={() =>
+                          updateField("label", item.label === "Other" ? "" : item.label)
+                        }
                         className={`flex-row items-center gap-1.5 rounded-full border px-3 py-1.5 ${
                           isSelected
                             ? "border-primary bg-primary/20"
@@ -130,7 +144,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                       placeholder="Address label (e.g. Home, Office, Gym) *"
                       placeholderTextColor="#71717A"
                       maxLength={50}
-                      className="flex-1 text-xs text-white"
+                      className="flex-1 text-[13px] text-white"
                       value={form.label}
                       onChangeText={(val) => updateField("label", val)}
                     />
@@ -164,7 +178,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                         placeholder="Receiver name *"
                         placeholderTextColor="#71717A"
                         maxLength={100}
-                        className="flex-1 text-xs text-white"
+                        className="flex-1 text-[13px] text-white"
                         value={form.fullName}
                         onChangeText={(val) => updateField("fullName", val)}
                       />
@@ -192,7 +206,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                         placeholderTextColor="#71717A"
                         keyboardType="phone-pad"
                         maxLength={16}
-                        className="flex-1 text-xs text-white"
+                        className="flex-1 text-[13px] text-white"
                         value={form.phoneNumber}
                         onChangeText={(val) => updateField("phoneNumber", val)}
                       />
@@ -230,7 +244,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                         placeholder="City *"
                         placeholderTextColor="#71717A"
                         maxLength={100}
-                        className="flex-1 text-xs text-white"
+                        className="flex-1 text-[13px] text-white"
                         value={form.city}
                         onChangeText={(val) => updateField("city", val)}
                       />
@@ -256,7 +270,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                         placeholder="District *"
                         placeholderTextColor="#71717A"
                         maxLength={100}
-                        className="flex-1 text-xs text-white"
+                        className="flex-1 text-[13px] text-white"
                         value={form.state}
                         onChangeText={(val) => updateField("state", val)}
                       />
@@ -285,7 +299,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                         placeholder="Ward / Commune *"
                         placeholderTextColor="#71717A"
                         maxLength={100}
-                        className="flex-1 text-xs text-white"
+                        className="flex-1 text-[13px] text-white"
                         value={form.ward}
                         onChangeText={(val) => updateField("ward", val)}
                       />
@@ -308,7 +322,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                         placeholderTextColor="#71717A"
                         keyboardType="numeric"
                         maxLength={20}
-                        className="flex-1 text-xs text-white"
+                        className="flex-1 text-[13px] text-white"
                         value={form.zipCode}
                         onChangeText={(val) => updateField("zipCode", val)}
                       />
@@ -333,7 +347,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                       placeholder="Street name, house / apartment number *"
                       placeholderTextColor="#71717A"
                       maxLength={255}
-                      className="flex-1 text-xs text-white"
+                      className="flex-1 text-[13px] text-white"
                       value={form.streetAddress}
                       onChangeText={(val) => updateField("streetAddress", val)}
                     />
@@ -356,19 +370,28 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                   onValueChange={(val) => updateField("isDefault", val)}
                   trackColor={{ false: "#3F3F46", true: "#1DB954" }}
                   thumbColor="#FFFFFF"
-                  style={{ transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] }}
+                  style={{ transform: [{ scaleX: 0.85 }, { scaleY: 0.85 }] }}
                 />
-                <Text className="text-xs font-bold text-white">Default Address</Text>
+                <Text className="text-sm font-bold text-white">Default Address</Text>
               </View>
 
               {/* Save Address CTA Button */}
               <TouchableOpacity
                 activeOpacity={0.85}
                 onPress={handleSave}
+                disabled={isSaving}
                 className="h-10 flex-row items-center justify-center gap-1.5 rounded-full bg-primary px-5 shadow-md"
               >
-                <Ionicons name="checkmark" size={15} color="#000000" />
-                <Text className="text-xs font-black tracking-wide text-black">Save Address</Text>
+                {isSaving ? (
+                  <ActivityIndicator size="small" color="#000000" />
+                ) : (
+                  <>
+                    <Ionicons name="checkmark" size={16} color="#000000" />
+                    <Text className="text-sm font-black tracking-wide text-black">
+                      Save Address
+                    </Text>
+                  </>
+                )}
               </TouchableOpacity>
             </View>
           </KeyboardAvoidingView>
