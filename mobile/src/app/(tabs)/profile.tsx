@@ -60,7 +60,12 @@ export default function ProfileScreen() {
               title="Wishlist"
               onPress={() => router.push("/wishlist")}
             />
-            <ProfileMenuItem icon="location-outline" title="Shipping Addresses" isLast={true} />
+            <ProfileMenuItem
+              icon="location-outline"
+              title="Shipping Addresses"
+              isLast={true}
+              onPress={() => router.push("/address")}
+            />
           </View>
         </View>
 
