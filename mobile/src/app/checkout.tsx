@@ -14,8 +14,8 @@ import {
 import { CheckoutPricingSection } from "@/components/checkout/CheckoutPricingSection";
 import { useDefaultAddress } from "@/hooks/useAddresses";
 import { useSelectedCartItems } from "@/hooks/useCart";
+import { useCreateOrder } from "@/hooks/useOrders";
 import { getErrorMessage } from "@/constants/error";
-import { MOCK_ORDER_SHIPPED } from "@/mocks/order";
 
 export default function CheckoutScreen() {
   const router = useRouter();
@@ -32,9 +32,13 @@ export default function CheckoutScreen() {
     error: cartError,
   } = useSelectedCartItems(cartItemIds);
 
+  const { createOrder, isPending: isPlacingOrder } = useCreateOrder();
+
   const isLoading = isLoadingAddress || isLoadingCart;
 
   const handlePlaceOrder = () => {
+    if (isPlacingOrder) return;
+
     if (!defaultAddress) {
       Toast.show({
         type: "error",
@@ -44,13 +48,18 @@ export default function CheckoutScreen() {
       return;
     }
 
-    Toast.show({
-      type: "success",
-      text1: "Order Placed",
-      text2: `Order created successfully with ${items.length} items!`,
-    });
-
-    router.replace(`/order/${MOCK_ORDER_SHIPPED.id}`);
+    createOrder(
+      {
+        addressId: defaultAddress.id,
+        paymentMethod,
+        cartItemIds,
+      },
+      {
+        onSuccess: (newOrder) => {
+          router.replace(`/order/${newOrder.id}`);
+        },
+      },
+    );
   };
 
   return (
@@ -133,14 +142,23 @@ export default function CheckoutScreen() {
             <View className="border-t border-white/10 bg-[#161616] px-4 py-3 pb-6">
               <TouchableOpacity
                 activeOpacity={0.88}
+                disabled={isPlacingOrder}
                 onPress={handlePlaceOrder}
-                className="h-14 w-full flex-row items-center justify-center gap-2 rounded-full bg-primary shadow-xl"
+                className={`h-14 w-full flex-row items-center justify-center gap-2 rounded-full bg-primary shadow-xl ${
+                  isPlacingOrder ? "opacity-60" : ""
+                }`}
                 accessibilityLabel="Confirm and Pay"
               >
-                <Ionicons name="lock-closed" size={17} color="#000000" />
-                <Text className="text-base font-black tracking-tight text-black">
-                  Confirm & Pay
-                </Text>
+                {isPlacingOrder ? (
+                  <ActivityIndicator size="small" color="#000000" />
+                ) : (
+                  <>
+                    <Ionicons name="lock-closed" size={17} color="#000000" />
+                    <Text className="text-base font-black tracking-tight text-black">
+                      Confirm & Pay
+                    </Text>
+                  </>
+                )}
               </TouchableOpacity>
             </View>
           </>

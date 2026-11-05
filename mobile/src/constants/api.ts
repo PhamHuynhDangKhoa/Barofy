@@ -41,4 +41,10 @@ export const API_ENDPOINTS = {
     SET_DEFAULT: (id: string) => `/addresses/${id}/default`,
     DELETE: (id: string) => `/addresses/${id}`,
   },
+  ORDERS: {
+    CREATE: "/orders",
+    LIST: "/orders",
+    DETAIL: (id: string) => `/orders/${id}`,
+    CANCEL: (id: string) => `/orders/${id}/cancel`,
+  },
 } as const;

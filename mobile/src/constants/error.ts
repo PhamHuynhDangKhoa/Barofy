@@ -14,6 +14,12 @@ export const ERROR_MESSAGES = {
   CART_ITEM_NOT_FOUND: "Item not found in cart.",
   CART_EMPTY: "Your cart is currently empty.",
 
+  // Order & Address
+  ORDER_NOT_FOUND: "Order not found.",
+  ORDER_CANNOT_BE_CANCELLED: "Order cannot be cancelled in its current state.",
+  ORDER_STATUS_INVALID: "Invalid order status transition.",
+  ADDRESS_NOT_FOUND: "Shipping address not found.",
+
   // Network & System
   INVALID_INPUT: "Invalid information. Please check again.",
   NETWORK_ERROR: "No internet connection. Please retry.",
