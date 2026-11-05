@@ -21,7 +21,6 @@ export function useAddresses() {
     isLoading: query.isLoading,
     isRefetching: query.isRefetching,
     refetch: query.refetch,
-    error: query.error,
   };
 }
 
@@ -37,8 +36,6 @@ export function useDefaultAddress() {
   return {
     defaultAddress: query.data ?? null,
     isLoading: query.isLoading,
-    isRefetching: query.isRefetching,
-    refetch: query.refetch,
   };
 }
 

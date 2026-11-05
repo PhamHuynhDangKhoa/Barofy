@@ -6,6 +6,7 @@ import {
   AddToCartRequest,
   UpdateCartItemRequest,
   RemoveCartItemsRequest,
+  GetSelectedCartItemsRequest,
 } from "@/types/cart";
 
 async function getCart(): Promise<CartResponse> {
@@ -49,6 +50,15 @@ async function clearCart(): Promise<CartResponse> {
   return response.data.data!;
 }
 
+async function getSelectedCartItems(cartItemIds: string[]): Promise<CartResponse> {
+  const payload: GetSelectedCartItemsRequest = { cartItemIds };
+  const response = await api.post<ApiResponse<CartResponse>>(
+    API_ENDPOINTS.CART.GET_SELECTED_ITEMS,
+    payload,
+  );
+  return response.data.data!;
+}
+
 export const cartService = {
   getCart,
   addItemToCart,
@@ -56,4 +66,5 @@ export const cartService = {
   removeItemFromCart,
   removeItemsFromCart,
   clearCart,
+  getSelectedCartItems,
 };

@@ -33,3 +33,7 @@ export interface UpdateCartItemRequest {
 export interface RemoveCartItemsRequest {
   productIds: string[];
 }
+
+export interface GetSelectedCartItemsRequest {
+  cartItemIds: string[];
+}

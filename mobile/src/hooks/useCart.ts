@@ -56,6 +56,26 @@ export function useCart() {
   };
 }
 
+// Query hook for fetching selected cart items for checkout
+export function useSelectedCartItems(cartItemIds: string[]) {
+  const user = useAuthStore((state) => state.user);
+  const serializedIds = cartItemIds.slice().sort().join(",");
+
+  const query = useQuery({
+    queryKey: [...CART_QUERY_KEY, "selected", serializedIds] as const,
+    queryFn: () => cartService.getSelectedCartItems(cartItemIds),
+    enabled: !!user && cartItemIds.length > 0,
+    staleTime: 0,
+  });
+
+  return {
+    cart: query.data,
+    items: query.data?.items ?? [],
+    isLoading: query.isLoading,
+    error: query.error,
+  };
+}
+
 // Mutation hook to add an item to the cart
 export function useAddToCart() {
   const queryClient = useQueryClient();
