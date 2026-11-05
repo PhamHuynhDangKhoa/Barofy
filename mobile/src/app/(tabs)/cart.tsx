@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { View, ScrollView, ActivityIndicator, RefreshControl } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
 import Toast from "react-native-toast-message";
 import { ScreenHeader, HeaderIconButton } from "@/components/common/ScreenHeader";
 import { AuthGuard } from "@/components/common/AuthGuard";
@@ -14,6 +15,8 @@ import { confirm } from "@/store/useConfirmStore";
 import { MOCK_PRICING_CONFIG } from "@/mocks/config";
 
 export default function CartScreen() {
+  const router = useRouter();
+
   // Fetch data Cart
   const { items, isLoading, isRefetching, refetch } = useCart();
 
@@ -78,10 +81,9 @@ export default function CartScreen() {
       return;
     }
 
-    Toast.show({
-      type: "success",
-      text1: "Checkout",
-      text2: `Proceeding to checkout with ${selectedCount} items...`,
+    router.push({
+      pathname: "/checkout",
+      params: { cartItemIds: selectedIds.join(",") },
     });
   };
 
