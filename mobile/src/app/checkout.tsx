@@ -15,6 +15,7 @@ import { CheckoutPricingSection } from "@/components/checkout/CheckoutPricingSec
 import { useDefaultAddress } from "@/hooks/useAddresses";
 import { useSelectedCartItems } from "@/hooks/useCart";
 import { getErrorMessage } from "@/constants/error";
+import { MOCK_ORDER_SHIPPED } from "@/mocks/order";
 
 export default function CheckoutScreen() {
   const router = useRouter();
@@ -45,9 +46,11 @@ export default function CheckoutScreen() {
 
     Toast.show({
       type: "success",
-      text1: "Mock Order Placed",
-      text2: `Checkout UI simulation completed for ${items.length} items!`,
+      text1: "Order Placed",
+      text2: `Order created successfully with ${items.length} items!`,
     });
+
+    router.replace(`/order/${MOCK_ORDER_SHIPPED.id}`);
   };
 
   return (

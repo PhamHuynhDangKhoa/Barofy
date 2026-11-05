@@ -10,3 +10,16 @@ export function formatVND(amount: number | string | null | undefined): string {
 
   return `${num.toLocaleString("vi-VN")}\u00A0₫`;
 }
+
+export function formatDateTime(isoString?: string | null): string | null {
+  if (!isoString) return null;
+  const date = new Date(isoString);
+  if (isNaN(date.getTime())) return null;
+
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
