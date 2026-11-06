@@ -1,7 +1,13 @@
 import { api } from "@/libs/axios";
 import { API_ENDPOINTS } from "@/constants/api";
 import { ApiResponse } from "@/types/api";
-import { CreateOrderRequest, OrderDetailResponse, OrderSummaryResponse } from "@/types/order";
+import {
+  CreateOrderRequest,
+  OrderDetailResponse,
+  OrderFilterRequest,
+  OrderStatusCountResponse,
+  OrderSummaryResponse,
+} from "@/types/order";
 
 async function createOrder(data: CreateOrderRequest): Promise<OrderDetailResponse> {
   const response = await api.post<ApiResponse<OrderDetailResponse>>(
@@ -11,9 +17,18 @@ async function createOrder(data: CreateOrderRequest): Promise<OrderDetailRespons
   return response.data.data!;
 }
 
-async function getMyOrders(): Promise<OrderSummaryResponse[]> {
-  const response = await api.get<ApiResponse<OrderSummaryResponse[]>>(API_ENDPOINTS.ORDERS.LIST);
+async function getMyOrders(filter?: OrderFilterRequest): Promise<OrderSummaryResponse[]> {
+  const response = await api.get<ApiResponse<OrderSummaryResponse[]>>(API_ENDPOINTS.ORDERS.LIST, {
+    params: filter,
+  });
   return response.data.data ?? [];
+}
+
+async function getMyOrderStatusCounts(): Promise<OrderStatusCountResponse> {
+  const response = await api.get<ApiResponse<OrderStatusCountResponse>>(
+    API_ENDPOINTS.ORDERS.STATUS_COUNTS,
+  );
+  return response.data.data!;
 }
 
 async function getOrderDetail(id: string): Promise<OrderDetailResponse> {
@@ -31,6 +46,7 @@ async function cancelOrder(id: string): Promise<OrderDetailResponse> {
 export const orderService = {
   createOrder,
   getMyOrders,
+  getMyOrderStatusCounts,
   getOrderDetail,
   cancelOrder,
 };

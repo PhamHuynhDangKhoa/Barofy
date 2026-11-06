@@ -1,5 +1,12 @@
-import React, { useState, useMemo } from "react";
-import { View, Text, FlatList, TouchableOpacity, RefreshControl } from "react-native";
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  FlatList,
+  TouchableOpacity,
+  RefreshControl,
+  ActivityIndicator,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
@@ -9,53 +16,22 @@ import { OrderStatusFilterTabs } from "@/components/order/list/OrderStatusFilter
 import { OrderSortDropdown } from "@/components/order/list/OrderSortDropdown";
 import { OrderListEmptyState } from "@/components/order/list/OrderListEmptyState";
 import { OrderFilterStatus, OrderSortOption } from "@/components/order/list/types";
-import { MOCK_ORDER_SUMMARIES } from "@/mocks/order";
+import { useOrders, useOrderStatusCounts } from "@/hooks/useOrders";
+import { OrderFilterRequest } from "@/types/order";
 
 export default function OrderListScreen() {
   const router = useRouter();
   const [selectedStatus, setSelectedStatus] = useState<OrderFilterStatus>("ALL");
   const [selectedSort, setSelectedSort] = useState<OrderSortOption>("created_at_desc");
-  const [refreshing, setRefreshing] = useState(false);
 
-  // Filter and sort orders
-  const filteredOrders = useMemo(() => {
-    const list =
-      selectedStatus === "ALL"
-        ? [...MOCK_ORDER_SUMMARIES]
-        : MOCK_ORDER_SUMMARIES.filter((order) => order.status === selectedStatus);
+  // Filter params sent to backend
+  const filter: OrderFilterRequest = {
+    status: selectedStatus === "ALL" ? undefined : selectedStatus,
+    sort: selectedSort,
+  };
 
-    switch (selectedSort) {
-      case "created_at_asc":
-        return list.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
-      case "updated_at_desc":
-        return list.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-      case "updated_at_asc":
-        return list.sort((a, b) => a.updatedAt.localeCompare(b.updatedAt));
-      case "created_at_desc":
-      default:
-        return list.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-    }
-  }, [selectedStatus, selectedSort]);
-
-  // Tab counts
-  const statusCounts = useMemo(() => {
-    const counts: Partial<Record<OrderFilterStatus, number>> = {
-      ALL: MOCK_ORDER_SUMMARIES.length,
-      PENDING: 0,
-      CONFIRMED: 0,
-      SHIPPED: 0,
-      DELIVERED: 0,
-      CANCELLED: 0,
-    };
-
-    MOCK_ORDER_SUMMARIES.forEach((order) => {
-      if (counts[order.status] !== undefined) {
-        counts[order.status]! += 1;
-      }
-    });
-
-    return counts;
-  }, []);
+  const { orders, isLoading, isRefetching, refetch } = useOrders(filter);
+  const { counts, refetch: refetchCounts } = useOrderStatusCounts();
 
   const handleGoBack = () => {
     if (router.canGoBack()) {
@@ -66,10 +42,8 @@ export default function OrderListScreen() {
   };
 
   const handleRefresh = () => {
-    setRefreshing(true);
-    setTimeout(() => {
-      setRefreshing(false);
-    }, 600);
+    refetch();
+    refetchCounts();
   };
 
   return (
@@ -101,50 +75,56 @@ export default function OrderListScreen() {
             <OrderStatusFilterTabs
               selectedStatus={selectedStatus}
               onSelectStatus={setSelectedStatus}
-              statusCounts={statusCounts}
+              statusCounts={counts}
             />
           </View>
 
           {/* Sub-header: count & sort dropdown */}
           <View className="flex-row items-center justify-between px-4 py-2">
             <Text className="text-xs font-semibold text-zinc-400">
-              {filteredOrders.length} {filteredOrders.length === 1 ? "order" : "orders"}
+              {orders.length} {orders.length === 1 ? "order" : "orders"}
             </Text>
 
             <OrderSortDropdown selectedSort={selectedSort} onSelectSort={setSelectedSort} />
           </View>
 
-          {/* Orders List */}
-          <FlatList
-            data={filteredOrders}
-            keyExtractor={(item) => item.id}
-            renderItem={({ item }) => <OrderCard order={item} />}
-            ItemSeparatorComponent={() => <View className="h-3" />}
-            ListEmptyComponent={
-              <OrderListEmptyState
-                filterStatus={selectedStatus}
-                onResetFilter={() => {
-                  setSelectedStatus("ALL");
-                  setSelectedSort("created_at_desc");
-                }}
-              />
-            }
-            contentContainerStyle={{
-              paddingHorizontal: 16,
-              paddingTop: 8,
-              paddingBottom: 24,
-              flexGrow: 1,
-            }}
-            showsVerticalScrollIndicator={false}
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={handleRefresh}
-                tintColor="#1DB954"
-                colors={["#1DB954"]}
-              />
-            }
-          />
+          {/* Orders List or Initial Loading Spinner */}
+          {isLoading && !isRefetching ? (
+            <View className="flex-1 items-center justify-center">
+              <ActivityIndicator size="large" color="#1DB954" />
+            </View>
+          ) : (
+            <FlatList
+              data={orders}
+              keyExtractor={(item) => item.id}
+              renderItem={({ item }) => <OrderCard order={item} />}
+              ItemSeparatorComponent={() => <View className="h-3" />}
+              ListEmptyComponent={
+                <OrderListEmptyState
+                  filterStatus={selectedStatus}
+                  onResetFilter={() => {
+                    setSelectedStatus("ALL");
+                    setSelectedSort("created_at_desc");
+                  }}
+                />
+              }
+              contentContainerStyle={{
+                paddingHorizontal: 16,
+                paddingTop: 8,
+                paddingBottom: 24,
+                flexGrow: 1,
+              }}
+              showsVerticalScrollIndicator={false}
+              refreshControl={
+                <RefreshControl
+                  refreshing={isRefetching}
+                  onRefresh={handleRefresh}
+                  tintColor="#1DB954"
+                  colors={["#1DB954"]}
+                />
+              }
+            />
+          )}
         </View>
       </AuthGuard>
     </SafeAreaView>

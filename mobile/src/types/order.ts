@@ -79,3 +79,17 @@ export interface CreateOrderRequest {
   paymentMethod: PaymentMethod;
   cartItemIds: string[];
 }
+
+export interface OrderFilterRequest {
+  status?: OrderStatus;
+  sort?: string;
+}
+
+export interface OrderStatusCountResponse {
+  all: number;
+  pending: number;
+  confirmed: number;
+  shipped: number;
+  delivered: number;
+  cancelled: number;
+}

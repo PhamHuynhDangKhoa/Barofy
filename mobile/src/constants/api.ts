@@ -44,6 +44,7 @@ export const API_ENDPOINTS = {
   ORDERS: {
     CREATE: "/orders",
     LIST: "/orders",
+    STATUS_COUNTS: "/orders/status-counts",
     DETAIL: (id: string) => `/orders/${id}`,
     CANCEL: (id: string) => `/orders/${id}/cancel`,
   },

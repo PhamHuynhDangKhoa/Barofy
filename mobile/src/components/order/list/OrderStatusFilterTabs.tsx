@@ -1,20 +1,25 @@
 import React from "react";
 import { ScrollView, Text, TouchableOpacity } from "react-native";
 import { OrderFilterStatus } from "./types";
+import { OrderStatusCountResponse } from "@/types/order";
 
 export interface OrderStatusFilterTabsProps {
   selectedStatus: OrderFilterStatus;
   onSelectStatus: (status: OrderFilterStatus) => void;
-  statusCounts?: Partial<Record<OrderFilterStatus, number>>;
+  statusCounts?: OrderStatusCountResponse;
 }
 
-const FILTER_TABS: { id: OrderFilterStatus; label: string }[] = [
-  { id: "ALL", label: "All" },
-  { id: "PENDING", label: "Pending" },
-  { id: "CONFIRMED", label: "Confirmed" },
-  { id: "SHIPPED", label: "Shipped" },
-  { id: "DELIVERED", label: "Delivered" },
-  { id: "CANCELLED", label: "Cancelled" },
+const FILTER_TABS: {
+  id: OrderFilterStatus;
+  label: string;
+  countKey: keyof OrderStatusCountResponse;
+}[] = [
+  { id: "ALL", label: "All", countKey: "all" },
+  { id: "PENDING", label: "Pending", countKey: "pending" },
+  { id: "CONFIRMED", label: "Confirmed", countKey: "confirmed" },
+  { id: "SHIPPED", label: "Shipped", countKey: "shipped" },
+  { id: "DELIVERED", label: "Delivered", countKey: "delivered" },
+  { id: "CANCELLED", label: "Cancelled", countKey: "cancelled" },
 ];
 
 export function OrderStatusFilterTabs({
@@ -36,7 +41,7 @@ export function OrderStatusFilterTabs({
     >
       {FILTER_TABS.map((tab) => {
         const isSelected = selectedStatus === tab.id;
-        const count = statusCounts?.[tab.id];
+        const count = statusCounts?.[tab.countKey];
 
         return (
           <TouchableOpacity

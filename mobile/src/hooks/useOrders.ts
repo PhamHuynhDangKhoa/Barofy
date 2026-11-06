@@ -4,21 +4,38 @@ import { orderService } from "@/services/order";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getErrorMessage } from "@/constants/error";
 import { CART_QUERY_KEY } from "@/hooks/useCart";
-import { CreateOrderRequest, OrderDetailResponse } from "@/types/order";
+import { CreateOrderRequest, OrderDetailResponse, OrderFilterRequest } from "@/types/order";
 
 export const ORDERS_QUERY_KEY = ["orders"] as const;
 
-export function useOrders() {
+export function useOrders(filter?: OrderFilterRequest) {
   const user = useAuthStore((state) => state.user);
 
   const query = useQuery({
-    queryKey: ORDERS_QUERY_KEY,
-    queryFn: () => orderService.getMyOrders(),
+    queryKey: [...ORDERS_QUERY_KEY, filter] as const,
+    queryFn: () => orderService.getMyOrders(filter),
     enabled: Boolean(user),
   });
 
   return {
     orders: query.data ?? [],
+    isLoading: query.isLoading,
+    isRefetching: query.isRefetching,
+    refetch: query.refetch,
+  };
+}
+
+export function useOrderStatusCounts() {
+  const user = useAuthStore((state) => state.user);
+
+  const query = useQuery({
+    queryKey: [...ORDERS_QUERY_KEY, "status-counts"] as const,
+    queryFn: () => orderService.getMyOrderStatusCounts(),
+    enabled: Boolean(user),
+  });
+
+  return {
+    counts: query.data,
     isLoading: query.isLoading,
     isRefetching: query.isRefetching,
     refetch: query.refetch,
@@ -50,7 +67,7 @@ export function useCreateOrder() {
     mutationFn: (request: CreateOrderRequest) => orderService.createOrder(request),
     onSuccess: (newOrder: OrderDetailResponse) => {
       queryClient.setQueryData([...ORDERS_QUERY_KEY, "detail", newOrder.id], newOrder);
-      queryClient.invalidateQueries({ queryKey: ORDERS_QUERY_KEY, exact: true });
+      queryClient.invalidateQueries({ queryKey: ORDERS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: CART_QUERY_KEY, exact: true });
       queryClient.removeQueries({ queryKey: [...CART_QUERY_KEY, "selected"] });
 
@@ -82,7 +99,7 @@ export function useCancelOrder() {
     mutationFn: (id: string) => orderService.cancelOrder(id),
     onSuccess: (updatedOrder: OrderDetailResponse) => {
       queryClient.setQueryData([...ORDERS_QUERY_KEY, "detail", updatedOrder.id], updatedOrder);
-      queryClient.invalidateQueries({ queryKey: ORDERS_QUERY_KEY, exact: true });
+      queryClient.invalidateQueries({ queryKey: ORDERS_QUERY_KEY });
 
       Toast.show({
         type: "success",
