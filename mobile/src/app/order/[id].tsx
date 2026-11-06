@@ -95,14 +95,16 @@ export default function OrderDetailScreen() {
             <Ionicons name="alert-circle-outline" size={54} color="#71717A" />
             <Text className="mt-4 text-center text-lg font-bold text-white">Order Not Found</Text>
             <Text className="mt-1 text-center text-sm text-zinc-400">
-              We couldn&apos;t retrieve this order. It may have been removed or the ID is invalid.
+              {"We couldn't retrieve this order.\nIt may have been removed or the ID is invalid."}
             </Text>
             <TouchableOpacity
               onPress={handleGoBack}
               activeOpacity={0.8}
               className="mt-6 rounded-full bg-primary px-7 py-3.5 shadow-md"
             >
-              <Text className="text-sm font-bold text-black">Go Back</Text>
+              <Text numberOfLines={1} className="text-sm font-bold text-black">
+                Go Back
+              </Text>
             </TouchableOpacity>
           </View>
         ) : (

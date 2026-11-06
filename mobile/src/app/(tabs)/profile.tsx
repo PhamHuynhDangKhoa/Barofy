@@ -54,7 +54,11 @@ export default function ProfileScreen() {
             Orders & Activity
           </Text>
           <View className="overflow-hidden rounded-2xl border border-white/20 bg-surface">
-            <ProfileMenuItem icon="receipt-outline" title="My Orders" />
+            <ProfileMenuItem
+              icon="receipt-outline"
+              title="My Orders"
+              onPress={() => router.push("/order")}
+            />
             <ProfileMenuItem
               icon="heart-outline"
               title="Wishlist"

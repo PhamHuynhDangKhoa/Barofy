@@ -99,13 +99,7 @@ export default function CartScreen() {
           <>
             <HeaderIconButton
               icon="receipt-outline"
-              onPress={() => {
-                Toast.show({
-                  type: "info",
-                  text1: "Orders",
-                  text2: "Order history screen coming soon",
-                });
-              }}
+              onPress={() => router.push("/order")}
               accessibilityLabel="Order History"
             />
             <HeaderIconButton
