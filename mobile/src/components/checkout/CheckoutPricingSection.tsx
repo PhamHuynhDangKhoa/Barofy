@@ -2,8 +2,8 @@ import React from "react";
 import { View, Text } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { PricingConfigResponse } from "@/types/config";
-import { MOCK_PRICING_CONFIG } from "@/mocks/config";
 import { formatVND } from "@/utils/format";
+import { DEFAULT_PRICING_CONFIG } from "@/hooks/useConfig";
 
 export interface CheckoutPricingSectionProps {
   subtotal: number;
@@ -12,7 +12,7 @@ export interface CheckoutPricingSectionProps {
 
 export function CheckoutPricingSection({
   subtotal,
-  config = MOCK_PRICING_CONFIG,
+  config = DEFAULT_PRICING_CONFIG,
 }: CheckoutPricingSectionProps) {
   const isFreeShipping = subtotal >= config.freeShippingThreshold;
   const isDiscountedShipping = !isFreeShipping && subtotal >= config.discountedShippingThreshold;

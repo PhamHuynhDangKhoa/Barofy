@@ -12,13 +12,14 @@ import { CartCheckoutButton } from "@/components/cart/CartCheckoutButton";
 import { CartEmptyState } from "@/components/cart/CartEmptyState";
 import { useCart, useRemoveCartItems, useClearCart } from "@/hooks/useCart";
 import { confirm } from "@/store/useConfirmStore";
-import { MOCK_PRICING_CONFIG } from "@/mocks/config";
+import { usePricingConfig } from "@/hooks/useConfig";
 
 export default function CartScreen() {
   const router = useRouter();
 
   // Fetch data Cart
   const { items, isLoading, isRefetching, refetch } = useCart();
+  const { config: pricingConfig } = usePricingConfig();
 
   // Selection state
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -159,11 +160,7 @@ export default function CartScreen() {
             </View>
 
             {/* Order Summary with Subtotal & Freeship Tracker */}
-            <CartSummary
-              selectedCount={selectedCount}
-              subtotal={subtotal}
-              config={MOCK_PRICING_CONFIG}
-            />
+            <CartSummary selectedCount={selectedCount} subtotal={subtotal} config={pricingConfig} />
 
             {/* Standalone Primary Checkout Action */}
             <CartCheckoutButton selectedCount={selectedCount} onCheckout={handleCheckout} />

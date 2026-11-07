@@ -11,6 +11,8 @@ import { toastConfig } from "@/components/common/AppToast";
 import { AppConfirmModal } from "@/components/common/AppConfirmModal";
 import { THEME } from "@/constants/theme";
 import { authActions } from "@/store/useAuthStore";
+import { CONFIG_QUERY_KEY } from "@/hooks/useConfig";
+import { configService } from "@/services/config";
 
 const navDarkTheme = {
   ...DarkTheme,
@@ -24,6 +26,16 @@ const navDarkTheme = {
 export default function Layout() {
   useEffect(() => {
     authActions.initAuth();
+
+    queryClient
+      .query({
+        queryKey: [...CONFIG_QUERY_KEY, "pricing"],
+        queryFn: () => configService.getPricingConfig(),
+        staleTime: 1000 * 60 * 60 * 24, // 24 Hours
+      })
+      .catch(() => {
+        // Swallow errors
+      });
   }, []);
 
   return (

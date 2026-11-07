@@ -48,4 +48,7 @@ export const API_ENDPOINTS = {
     DETAIL: (id: string) => `/orders/${id}`,
     CANCEL: (id: string) => `/orders/${id}/cancel`,
   },
+  CONFIG: {
+    PRICING: "/configs/pricing",
+  },
 } as const;

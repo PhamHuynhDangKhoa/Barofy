@@ -16,10 +16,14 @@ import { useDefaultAddress } from "@/hooks/useAddresses";
 import { useSelectedCartItems } from "@/hooks/useCart";
 import { useCreateOrder } from "@/hooks/useOrders";
 import { getErrorMessage } from "@/constants/error";
+import { usePricingConfig } from "@/hooks/useConfig";
 
 export default function CheckoutScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ cartItemIds?: string }>();
+
+  const { config: pricingConfig } = usePricingConfig();
+
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("STRIPE");
 
   const cartItemIds = params.cartItemIds?.split(",").filter(Boolean) ?? [];
@@ -135,7 +139,7 @@ export default function CheckoutScreen() {
               />
 
               {/* Section 4: Payment Breakdown */}
-              <CheckoutPricingSection subtotal={cart?.totalPrice ?? 0} />
+              <CheckoutPricingSection subtotal={cart?.totalPrice ?? 0} config={pricingConfig} />
             </ScrollView>
 
             {/* Sticky Bottom Action Bar */}
