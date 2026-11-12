@@ -12,9 +12,6 @@ import { HomeStorePerks } from "@/components/home/HomeStorePerks";
 import { useCategories } from "@/hooks/useCategories";
 import { useProducts } from "@/hooks/useProducts";
 import { MOCK_HERO_BANNERS } from "@/mocks/home";
-import type { ProductFilterParams } from "@/types/product";
-
-const TRENDING_PARAMS: ProductFilterParams = { sort: "rating" };
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -27,15 +24,13 @@ export default function HomeScreen() {
   } = useCategories();
 
   const {
-    data: products = [],
+    products: trendingProducts = [],
     isLoading: isProductsLoading,
     isRefetching: isProductsRefetching,
     refetch: refetchProducts,
-  } = useProducts(TRENDING_PARAMS);
+  } = useProducts(undefined, { sort: "rating", size: 6 });
 
   const featuredCategories = useMemo(() => categories.slice(0, 6), [categories]);
-
-  const trendingProducts = useMemo(() => products.slice(0, 6), [products]);
 
   const isRefreshing = isCategoriesRefetching || isProductsRefetching;
 

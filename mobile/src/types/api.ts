@@ -9,5 +9,15 @@ export interface ApiResponse<T = unknown> {
   timestamp: string;
 }
 
+export interface PageResponse<T> {
+  content: T[];
+  pageNumber: number;
+  pageSize: number;
+  totalElements: number;
+  totalPages: number;
+  isFirst: boolean;
+  isLast: boolean;
+}
+
 // Normalized Axios from Axios
 export type ApiError = AxiosError<ApiResponse>;

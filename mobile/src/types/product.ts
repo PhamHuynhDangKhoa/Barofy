@@ -33,5 +33,10 @@ export interface ProductFilterParams {
   categoryId?: string;
   minPrice?: number;
   maxPrice?: number;
-  sort?: ProductSortOption;
+}
+
+export interface PaginationParams<TSort = string> {
+  page?: number;
+  size?: number;
+  sort?: TSort;
 }

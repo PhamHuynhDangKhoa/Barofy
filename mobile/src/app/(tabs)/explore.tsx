@@ -1,5 +1,13 @@
 import React from "react";
-import { View, ScrollView, RefreshControl } from "react-native";
+import {
+  View,
+  ScrollView,
+  RefreshControl,
+  ActivityIndicator,
+  Text,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { ScreenHeader, HeaderIconButton } from "@/components/common/ScreenHeader";
@@ -9,8 +17,9 @@ import { ExploreFilterBar } from "@/components/explore/ExploreFilterBar";
 import { ExploreProductGrid } from "@/components/explore/ExploreProductGrid";
 import { ExploreFilterModal } from "@/components/explore/ExploreFilterModal";
 import { useCategories } from "@/hooks/useCategories";
-import { useProducts } from "@/hooks/useProducts";
+import { useInfiniteProducts } from "@/hooks/useProducts";
 import { useExploreFilters } from "@/hooks/useExploreFilters";
+import { ProductSortOption } from "@/types/product";
 
 export default function ExploreScreen() {
   const router = useRouter();
@@ -33,12 +42,18 @@ export default function ExploreScreen() {
     refetch: refetchCategories,
   } = useCategories();
 
+  const sortOption = filters.sort === "newest" ? undefined : (filters.sort as ProductSortOption);
+
   const {
-    data: products = [],
+    products,
+    totalElements,
     isLoading: isProductsLoading,
-    isRefetching: isProductsRefetching,
+    isFetchingNextPage,
+    hasNextPage,
+    fetchNextPage,
     refetch: refetchProducts,
-  } = useProducts(filterParams);
+    isRefetching: isProductsRefetching,
+  } = useInfiniteProducts(filterParams, sortOption);
 
   const isRefreshing = isCategoriesRefetching || isProductsRefetching;
 
@@ -47,12 +62,23 @@ export default function ExploreScreen() {
     refetchProducts();
   };
 
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const { layoutMeasurement, contentOffset, contentSize } = event.nativeEvent;
+    const isCloseToBottom = layoutMeasurement.height + contentOffset.y >= contentSize.height - 150;
+
+    if (isCloseToBottom && hasNextPage && !isFetchingNextPage) {
+      fetchNextPage();
+    }
+  };
+
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-background">
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 48 }}
         className="flex-1"
+        onScroll={handleScroll}
+        scrollEventThrottle={400}
         refreshControl={
           <RefreshControl
             refreshing={isRefreshing}
@@ -100,7 +126,7 @@ export default function ExploreScreen() {
 
         {/* Status Count & Filter / Sort Button */}
         <ExploreFilterBar
-          itemCount={products.length}
+          itemCount={totalElements}
           hasActiveFilter={hasActiveFilter}
           onPressFilter={openFilterModal}
         />
@@ -112,6 +138,14 @@ export default function ExploreScreen() {
           hasFilters={hasFilters}
           onClearFilters={resetFilters}
         />
+
+        {/* Loading Spinner for Infinite Scroll */}
+        {isFetchingNextPage && (
+          <View className="items-center py-6">
+            <ActivityIndicator size="small" color="#1DB954" />
+            <Text className="mt-2 text-xs text-zinc-500">Loading more streetwear drops...</Text>
+          </View>
+        )}
       </ScrollView>
 
       {/* Filter & Sort Bottom Sheet Modal */}

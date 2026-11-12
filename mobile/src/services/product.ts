@@ -1,16 +1,25 @@
 import { api } from "@/libs/axios";
 import { API_ENDPOINTS } from "@/constants/api";
-import { ApiResponse } from "@/types/api";
+import { ApiResponse, PageResponse } from "@/types/api";
 import {
   ProductSummaryResponse,
   ProductDetailResponse,
   ProductFilterParams,
+  PaginationParams,
 } from "@/types/product";
 
-async function getActiveProducts(params?: ProductFilterParams): Promise<ProductSummaryResponse[]> {
-  const response = await api.get<ApiResponse<ProductSummaryResponse[]>>(
+async function getActiveProducts(
+  filter?: ProductFilterParams,
+  pagination?: PaginationParams,
+): Promise<PageResponse<ProductSummaryResponse>> {
+  const response = await api.get<ApiResponse<PageResponse<ProductSummaryResponse>>>(
     API_ENDPOINTS.PRODUCTS.LIST,
-    { params },
+    {
+      params: {
+        ...filter,
+        ...pagination,
+      },
+    },
   );
   return response.data.data!;
 }

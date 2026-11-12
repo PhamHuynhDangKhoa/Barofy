@@ -23,8 +23,10 @@ export default function WishlistScreen() {
 
   const { items, isLoading, isRefetching, refetch } = useWishlist();
 
-  const { data: ratedProducts = [] } = useProducts({ sort: "rating" });
-  const recommendedProducts = ratedProducts.slice(0, 4);
+  const { products: recommendedProducts = [] } = useProducts(undefined, {
+    sort: "rating",
+    size: 6,
+  });
 
   const handleRefresh = () => {
     refetch();
@@ -93,7 +95,7 @@ export default function WishlistScreen() {
                   ))}
                 </View>
 
-                {/* You Might Also Like Section (Sorted by rating, top 4) */}
+                {/* You Might Also Like Section (Sorted by rating, top 6) */}
                 {recommendedProducts.length > 0 && (
                   <View className="mt-8 px-4">
                     <View className="mb-3.5 flex-row items-center justify-between">

@@ -30,9 +30,5 @@ export function toProductFilterParams(filters?: ExploreFilters): ProductFilterPa
   if (filters.minPrice > 0) params.minPrice = filters.minPrice;
   if (filters.maxPrice > 0) params.maxPrice = filters.maxPrice;
 
-  if (filters.sort && filters.sort !== "newest") {
-    params.sort = filters.sort;
-  }
-
   return params;
 }

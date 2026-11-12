@@ -31,9 +31,11 @@ export default function ProductDetailScreen() {
   // Server State
   const { data: product, isLoading, isError, refetch, isRefetching } = useProductDetail(id);
   const categoryId = product?.category?.id;
-  const { data: categoryProducts = [] } = useProducts(categoryId ? { categoryId } : undefined, {
-    enabled: Boolean(categoryId),
-  });
+  const { data: categoryProducts = [] } = useProducts(
+    categoryId ? { categoryId } : undefined,
+    undefined,
+    { enabled: Boolean(categoryId) },
+  );
 
   // Client Wishlist State
   const isWishlisted = useIsWishlisted(id);
