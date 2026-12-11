@@ -24,16 +24,16 @@ interface AddressFormModalProps {
 }
 
 const PRESET_LABELS: { label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-  { label: "Home", icon: "home-outline" },
-  { label: "Office", icon: "briefcase-outline" },
-  { label: "Other", icon: "location-outline" },
+  { label: "Nhà riêng", icon: "home-outline" },
+  { label: "Văn phòng", icon: "briefcase-outline" },
+  { label: "Khác", icon: "location-outline" },
 ];
 
 const getActivePreset = (label: string): string => {
-  if (label === "Home" || label === "Office") {
+  if (label === "Nhà riêng" || label === "Văn phòng") {
     return label;
   }
-  return "Other";
+  return "Khác";
 };
 
 export function AddressFormModal({ visible, initialData, onClose }: AddressFormModalProps) {
@@ -68,7 +68,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
               <View className="flex-row items-center gap-2">
                 <Ionicons name="location" size={17} color="#1DB954" />
                 <Text className="text-base font-black tracking-tight text-white">
-                  {initialData ? "Edit Address" : "New Address"}
+                  {initialData ? "Chỉnh sửa địa chỉ" : "Thêm địa chỉ mới"}
                 </Text>
               </View>
 
@@ -90,7 +90,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
               {/* Address Type & Input Box */}
               <View className="mb-3">
                 <Text className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                  Address Type
+                  Loại địa chỉ
                 </Text>
 
                 {/* Preset Chips */}
@@ -102,7 +102,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                         key={item.label}
                         activeOpacity={0.7}
                         onPress={() =>
-                          updateField("label", item.label === "Other" ? "" : item.label)
+                          updateField("label", item.label === "Khác" ? "" : item.label)
                         }
                         className={`flex-row items-center gap-1.5 rounded-full border px-3 py-1.5 ${
                           isSelected
@@ -141,7 +141,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                       style={{ marginRight: 6 }}
                     />
                     <TextInput
-                      placeholder="Address label (e.g. Home, Office, Gym) *"
+                      placeholder="Nhãn địa chỉ (vd: Nhà riêng, Văn phòng) *"
                       placeholderTextColor="#71717A"
                       maxLength={50}
                       className="flex-1 text-[13px] text-white"
@@ -158,7 +158,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
               {/* Section 1: Contact Details (1 Row, 2 Columns) */}
               <View className="mb-3">
                 <Text className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                  Contact Information
+                  Thông tin liên hệ
                 </Text>
                 <View className="flex-row gap-2">
                   {/* Receiver Name */}
@@ -175,7 +175,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                         style={{ marginRight: 6 }}
                       />
                       <TextInput
-                        placeholder="Receiver name *"
+                        placeholder="Họ tên người nhận *"
                         placeholderTextColor="#71717A"
                         maxLength={100}
                         className="flex-1 text-[13px] text-white"
@@ -202,7 +202,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                         style={{ marginRight: 6 }}
                       />
                       <TextInput
-                        placeholder="Phone number *"
+                        placeholder="Số điện thoại *"
                         placeholderTextColor="#71717A"
                         keyboardType="phone-pad"
                         maxLength={16}
@@ -223,7 +223,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
               {/* Section 2: Delivery Location */}
               <View className="mb-3">
                 <Text className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                  Delivery Address
+                  Địa chỉ giao hàng
                 </Text>
 
                 {/* City & District (Row 1: 2 Columns) */}
@@ -241,7 +241,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                         style={{ marginRight: 6 }}
                       />
                       <TextInput
-                        placeholder="City *"
+                        placeholder="Tỉnh / Thành phố *"
                         placeholderTextColor="#71717A"
                         maxLength={100}
                         className="flex-1 text-[13px] text-white"
@@ -267,7 +267,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                         style={{ marginRight: 6 }}
                       />
                       <TextInput
-                        placeholder="District *"
+                        placeholder="Quận / Huyện *"
                         placeholderTextColor="#71717A"
                         maxLength={100}
                         className="flex-1 text-[13px] text-white"
@@ -296,7 +296,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                         style={{ marginRight: 6 }}
                       />
                       <TextInput
-                        placeholder="Ward / Commune *"
+                        placeholder="Phường / Xã *"
                         placeholderTextColor="#71717A"
                         maxLength={100}
                         className="flex-1 text-[13px] text-white"
@@ -318,7 +318,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                         style={{ marginRight: 6 }}
                       />
                       <TextInput
-                        placeholder="Zip Code (Optional)"
+                        placeholder="Mã bưu chính (Tùy chọn)"
                         placeholderTextColor="#71717A"
                         keyboardType="numeric"
                         maxLength={20}
@@ -344,7 +344,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                       style={{ marginRight: 6 }}
                     />
                     <TextInput
-                      placeholder="Street name, house / apartment number *"
+                      placeholder="Tên đường, số nhà / căn hộ *"
                       placeholderTextColor="#71717A"
                       maxLength={255}
                       className="flex-1 text-[13px] text-white"
@@ -372,7 +372,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                   thumbColor="#FFFFFF"
                   style={{ transform: [{ scaleX: 0.85 }, { scaleY: 0.85 }] }}
                 />
-                <Text className="text-sm font-bold text-white">Default Address</Text>
+                <Text className="text-sm font-bold text-white">Địa chỉ mặc định</Text>
               </View>
 
               {/* Save Address CTA Button */}
@@ -387,9 +387,7 @@ export function AddressFormModal({ visible, initialData, onClose }: AddressFormM
                 ) : (
                   <>
                     <Ionicons name="checkmark" size={16} color="#000000" />
-                    <Text className="text-sm font-black tracking-wide text-black">
-                      Save Address
-                    </Text>
+                    <Text className="text-sm font-black tracking-wide text-black">Lưu địa chỉ</Text>
                   </>
                 )}
               </TouchableOpacity>

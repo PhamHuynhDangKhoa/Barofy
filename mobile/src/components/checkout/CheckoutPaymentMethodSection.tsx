@@ -20,13 +20,13 @@ export function CheckoutPaymentMethodSection({
         <View className="flex-row items-center gap-1.5">
           <Ionicons name="card-outline" size={14} color="#1DB954" />
           <Text className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-            Payment Method
+            Phương thức thanh toán
           </Text>
         </View>
 
         <View className="flex-row items-center gap-1">
           <Ionicons name="shield-checkmark" size={11} color="#1DB954" />
-          <Text className="text-[11px] font-bold text-primary">Stripe Secured</Text>
+          <Text className="text-[11px] font-bold text-primary">Bảo mật bởi Stripe</Text>
         </View>
       </View>
 
@@ -47,7 +47,7 @@ export function CheckoutPaymentMethodSection({
             </View>
 
             <View className="flex-1">
-              <Text className="text-sm font-bold text-white">Credit or Debit Card</Text>
+              <Text className="text-sm font-bold text-white">Thẻ tín dụng / Ghi nợ</Text>
 
               {/* Brand Logos */}
               <View className="mt-1 flex-row items-center gap-2">
@@ -83,7 +83,7 @@ export function CheckoutPaymentMethodSection({
                   <Text className="text-[9px] font-black lowercase text-white">stripe</Text>
                 </View>
 
-                <Text className="text-[11px] text-zinc-500">• Encrypted</Text>
+                <Text className="text-[11px] text-zinc-500">• Mã hóa bảo mật</Text>
               </View>
             </View>
           </View>
@@ -109,12 +109,12 @@ export function CheckoutPaymentMethodSection({
 
             <View>
               <View className="flex-row items-center gap-2">
-                <Text className="text-sm font-bold text-zinc-400">Cash on Delivery (COD)</Text>
+                <Text className="text-sm font-bold text-zinc-400">Thanh toán COD</Text>
                 <View className="rounded-full border border-white/5 bg-white/5 px-2 py-0.5">
-                  <Text className="text-[9px] font-bold text-zinc-400">Coming Soon</Text>
+                  <Text className="text-[9px] font-bold text-zinc-400">Sắp ra mắt</Text>
                 </View>
               </View>
-              <Text className="mt-0.5 text-xs text-zinc-500">Pay cash upon parcel delivery</Text>
+              <Text className="mt-0.5 text-xs text-zinc-500">Trả tiền mặt khi nhận hàng</Text>
             </View>
           </View>
 

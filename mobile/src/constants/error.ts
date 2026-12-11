@@ -3,28 +3,29 @@ import { isAxiosError } from "axios";
 
 export const ERROR_MESSAGES = {
   // Auth
-  AUTH_ACCESS_TOKEN_EXPIRED: "Session expired. Please sign in again.",
-  AUTH_INVALID_CREDENTIALS: "Invalid email or password.",
+  AUTH_ACCESS_TOKEN_EXPIRED: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+  AUTH_REFRESH_TOKEN_INVALID: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+  AUTH_INVALID_CREDENTIALS: "Email hoặc mật khẩu không chính xác.",
 
   // Cart & Product
-  INSUFFICIENT_STOCK: "Not enough items in stock.",
-  CART_ITEM_MAX_QUANTITY_EXCEEDED: "Limit of 99 items per product.",
-  PRODUCT_NOT_FOUND: "Product no longer exists.",
-  PRODUCT_NOT_AVAILABLE: "Product is currently unavailable.",
-  CART_ITEM_NOT_FOUND: "Item not found in cart.",
-  CART_EMPTY: "Your cart is currently empty.",
+  INSUFFICIENT_STOCK: "Số lượng sản phẩm trong kho không đủ.",
+  CART_ITEM_MAX_QUANTITY_EXCEEDED: "Giới hạn tối đa 99 sản phẩm mỗi mặt hàng.",
+  PRODUCT_NOT_FOUND: "Sản phẩm không còn tồn tại.",
+  PRODUCT_NOT_AVAILABLE: "Sản phẩm hiện không khả dụng.",
+  CART_ITEM_NOT_FOUND: "Không tìm thấy sản phẩm trong giỏ hàng.",
+  CART_EMPTY: "Giỏ hàng của bạn hiện đang trống.",
 
   // Order & Address
-  ORDER_NOT_FOUND: "Order not found.",
-  ORDER_CANNOT_BE_CANCELLED: "Order cannot be cancelled in its current state.",
-  ORDER_STATUS_INVALID: "Invalid order status transition.",
-  ADDRESS_NOT_FOUND: "Shipping address not found.",
+  ORDER_NOT_FOUND: "Không tìm thấy đơn hàng.",
+  ORDER_CANNOT_BE_CANCELLED: "Không thể hủy đơn hàng ở trạng thái hiện tại.",
+  ORDER_STATUS_INVALID: "Chuyển đổi trạng thái đơn hàng không hợp lệ.",
+  ADDRESS_NOT_FOUND: "Không tìm thấy địa chỉ giao hàng.",
 
   // Network & System
-  INVALID_INPUT: "Invalid information. Please check again.",
-  NETWORK_ERROR: "No internet connection. Please retry.",
-  TIMEOUT_ERROR: "Request timed out. Please retry.",
-  INTERNAL_SERVER_ERROR: "Server error. Please try again later.",
+  INVALID_INPUT: "Thông tin không hợp lệ. Vui lòng kiểm tra lại.",
+  NETWORK_ERROR: "Không có kết nối mạng. Vui lòng thử lại.",
+  TIMEOUT_ERROR: "Yêu cầu quá thời gian chờ. Vui lòng thử lại.",
+  INTERNAL_SERVER_ERROR: "Lỗi hệ thống. Vui lòng thử lại sau.",
 } as const;
 
 export type ErrorCode = keyof typeof ERROR_MESSAGES;

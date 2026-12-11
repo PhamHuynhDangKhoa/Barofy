@@ -31,7 +31,7 @@ export function CartCheckoutButton({
         numberOfLines={1}
         className={`text-base font-black ${isCheckoutDisabled ? "text-zinc-500" : "text-black"}`}
       >
-        {selectedCount > 0 ? `Proceed to Checkout (${selectedCount})` : "Select Items to Checkout"}
+        {selectedCount > 0 ? `Thanh toán ngay (${selectedCount})` : "Chọn sản phẩm"}
       </Text>
       <Ionicons name="arrow-forward" size={20} color={isCheckoutDisabled ? "#71717A" : "#000000"} />
     </TouchableOpacity>

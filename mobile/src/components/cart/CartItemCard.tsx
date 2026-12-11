@@ -87,7 +87,7 @@ export function CartItemCard({ item, isSelected, onToggleSelect }: CartItemCardP
           {!isAvailable && (
             <View className="absolute inset-0 items-center justify-center bg-black/75">
               <Text className="text-[10px] font-black uppercase tracking-wider text-red-400">
-                {isSoldOut ? "Sold Out" : "Unavailable"}
+                {isSoldOut ? "Hết hàng" : "Ngừng bán"}
               </Text>
             </View>
           )}
@@ -130,7 +130,7 @@ export function CartItemCard({ item, isSelected, onToggleSelect }: CartItemCardP
             <View>
               {quantity > 1 && (
                 <Text className="text-[9px] font-medium uppercase tracking-wider text-zinc-500">
-                  Total ({quantity}x)
+                  Tổng ({quantity}x)
                 </Text>
               )}
               <Text
@@ -158,20 +158,18 @@ export function CartItemCard({ item, isSelected, onToggleSelect }: CartItemCardP
                       isSoldOut ? "uppercase tracking-wider text-red-400" : "text-zinc-400"
                     }`}
                   >
-                    {isSoldOut ? "Sold Out" : "Unavailable"}
+                    {isSoldOut ? "Hết hàng" : "Ngừng bán"}
                   </Text>
                 </View>
               ) : isLowStock ? (
                 <View className="rounded-md border border-amber-500/25 bg-amber-500/10 px-2 py-0.5">
                   <Text className="text-[10px] font-bold text-amber-400">
-                    ⚡ Only {product.stock} left
+                    ⚡ Chỉ còn {product.stock}
                   </Text>
                 </View>
               ) : (
                 <View className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5">
-                  <Text className="text-[10px] font-bold text-zinc-300">
-                    In stock: {product.stock}
-                  </Text>
+                  <Text className="text-[10px] font-bold text-zinc-300">Còn: {product.stock}</Text>
                 </View>
               )}
 

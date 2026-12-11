@@ -84,10 +84,10 @@ export function useAddToCart() {
     mutationFn: (request: AddToCartRequest) => cartService.addItemToCart(request),
     onSuccess: (cart) =>
       syncCartCache(queryClient, cart, {
-        text1: "Added to Bag",
-        text2: "Item successfully added to your bag",
+        text1: "Đã thêm vào giỏ hàng",
+        text2: "Đã thêm sản phẩm vào giỏ",
       }),
-    onError: (error) => handleCartError("Failed to Add to Bag", error),
+    onError: (error) => handleCartError("Thêm vào giỏ hàng thất bại", error),
   });
 
   return {
@@ -104,7 +104,7 @@ export function useUpdateCartQuantity() {
     mutationFn: ({ productId, quantity }: { productId: string; quantity: number }) =>
       cartService.updateCartItemQuantity(productId, { quantity }),
     onSuccess: (updatedCart) => syncCartCache(queryClient, updatedCart),
-    onError: (error) => handleCartError("Update Failed", error),
+    onError: (error) => handleCartError("Cập nhật thất bại", error),
   });
 
   return {
@@ -121,10 +121,10 @@ export function useRemoveCartItem() {
     mutationFn: (productId: string) => cartService.removeItemFromCart(productId),
     onSuccess: (updatedCart) =>
       syncCartCache(queryClient, updatedCart, {
-        text1: "Removed from Bag",
-        text2: "Item was removed from your bag",
+        text1: "Đã xóa khỏi giỏ hàng",
+        text2: "Đã xóa sản phẩm khỏi giỏ",
       }),
-    onError: (error) => handleCartError("Delete Failed", error),
+    onError: (error) => handleCartError("Xóa thất bại", error),
   });
 
   return {
@@ -141,10 +141,10 @@ export function useRemoveCartItems() {
     mutationFn: (productIds: string[]) => cartService.removeItemsFromCart(productIds),
     onSuccess: (updatedCart) =>
       syncCartCache(queryClient, updatedCart, {
-        text1: "Removed from Bag",
-        text2: "Selected items removed from your bag",
+        text1: "Đã xóa khỏi giỏ hàng",
+        text2: "Đã xóa các sản phẩm đã chọn",
       }),
-    onError: (error) => handleCartError("Delete Failed", error),
+    onError: (error) => handleCartError("Xóa thất bại", error),
   });
 
   return {
@@ -161,10 +161,10 @@ export function useClearCart() {
     mutationFn: () => cartService.clearCart(),
     onSuccess: (updatedCart) =>
       syncCartCache(queryClient, updatedCart, {
-        text1: "Bag Cleared",
-        text2: "All items removed from your bag",
+        text1: "Đã làm trống giỏ hàng",
+        text2: "Đã xóa toàn bộ sản phẩm trong giỏ",
       }),
-    onError: (error) => handleCartError("Clear Failed", error),
+    onError: (error) => handleCartError("Xóa thất bại", error),
   });
 
   return {

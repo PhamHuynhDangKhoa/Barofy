@@ -87,7 +87,7 @@ export function HeroBannerSlider({ banners }: HeroBannerSliderProps) {
                 </Text>
 
                 <View className="mt-2.5 flex-row items-center gap-1.5 self-start rounded-full border border-white/20 bg-white/20 px-3 py-1">
-                  <Text className="text-[11px] font-bold text-white">Explore Drop</Text>
+                  <Text className="text-[11px] font-bold text-white">Khám phá ngay</Text>
                   <Ionicons name="arrow-forward" size={11} color="#FFFFFF" />
                 </View>
               </View>

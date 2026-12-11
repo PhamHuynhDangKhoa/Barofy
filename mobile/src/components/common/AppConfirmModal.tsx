@@ -11,8 +11,8 @@ export function AppConfirmModal() {
   const {
     title,
     message,
-    confirmText = "Confirm",
-    cancelText = "Cancel",
+    confirmText = "Xác nhận",
+    cancelText = "Hủy",
     onConfirm,
     onCancel,
   } = config;

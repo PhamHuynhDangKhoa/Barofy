@@ -16,9 +16,9 @@ export default function ProfileScreen() {
 
   const handleLogout = () => {
     confirm({
-      title: "Sign Out",
-      message: "Are you sure you want to sign out of your account?",
-      confirmText: "Sign Out",
+      title: "Đăng xuất",
+      message: "Bạn có chắc muốn đăng xuất khỏi tài khoản?",
+      confirmText: "Đăng xuất",
       onConfirm: async () => {
         await authActions.logout();
       },
@@ -29,13 +29,13 @@ export default function ProfileScreen() {
     <SafeAreaView edges={["top"]} className="flex-1 bg-background">
       {/* Screen Header */}
       <ScreenHeader
-        title="Profile"
-        subtitle="Account settings & order activity"
+        title="Tài khoản"
+        subtitle="Cài đặt tài khoản & hoạt động đơn hàng"
         rightElement={
           <HeaderIconButton
             icon="notifications-outline"
             hasBadge={true}
-            accessibilityLabel="Notifications"
+            accessibilityLabel="Thông báo"
           />
         }
       />
@@ -51,22 +51,22 @@ export default function ProfileScreen() {
         {/* Section 1: Orders & Activity */}
         <View className="mb-6">
           <Text className="mb-3 px-1 text-base font-bold uppercase tracking-wider text-white">
-            Orders & Activity
+            Đơn hàng & Hoạt động
           </Text>
           <View className="overflow-hidden rounded-2xl border border-white/20 bg-surface">
             <ProfileMenuItem
               icon="receipt-outline"
-              title="My Orders"
+              title="Đơn hàng của tôi"
               onPress={() => router.push("/order")}
             />
             <ProfileMenuItem
               icon="heart-outline"
-              title="Wishlist"
+              title="Danh sách yêu thích"
               onPress={() => router.push("/wishlist")}
             />
             <ProfileMenuItem
               icon="location-outline"
-              title="Shipping Addresses"
+              title="Địa chỉ giao hàng"
               isLast={true}
               onPress={() => router.push("/address")}
             />
@@ -76,18 +76,22 @@ export default function ProfileScreen() {
         {/* Section 2: About & Support */}
         <View className="mb-6">
           <Text className="mb-3 px-1 text-base font-bold uppercase tracking-wider text-white">
-            About & Support
+            Thông tin & Hỗ trợ
           </Text>
           <View className="overflow-hidden rounded-2xl border border-white/20 bg-surface">
-            <ProfileMenuItem icon="information-circle-outline" title="App Version" value="v1.0.0" />
+            <ProfileMenuItem
+              icon="information-circle-outline"
+              title="Phiên bản ứng dụng"
+              value="v1.0.0"
+            />
             <ProfileMenuItem
               icon="headset-outline"
-              title="Customer Support"
+              title="Chăm sóc khách hàng"
               value="support@barofy.vn"
             />
             <ProfileMenuItem
               icon="shield-checkmark-outline"
-              title="Privacy Policy & Terms"
+              title="Chính sách bảo mật & Điều khoản"
               isLast={true}
             />
           </View>
@@ -101,7 +105,7 @@ export default function ProfileScreen() {
             className="flex-row items-center justify-center gap-2.5 rounded-2xl border border-red-500/25 bg-surface py-4 shadow-sm"
           >
             <Ionicons name="log-out-outline" size={20} color="#EF4444" />
-            <Text className="text-base font-bold tracking-wide text-red-500">Log Out</Text>
+            <Text className="text-base font-bold tracking-wide text-red-500">Đăng xuất</Text>
           </TouchableOpacity>
         ) : null}
 

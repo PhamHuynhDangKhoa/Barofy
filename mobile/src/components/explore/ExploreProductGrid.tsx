@@ -22,7 +22,7 @@ export function ExploreProductGrid({
       <View className="items-center justify-center py-20">
         <ActivityIndicator size="large" color="#1DB954" />
         <Text className="mt-3 text-xs font-semibold text-zinc-400">
-          Fetching latest streetwear drops...
+          Đang tải danh sách sản phẩm...
         </Text>
       </View>
     );
@@ -33,9 +33,11 @@ export function ExploreProductGrid({
       return (
         <View className="items-center justify-center px-4 py-16">
           <Ionicons name="filter-outline" size={44} color="#71717A" />
-          <Text className="mt-3 text-sm font-bold text-zinc-300">No matching products</Text>
+          <Text className="mt-3 text-sm font-bold text-zinc-300">
+            Không tìm thấy sản phẩm phù hợp
+          </Text>
           <Text className="mt-1 text-center text-xs text-zinc-500">
-            Try adjusting your search query, category, or price range.
+            Hãy thử thay đổi từ khóa tìm kiếm, danh mục hoặc khoảng giá.
           </Text>
           {onClearFilters ? (
             <TouchableOpacity
@@ -43,7 +45,7 @@ export function ExploreProductGrid({
               onPress={onClearFilters}
               className="mt-4 rounded-full border border-primary/40 bg-primary/10 px-4 py-2"
             >
-              <Text className="text-xs font-bold text-primary">Clear All Filters</Text>
+              <Text className="text-xs font-bold text-primary">Xóa tất cả bộ lọc</Text>
             </TouchableOpacity>
           ) : null}
         </View>
@@ -53,9 +55,9 @@ export function ExploreProductGrid({
     return (
       <View className="items-center justify-center px-4 py-20">
         <Ionicons name="cube-outline" size={48} color="#52525B" />
-        <Text className="mt-3 text-sm font-bold text-zinc-300">No products available</Text>
+        <Text className="mt-3 text-sm font-bold text-zinc-300">Chưa có sản phẩm nào</Text>
         <Text className="mt-1 text-center text-xs text-zinc-500">
-          There are currently no items in stock. Pull down to refresh.
+          Hiện chưa có sản phẩm nào trong kho. Kéo xuống để tải lại.
         </Text>
       </View>
     );

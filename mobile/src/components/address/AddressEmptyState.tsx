@@ -16,17 +16,17 @@ export function AddressEmptyState({ onAddNew }: AddressEmptyStateProps) {
       </View>
 
       {/* Title & Description */}
-      <Text className="text-lg font-black tracking-tight text-white">No Addresses Saved</Text>
+      <Text className="text-lg font-black tracking-tight text-white">Chưa có địa chỉ nào</Text>
       <Text className="mt-1.5 text-center text-xs leading-5 text-zinc-400">
-        <Text>You have not added any shipping addresses yet.</Text>
+        <Text>Bạn chưa thêm địa chỉ giao hàng nào.</Text>
         {"\n"}
-        <Text>Add an address now to make checkout faster and easier.</Text>
+        <Text>Thêm địa chỉ ngay để thanh toán nhanh chóng hơn.</Text>
       </Text>
 
       {/* Action Button */}
       <View className="mt-6 w-full max-w-xs">
         <AppButton
-          title="Add New Address"
+          title="Thêm địa chỉ mới"
           onPress={onAddNew}
           leftIcon="add-outline"
           className="shadow-sm"

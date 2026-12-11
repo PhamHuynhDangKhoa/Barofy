@@ -48,15 +48,15 @@ export function useRegister() {
     onSuccess: () => {
       Toast.show({
         type: "success",
-        text1: "Registration Successful!",
-        text2: "Please log in with your new account.",
+        text1: "Đăng ký thành công!",
+        text2: "Vui lòng đăng nhập bằng tài khoản mới.",
       });
       router.back();
     },
     onError: (error) => {
       Toast.show({
         type: "error",
-        text1: "Registration Failed",
+        text1: "Đăng ký thất bại",
         text2: getErrorMessage(error),
       });
     },

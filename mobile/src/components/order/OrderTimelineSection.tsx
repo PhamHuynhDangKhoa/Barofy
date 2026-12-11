@@ -47,24 +47,24 @@ const STEP_STYLES = {
 function getTimelineSteps(status: OrderStatus, timeline: OrderTimelineResponse) {
   const BASE_STEPS = [
     {
-      title: "Order Placed",
+      title: "Đã đặt hàng",
       time: formatDateTime(timeline.createdAt),
-      description: "Order placed successfully",
+      description: "Đơn hàng đã được tạo thành công",
     },
     {
-      title: "Payment Confirmed",
+      title: "Đã xác nhận thanh toán",
       time: formatDateTime(timeline.confirmedAt),
-      description: "Payment verified successfully",
+      description: "Thanh toán đã được xác thực",
     },
     {
-      title: "In Transit",
+      title: "Đang vận chuyển",
       time: formatDateTime(timeline.shippedAt),
-      description: "Package handed over to carrier",
+      description: "Đơn hàng đã bàn giao cho đơn vị vận chuyển",
     },
     {
-      title: "Delivered",
+      title: "Giao hàng thành công",
       time: formatDateTime(timeline.deliveredAt),
-      description: "Package delivered to shipping address",
+      description: "Đơn hàng đã được giao đến địa chỉ nhận",
     },
   ];
 
@@ -75,9 +75,11 @@ function getTimelineSteps(status: OrderStatus, timeline: OrderTimelineResponse) 
         state: "done" as const,
       })),
       {
-        title: "Order Cancelled",
+        title: "Đơn hàng đã hủy",
         time: formatDateTime(timeline.cancelledAt ?? timeline.createdAt),
-        description: timeline.confirmedAt ? "Order cancelled. Refund initiated" : "Order cancelled",
+        description: timeline.confirmedAt
+          ? "Đơn hàng đã hủy. Đang tiến hành hoàn tiền"
+          : "Đơn hàng đã hủy",
         state: "cancelled" as const,
       },
     ];
@@ -100,7 +102,7 @@ export function OrderTimelineSection({ status, timeline }: OrderTimelineSectionP
       <View className="mb-2.5 flex-row items-center gap-1.5">
         <Ionicons name="git-commit-outline" size={14} color="#1DB954" />
         <Text className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-          Order Timeline
+          Tiến trình đơn hàng
         </Text>
       </View>
 

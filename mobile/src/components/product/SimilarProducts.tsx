@@ -16,9 +16,9 @@ export function SimilarProducts({ products, categoryName }: SimilarProductsProps
       {/* Section Header */}
       <View className="mb-3 px-5">
         <Text className="text-base font-bold uppercase tracking-wider text-white">
-          Similar Drops
+          Sản phẩm tương tự
         </Text>
-        <Text className="text-xs text-zinc-400">More from {categoryName || "this collection"}</Text>
+        <Text className="text-xs text-zinc-400">Thêm từ {categoryName || "danh mục này"}</Text>
       </View>
 
       {/* Horizontal Scroll List */}

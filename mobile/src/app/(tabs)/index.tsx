@@ -61,18 +61,18 @@ export default function HomeScreen() {
         {/* Header */}
         <ScreenHeader
           isBrand={true}
-          subtitle="Urban Streetwear & Culture"
+          subtitle="Công nghệ & Phụ kiện chính hãng"
           rightElement={
             <>
               <HeaderIconButton
                 icon="heart-outline"
-                accessibilityLabel="Wishlist"
+                accessibilityLabel="Yêu thích"
                 onPress={() => router.push("/wishlist")}
               />
               <HeaderIconButton
                 icon="notifications-outline"
                 hasBadge={true}
-                accessibilityLabel="Notifications"
+                accessibilityLabel="Thông báo"
               />
             </>
           }

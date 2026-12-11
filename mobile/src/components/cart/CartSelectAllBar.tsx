@@ -38,7 +38,7 @@ export function CartSelectAllBar({
         >
           {isAllSelected && <Ionicons name="checkmark" size={13} color="#000000" />}
         </View>
-        <Text className="text-xs font-bold text-white">Select All ({availableCount})</Text>
+        <Text className="text-xs font-bold text-white">Chọn tất cả ({availableCount})</Text>
       </TouchableOpacity>
 
       {/* Action: Delete Selected or Show Selected Count */}
@@ -63,12 +63,12 @@ export function CartSelectAllBar({
             <Ionicons name="trash-outline" size={13} color="#F87171" />
           )}
           <Text className="text-xs font-semibold text-red-400">
-            {isDeleting ? "Deleting..." : `Delete (${selectedCount})`}
+            {isDeleting ? "Đang xóa..." : `Xóa (${selectedCount})`}
           </Text>
         </TouchableOpacity>
       ) : (
         <Text className="text-xs text-zinc-400">
-          Selected: <Text className="font-bold text-primary">0</Text>
+          Đã chọn: <Text className="font-bold text-primary">0</Text>
         </Text>
       )}
     </View>

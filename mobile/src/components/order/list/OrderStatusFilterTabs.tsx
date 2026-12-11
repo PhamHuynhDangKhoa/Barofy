@@ -14,12 +14,12 @@ const FILTER_TABS: {
   label: string;
   countKey: keyof OrderStatusCountResponse;
 }[] = [
-  { id: "ALL", label: "All", countKey: "all" },
-  { id: "PENDING", label: "Pending", countKey: "pending" },
-  { id: "CONFIRMED", label: "Confirmed", countKey: "confirmed" },
-  { id: "SHIPPED", label: "Shipped", countKey: "shipped" },
-  { id: "DELIVERED", label: "Delivered", countKey: "delivered" },
-  { id: "CANCELLED", label: "Cancelled", countKey: "cancelled" },
+  { id: "ALL", label: "Tất cả", countKey: "all" },
+  { id: "PENDING", label: "Chờ xác nhận", countKey: "pending" },
+  { id: "CONFIRMED", label: "Đã xác nhận", countKey: "confirmed" },
+  { id: "SHIPPED", label: "Đang giao", countKey: "shipped" },
+  { id: "DELIVERED", label: "Đã giao", countKey: "delivered" },
+  { id: "CANCELLED", label: "Đã hủy", countKey: "cancelled" },
 ];
 
 export function OrderStatusFilterTabs({

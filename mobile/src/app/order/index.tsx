@@ -60,14 +60,14 @@ export default function OrderListScreen() {
             <Ionicons name="chevron-back" size={20} color="#FFFFFF" />
           </TouchableOpacity>
 
-          <Text className="text-xl font-black tracking-tight text-white">My Orders</Text>
+          <Text className="text-xl font-black tracking-tight text-white">Đơn hàng của tôi</Text>
         </View>
       </View>
 
       <AuthGuard
         icon="receipt-outline"
-        title="Sign in to View Orders"
-        subtitle="Please log in to your account to review your order history and tracking."
+        title="Đăng nhập để xem đơn hàng"
+        subtitle="Vui lòng đăng nhập tài khoản để xem lịch sử và theo dõi trạng thái đơn hàng."
       >
         <View className="flex-1">
           {/* Horizontal Status Filter Tabs */}
@@ -81,9 +81,7 @@ export default function OrderListScreen() {
 
           {/* Sub-header: count & sort dropdown */}
           <View className="flex-row items-center justify-between px-4 py-2">
-            <Text className="text-xs font-semibold text-zinc-400">
-              {orders.length} {orders.length === 1 ? "order" : "orders"}
-            </Text>
+            <Text className="text-xs font-semibold text-zinc-400">{orders.length} đơn hàng</Text>
 
             <OrderSortDropdown selectedSort={selectedSort} onSelectSort={setSelectedSort} />
           </View>

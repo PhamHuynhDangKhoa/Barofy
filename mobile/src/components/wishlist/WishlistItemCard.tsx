@@ -23,22 +23,22 @@ interface StatusConfig {
 
 const STATUS_CONFIG: Record<WishlistCardStatus, StatusConfig> = {
   AVAILABLE: {
-    buttonText: "Add to Cart",
+    buttonText: "Thêm vào giỏ",
     badgeText: null,
     badgeContainerStyle: "",
     badgeTextStyle: "",
     canBuy: true,
   },
   SOLD_OUT: {
-    buttonText: "Sold Out",
-    badgeText: "Sold Out",
+    buttonText: "Hết hàng",
+    badgeText: "Hết hàng",
     badgeContainerStyle: "border-red-500/30 bg-red-950/80",
     badgeTextStyle: "text-red-400",
     canBuy: false,
   },
   UNAVAILABLE: {
-    buttonText: "Unavailable",
-    badgeText: "Unavailable",
+    buttonText: "Ngừng bán",
+    badgeText: "Ngừng bán",
     badgeContainerStyle: "border-zinc-700/50 bg-zinc-900/80",
     badgeTextStyle: "text-zinc-400",
     canBuy: false,
@@ -160,18 +160,16 @@ export function WishlistItemCard({ item }: WishlistItemCardProps) {
 
           {status === "UNAVAILABLE" ? (
             <Text className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
-              Unavailable
+              Ngừng bán
             </Text>
           ) : status === "SOLD_OUT" ? (
             <Text className="text-[10px] font-bold uppercase tracking-wider text-red-400">
-              Sold Out
+              Hết hàng
             </Text>
           ) : product.stock <= 5 ? (
-            <Text className="text-[10px] font-bold text-amber-400">
-              ⚡ Only {product.stock} left
-            </Text>
+            <Text className="text-[10px] font-bold text-amber-400">⚡ Chỉ còn {product.stock}</Text>
           ) : (
-            <Text className="text-[10px] font-medium text-zinc-400">In stock: {product.stock}</Text>
+            <Text className="text-[10px] font-medium text-zinc-400">Còn: {product.stock}</Text>
           )}
         </View>
 

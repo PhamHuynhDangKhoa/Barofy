@@ -58,18 +58,18 @@ export default function RegisterScreen() {
           <View className="mb-8 items-center">
             <BarofyNeonLogo scale={0.7} loop loopInterval={7000} />
             <Text className="mt-4 text-3xl font-extrabold tracking-tight text-white">
-              Create Account
+              Tạo tài khoản
             </Text>
             <Text className="mt-1 text-sm text-text-secondary">
-              Sign up to explore thousands of street fashion vibes.
+              Đăng ký để khám phá thiết bị công nghệ chính hãng.
             </Text>
           </View>
 
           {/* Form Input Fields */}
           <View className="mb-6 w-full">
             <AppInput
-              label="Full Name"
-              placeholder="John Doe"
+              label="Họ và tên"
+              placeholder="Nguyễn Văn A"
               leftIcon="person-outline"
               autoCapitalize="words"
               value={name}
@@ -90,8 +90,8 @@ export default function RegisterScreen() {
             />
 
             <AppInput
-              label="Password"
-              placeholder="Min. 6 characters"
+              label="Mật khẩu"
+              placeholder="Tối thiểu 6 ký tự"
               leftIcon="lock-closed-outline"
               isPassword
               value={password}
@@ -100,8 +100,8 @@ export default function RegisterScreen() {
             />
 
             <AppInput
-              label="Confirm Password"
-              placeholder="Repeat your password"
+              label="Xác nhận mật khẩu"
+              placeholder="Nhập lại mật khẩu"
               leftIcon="shield-checkmark-outline"
               isPassword
               value={confirmPassword}
@@ -112,7 +112,7 @@ export default function RegisterScreen() {
 
           {/* Submit Action Button */}
           <AppButton
-            title="Create Account"
+            title="Tạo tài khoản"
             variant="primary"
             loading={isPending}
             onPress={onSubmit}
@@ -120,9 +120,9 @@ export default function RegisterScreen() {
 
           {/* Switch to Login Screen */}
           <View className="mt-8 flex-row items-center justify-center">
-            <Text className="text-sm text-text-secondary">Already have an account? </Text>
+            <Text className="text-sm text-text-secondary">Đã có tài khoản? </Text>
             <TouchableOpacity onPress={() => router.back()}>
-              <Text className="text-sm font-bold text-primary">Log in</Text>
+              <Text className="text-sm font-bold text-primary">Đăng nhập</Text>
             </TouchableOpacity>
           </View>
         </ScrollView>

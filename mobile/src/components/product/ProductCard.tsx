@@ -25,7 +25,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const handleWishlistPress = () => {
     executeWithAuth(() => {
       toggleWishlist(product.id);
-    }, "Sign in to save to your wishlist. Tap here to login.");
+    }, "Chạm để đăng nhập và lưu yêu thích.");
   };
 
   const handleCartPress = () => {
@@ -33,7 +33,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
     executeWithAuth(() => {
       addToCart({ productId: product.id, quantity: 1 });
-    }, "Sign in to add items to your bag. Tap here to login.");
+    }, "Chạm để đăng nhập và thêm vào giỏ.");
   };
 
   return (
@@ -83,7 +83,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <View className="absolute inset-0 items-center justify-center bg-black/70">
             <View className="rounded-md border border-red-500/30 bg-red-950/80 px-2 py-0.5">
               <Text className="text-[10px] font-bold uppercase tracking-widest text-red-400">
-                Sold Out
+                Hết hàng
               </Text>
             </View>
           </View>

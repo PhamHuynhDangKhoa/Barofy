@@ -15,9 +15,9 @@ interface AuthGuardProps {
 export function AuthGuard({
   children,
   icon = "lock-closed-outline",
-  title = "Sign In Required",
-  subtitle = "Please sign in to access your saved items, orders, and personalized experience.",
-  actionLabel = "Sign In / Register",
+  title = "Yêu cầu đăng nhập",
+  subtitle = "Vui lòng đăng nhập để xem sản phẩm đã lưu, đơn hàng và trải nghiệm cá nhân hóa.",
+  actionLabel = "Đăng nhập / Đăng ký",
 }: AuthGuardProps) {
   const router = useRouter();
   const user = useAuthStore((state) => state.user);

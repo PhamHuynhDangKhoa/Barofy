@@ -16,7 +16,7 @@ export function CheckoutAddressSection({ address, onChange }: CheckoutAddressSec
         <View className="mb-2.5 flex-row items-center gap-1.5">
           <Ionicons name="location-outline" size={14} color="#1DB954" />
           <Text className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-            Delivery Address
+            Địa chỉ giao hàng
           </Text>
         </View>
 
@@ -25,10 +25,10 @@ export function CheckoutAddressSection({ address, onChange }: CheckoutAddressSec
           activeOpacity={0.7}
           onPress={onChange}
           className="flex-row items-center justify-center gap-2 rounded-2xl border border-dashed border-primary/40 bg-surface p-4 shadow-sm"
-          accessibilityLabel="Add shipping address"
+          accessibilityLabel="Thêm địa chỉ giao hàng"
         >
           <Ionicons name="add-circle" size={18} color="#1DB954" />
-          <Text className="text-sm font-bold text-primary">Add shipping address to proceed</Text>
+          <Text className="text-sm font-bold text-primary">Thêm địa chỉ giao hàng để tiếp tục</Text>
         </TouchableOpacity>
       </View>
     );
@@ -49,7 +49,7 @@ export function CheckoutAddressSection({ address, onChange }: CheckoutAddressSec
         <View className="flex-row items-center gap-1.5">
           <Ionicons name="location-outline" size={14} color="#1DB954" />
           <Text className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-            Delivery Address
+            Địa chỉ giao hàng
           </Text>
         </View>
 
@@ -58,9 +58,9 @@ export function CheckoutAddressSection({ address, onChange }: CheckoutAddressSec
           onPress={onChange}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           className="flex-row items-center gap-1"
-          accessibilityLabel="Change shipping address"
+          accessibilityLabel="Thay đổi địa chỉ giao hàng"
         >
-          <Text className="text-xs font-bold text-primary">Change</Text>
+          <Text className="text-xs font-bold text-primary">Thay đổi</Text>
           <Ionicons name="chevron-forward" size={12} color="#1DB954" />
         </TouchableOpacity>
       </View>

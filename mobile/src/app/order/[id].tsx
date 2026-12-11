@@ -40,8 +40,8 @@ export default function OrderDetailScreen() {
   const handlePayNow = () => {
     Toast.show({
       type: "info",
-      text1: "Pay Now",
-      text2: "Stripe payment integration in progress",
+      text1: "Thanh toán ngay",
+      text2: "Tính năng thanh toán Stripe đang được tích hợp",
     });
   };
 
@@ -49,10 +49,10 @@ export default function OrderDetailScreen() {
     if (!order || isCancelling) return;
 
     confirm({
-      title: "Cancel Order",
-      message: `Are you sure you want to cancel order #${order.orderNumber}? This action cannot be undone.`,
-      confirmText: "Yes, Cancel",
-      cancelText: "Keep Order",
+      title: "Hủy đơn hàng",
+      message: `Bạn có chắc muốn hủy đơn hàng #${order.orderNumber}? Hành động này không thể hoàn tác.`,
+      confirmText: "Hủy đơn",
+      cancelText: "Giữ lại",
       onConfirm: () => {
         cancelOrder(order.id);
       },
@@ -77,14 +77,14 @@ export default function OrderDetailScreen() {
             <Ionicons name="chevron-back" size={20} color="#FFFFFF" />
           </TouchableOpacity>
 
-          <Text className="text-xl font-black tracking-tight text-white">Order Details</Text>
+          <Text className="text-xl font-black tracking-tight text-white">Chi tiết đơn hàng</Text>
         </View>
       </View>
 
       <AuthGuard
         icon="receipt-outline"
-        title="Sign in to View Order"
-        subtitle="Please log in to your account to review this order's status and tracking details."
+        title="Đăng nhập để xem đơn hàng"
+        subtitle="Vui lòng đăng nhập tài khoản để xem trạng thái và chi tiết đơn hàng này."
       >
         {isLoading ? (
           <View className="flex-1 items-center justify-center">
@@ -93,9 +93,13 @@ export default function OrderDetailScreen() {
         ) : isError || !order ? (
           <View className="flex-1 items-center justify-center px-6">
             <Ionicons name="alert-circle-outline" size={54} color="#71717A" />
-            <Text className="mt-4 text-center text-lg font-bold text-white">Order Not Found</Text>
+            <Text className="mt-4 text-center text-lg font-bold text-white">
+              Không tìm thấy đơn hàng
+            </Text>
             <Text className="mt-1 text-center text-sm text-zinc-400">
-              {"We couldn't retrieve this order.\nIt may have been removed or the ID is invalid."}
+              {
+                "Không thể tải thông tin đơn hàng này.\nĐơn hàng có thể đã bị xóa hoặc mã không hợp lệ."
+              }
             </Text>
             <TouchableOpacity
               onPress={handleGoBack}
@@ -103,7 +107,7 @@ export default function OrderDetailScreen() {
               className="mt-6 rounded-full bg-primary px-7 py-3.5 shadow-md"
             >
               <Text numberOfLines={1} className="text-sm font-bold text-black">
-                Go Back
+                Quay lại
               </Text>
             </TouchableOpacity>
           </View>

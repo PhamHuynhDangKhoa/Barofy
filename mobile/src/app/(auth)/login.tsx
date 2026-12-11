@@ -36,10 +36,10 @@ export default function LoginScreen() {
           <View className="mb-8 items-center">
             <BarofyNeonLogo scale={0.7} loop loopInterval={7000} />
             <Text className="mt-6 text-3xl font-extrabold tracking-tight text-white">
-              Log in to Barofy
+              Đăng nhập Barofy
             </Text>
             <Text className="mt-1 text-sm text-text-secondary">
-              Welcome back! Please enter your details.
+              Chào mừng trở lại! Vui lòng nhập thông tin của bạn.
             </Text>
           </View>
 
@@ -58,8 +58,8 @@ export default function LoginScreen() {
             />
 
             <AppInput
-              label="Password"
-              placeholder="Enter your password"
+              label="Mật khẩu"
+              placeholder="Nhập mật khẩu của bạn"
               leftIcon="lock-closed-outline"
               isPassword
               value={password}
@@ -69,7 +69,7 @@ export default function LoginScreen() {
           </View>
 
           {/* Submit Action Button */}
-          <AppButton title="Log In" variant="primary" loading={isPending} onPress={onSubmit} />
+          <AppButton title="Đăng nhập" variant="primary" loading={isPending} onPress={onSubmit} />
 
           {/* Divider */}
           <View className="my-5 flex-row items-center">
@@ -77,7 +77,9 @@ export default function LoginScreen() {
               className="h-[1px] flex-1"
               style={{ backgroundColor: THEME.colors.borderLight }}
             />
-            <Text className="mx-4 flex-shrink-0 text-xs font-semibold text-text-secondary">OR</Text>
+            <Text className="mx-4 flex-shrink-0 text-xs font-semibold text-text-secondary">
+              HOẶC
+            </Text>
             <View
               className="h-[1px] flex-1"
               style={{ backgroundColor: THEME.colors.borderLight }}
@@ -86,23 +88,23 @@ export default function LoginScreen() {
 
           {/* Google Login Button */}
           <AppButton
-            title="Continue with Google"
+            title="Tiếp tục với Google"
             variant="outline-primary"
             leftIcon="logo-google"
             onPress={() => {
               Toast.show({
                 type: "info",
-                text1: "Google Sign-In",
-                text2: "Google authentication will be done coming soon",
+                text1: "Đăng nhập Google",
+                text2: "Tính năng đăng nhập bằng Google sẽ sớm ra mắt",
               });
             }}
           />
 
           {/* Switch to Register Screen */}
           <View className="mt-6 flex-row items-center justify-center">
-            <Text className="text-sm text-text-secondary">{"Don't have an account? "}</Text>
+            <Text className="text-sm text-text-secondary">{"Chưa có tài khoản? "}</Text>
             <TouchableOpacity onPress={() => router.push("/(auth)/register")}>
-              <Text className="text-sm font-bold text-primary">Sign up for free</Text>
+              <Text className="text-sm font-bold text-primary">Đăng ký miễn phí</Text>
             </TouchableOpacity>
           </View>
         </ScrollView>

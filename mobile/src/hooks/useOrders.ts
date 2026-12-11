@@ -73,14 +73,14 @@ export function useCreateOrder() {
 
       Toast.show({
         type: "success",
-        text1: "Order Placed",
-        text2: `Order #${newOrder.orderNumber} placed successfully`,
+        text1: "Đặt hàng thành công",
+        text2: `Đơn hàng #${newOrder.orderNumber} đã được tạo`,
       });
     },
     onError: (error) => {
       Toast.show({
         type: "error",
-        text1: "Order Failed",
+        text1: "Đặt hàng thất bại",
         text2: getErrorMessage(error),
       });
     },
@@ -103,14 +103,14 @@ export function useCancelOrder() {
 
       Toast.show({
         type: "success",
-        text1: "Order Cancelled",
-        text2: "Your order has been cancelled and stock returned",
+        text1: "Đã hủy đơn hàng",
+        text2: "Đơn hàng của bạn đã được hủy thành công",
       });
     },
     onError: (error) => {
       Toast.show({
         type: "error",
-        text1: "Cancel Failed",
+        text1: "Hủy đơn hàng thất bại",
         text2: getErrorMessage(error),
       });
     },

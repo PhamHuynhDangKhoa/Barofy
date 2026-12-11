@@ -15,9 +15,9 @@ export function CategoryChipList({
 }: CategoryChipListProps) {
   const allOption: CategorySummaryResponse = {
     id: "ALL",
-    name: "All Drops",
+    name: "Tất cả",
     imageUrl: "",
-    description: "View all streetwear drops",
+    description: "Xem tất cả sản phẩm",
   };
   const items: CategorySummaryResponse[] = [allOption, ...categories];
 
@@ -40,14 +40,16 @@ export function CategoryChipList({
               backgroundColor: isSelected ? "#1DB954" : "#282828",
               borderColor: isSelected ? "#1DB954" : "rgba(255, 255, 255, 0.15)",
             }}
-            className="rounded-full border px-4 py-2"
+            className="shrink-0 rounded-full border px-4 py-2"
           >
             <Text
+              numberOfLines={1}
               style={{
                 color: isSelected ? "#000000" : "#FFFFFF",
                 fontWeight: isSelected ? "800" : "600",
+                includeFontPadding: false,
               }}
-              className="text-xs uppercase tracking-wider"
+              className="text-xs uppercase"
             >
               {cat.name}
             </Text>

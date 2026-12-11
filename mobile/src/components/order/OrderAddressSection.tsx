@@ -21,7 +21,7 @@ export function OrderAddressSection({ address }: OrderAddressSectionProps) {
       <View className="mb-2.5 flex-row items-center gap-1.5">
         <Ionicons name="location-outline" size={14} color="#1DB954" />
         <Text className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-          Delivery Address
+          Địa chỉ giao hàng
         </Text>
       </View>
 

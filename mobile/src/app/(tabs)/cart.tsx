@@ -52,11 +52,9 @@ export default function CartScreen() {
     if (selectedIds.length === 0 || isDeleting) return;
 
     confirm({
-      title: "Remove Items",
-      message: `Are you sure you want to remove ${selectedIds.length} selected item${
-        selectedIds.length > 1 ? "s" : ""
-      } from your bag?`,
-      confirmText: "Remove",
+      title: "Xóa sản phẩm",
+      message: `Bạn có chắc muốn xóa ${selectedIds.length} sản phẩm đã chọn khỏi giỏ hàng?`,
+      confirmText: "Xóa",
       onConfirm: () => {
         if (selectedIds.length === items.length) {
           clearCart(undefined, {
@@ -76,8 +74,8 @@ export default function CartScreen() {
     if (selectedCount === 0) {
       Toast.show({
         type: "error",
-        text1: "No Items Selected",
-        text2: "Please select at least 1 item to proceed",
+        text1: "Chưa chọn sản phẩm",
+        text2: "Vui lòng chọn ít nhất 1 sản phẩm để thanh toán",
       });
       return;
     }
@@ -94,19 +92,19 @@ export default function CartScreen() {
     <SafeAreaView edges={["top"]} className="flex-1 bg-background">
       {/* Universal Screen Header */}
       <ScreenHeader
-        title="Cart"
-        subtitle="Review items & proceed to checkout"
+        title="Giỏ hàng"
+        subtitle="Kiểm tra sản phẩm & tiến hành thanh toán"
         rightElement={
           <>
             <HeaderIconButton
               icon="receipt-outline"
               onPress={() => router.push("/order")}
-              accessibilityLabel="Order History"
+              accessibilityLabel="Lịch sử đơn hàng"
             />
             <HeaderIconButton
               icon="notifications-outline"
               hasBadge={true}
-              accessibilityLabel="Notifications"
+              accessibilityLabel="Thông báo"
             />
           </>
         }
@@ -115,8 +113,8 @@ export default function CartScreen() {
       {/* Guarded Main Cart Content */}
       <AuthGuard
         icon="bag-handle-outline"
-        title="Your Cart is Waiting"
-        subtitle="Sign in to view items in your bag, sync across devices, and proceed to checkout."
+        title="Giỏ hàng đang chờ bạn"
+        subtitle="Đăng nhập để xem sản phẩm trong giỏ, đồng bộ trên các thiết bị và tiến hành thanh toán."
       >
         {isLoading ? (
           <View className="flex-1 items-center justify-center">

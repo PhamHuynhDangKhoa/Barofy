@@ -95,7 +95,7 @@ export function ProductBottomBar({
                   isOutOfStock ? "text-zinc-500" : "text-black"
                 }`}
               >
-                {isOutOfStock ? "Out of Stock" : "Add to Cart"}
+                {isOutOfStock ? "Hết hàng" : "Thêm vào giỏ"}
               </Text>
             </>
           )}

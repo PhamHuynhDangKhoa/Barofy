@@ -35,15 +35,15 @@ export function useLogin() {
       await authActions.setAuth(user, token.accessToken, token.refreshToken);
       Toast.show({
         type: "success",
-        text1: "Welcome back!",
-        text2: `Logged in as ${user.name}`,
+        text1: "Chào mừng trở lại!",
+        text2: `Đã đăng nhập với tài khoản ${user.name}`,
       });
       router.replace("/(tabs)");
     },
     onError: (error) => {
       Toast.show({
         type: "error",
-        text1: "Login Failed",
+        text1: "Đăng nhập thất bại",
         text2: getErrorMessage(error),
       });
     },

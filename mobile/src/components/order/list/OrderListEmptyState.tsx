@@ -20,13 +20,13 @@ export function OrderListEmptyState({ filterStatus, onResetFilter }: OrderListEm
       </View>
 
       <Text className="mt-5 w-full text-center text-xl font-bold text-white">
-        {isFiltered ? `No ${filterStatus.toLowerCase()} orders` : "No orders yet"}
+        {isFiltered ? "Không có đơn hàng nào" : "Chưa có đơn hàng nào"}
       </Text>
 
       <Text className="mt-2 text-center text-sm leading-6 text-zinc-400">
         {isFiltered
-          ? "You don't have any orders matching this status filter. Check other tabs or reset the filter."
-          : "Looks like you haven't placed any streetwear drops yet. Explore our freshest releases."}
+          ? "Bạn chưa có đơn hàng nào ở trạng thái này. Hãy kiểm tra các mục khác hoặc đặt lại bộ lọc."
+          : "Bạn chưa đặt đơn hàng nào. Hãy khám phá các sản phẩm công nghệ mới nhất nhé!"}
       </Text>
 
       {isFiltered ? (
@@ -36,7 +36,7 @@ export function OrderListEmptyState({ filterStatus, onResetFilter }: OrderListEm
           className="mt-6 flex-row items-center justify-center gap-2 rounded-full border border-white/20 bg-surface px-7 py-3 shadow-md"
         >
           <Ionicons name="refresh-outline" size={17} color="#FFFFFF" />
-          <Text className="text-sm font-bold text-white">View All Orders</Text>
+          <Text className="text-sm font-bold text-white">Xem tất cả đơn hàng</Text>
         </TouchableOpacity>
       ) : (
         <TouchableOpacity
@@ -45,7 +45,7 @@ export function OrderListEmptyState({ filterStatus, onResetFilter }: OrderListEm
           className="mt-6 flex-row items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 shadow-md"
         >
           <Ionicons name="compass-outline" size={18} color="#000000" />
-          <Text className="text-sm font-black tracking-wide text-black">Explore Drops</Text>
+          <Text className="text-sm font-black tracking-wide text-black">Khám phá ngay</Text>
         </TouchableOpacity>
       )}
     </View>

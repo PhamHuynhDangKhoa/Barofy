@@ -25,7 +25,7 @@ export default function Home() {
       {/* Get Started button */}
       {canGetStarted && (
         <Animated.View entering={FadeIn.duration(600)} className="absolute bottom-12 w-full px-6">
-          <AppButton title="Get Started" onPress={() => router.replace("/(tabs)")} />
+          <AppButton title="Bắt đầu ngay" onPress={() => router.replace("/(tabs)")} />
         </Animated.View>
       )}
     </View>

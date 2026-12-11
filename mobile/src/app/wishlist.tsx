@@ -47,7 +47,7 @@ export default function WishlistScreen() {
               <Ionicons name="chevron-back" size={20} color="#FFFFFF" />
             </TouchableOpacity>
 
-            <Text className="text-xl font-black tracking-tight text-white">Wishlist</Text>
+            <Text className="text-xl font-black tracking-tight text-white">Yêu thích</Text>
           </View>
         </View>
 
@@ -82,7 +82,7 @@ export default function WishlistScreen() {
                 <View className="mb-3.5 flex-row items-center gap-2 px-4">
                   <Ionicons name="heart" size={14} color="#1DB954" />
                   <Text className="text-xs font-bold uppercase tracking-wider text-white">
-                    Your Saved Items
+                    Sản phẩm đã lưu
                   </Text>
                 </View>
 
@@ -102,7 +102,7 @@ export default function WishlistScreen() {
                       <View className="flex-row items-center gap-2">
                         <Ionicons name="sparkles" size={14} color="#1DB954" />
                         <Text className="text-xs font-bold uppercase tracking-wider text-white">
-                          You Might Also Like
+                          Có thể bạn cũng thích
                         </Text>
                       </View>
                       <TouchableOpacity
@@ -110,7 +110,7 @@ export default function WishlistScreen() {
                         activeOpacity={0.7}
                         className="flex-row items-center gap-1 rounded-full border border-white/15 bg-surface px-3 py-1"
                       >
-                        <Text className="text-xs font-bold text-white">View All</Text>
+                        <Text className="text-xs font-bold text-white">Xem tất cả</Text>
                         <Ionicons name="arrow-forward" size={12} color="#1DB954" />
                       </TouchableOpacity>
                     </View>

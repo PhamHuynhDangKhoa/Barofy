@@ -46,8 +46,8 @@ export default function CheckoutScreen() {
     if (!defaultAddress) {
       Toast.show({
         type: "error",
-        text1: "Missing Delivery Address",
-        text2: "Please add or select a shipping address to proceed",
+        text1: "Thiếu địa chỉ giao hàng",
+        text2: "Vui lòng chọn địa chỉ giao hàng",
       });
       return;
     }
@@ -80,14 +80,14 @@ export default function CheckoutScreen() {
             <Ionicons name="chevron-back" size={20} color="#FFFFFF" />
           </TouchableOpacity>
 
-          <Text className="text-xl font-black tracking-tight text-white">Checkout</Text>
+          <Text className="text-xl font-black tracking-tight text-white">Thanh toán</Text>
         </View>
       </View>
 
       <AuthGuard
         icon="cart-outline"
-        title="Sign in to Checkout"
-        subtitle="Please log in to your account to review shipping information and complete your order."
+        title="Đăng nhập để thanh toán"
+        subtitle="Vui lòng đăng nhập tài khoản để xem thông tin giao hàng và hoàn tất đơn hàng."
       >
         {isLoading ? (
           <View className="flex-1 items-center justify-center">
@@ -97,19 +97,19 @@ export default function CheckoutScreen() {
           <View className="flex-1 items-center justify-center px-6">
             <Ionicons name="bag-remove-outline" size={54} color="#71717A" />
             <Text className="mt-4 text-center text-lg font-bold text-white">
-              {cartError ? "Failed to Load Items" : "No Items Selected"}
+              {cartError ? "Không thể tải sản phẩm" : "Chưa chọn sản phẩm"}
             </Text>
             <Text className="mt-1 text-center text-sm text-zinc-400">
               {cartError
                 ? getErrorMessage(cartError)
-                : "Your checkout list is empty. Please return to your bag to select items."}
+                : "Danh sách thanh toán đang trống. Vui lòng quay lại giỏ hàng để chọn sản phẩm."}
             </Text>
             <TouchableOpacity
               onPress={() => router.back()}
               activeOpacity={0.8}
               className="mt-6 rounded-full bg-primary px-7 py-3.5 shadow-md"
             >
-              <Text className="text-sm font-bold text-black">Return to Cart</Text>
+              <Text className="text-sm font-bold text-black">Quay lại giỏ hàng</Text>
             </TouchableOpacity>
           </View>
         ) : (
@@ -159,7 +159,7 @@ export default function CheckoutScreen() {
                   <>
                     <Ionicons name="lock-closed" size={17} color="#000000" />
                     <Text className="text-base font-black tracking-tight text-black">
-                      Confirm & Pay
+                      Xác nhận & Thanh toán
                     </Text>
                   </>
                 )}

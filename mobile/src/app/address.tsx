@@ -50,7 +50,7 @@ export default function AddressScreen() {
             <Ionicons name="chevron-back" size={20} color="#FFFFFF" />
           </TouchableOpacity>
 
-          <Text className="text-xl font-black tracking-tight text-white">Shipping Addresses</Text>
+          <Text className="text-xl font-black tracking-tight text-white">Địa chỉ giao hàng</Text>
         </View>
       </View>
 
@@ -83,7 +83,7 @@ export default function AddressScreen() {
               <View className="mb-3.5 flex-row items-center gap-2">
                 <Ionicons name="location-outline" size={14} color="#1DB954" />
                 <Text className="text-xs font-bold uppercase tracking-wider text-white">
-                  Saved Delivery Locations
+                  Địa chỉ đã lưu
                 </Text>
               </View>
 

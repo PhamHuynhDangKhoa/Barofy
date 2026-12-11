@@ -21,17 +21,17 @@ export interface FilterOption {
 }
 
 export const SORT_OPTIONS: FilterOption[] = [
-  { id: "newest", label: "Newest Arrivals" },
-  { id: "price_asc", label: "Price: Low to High" },
-  { id: "price_desc", label: "Price: High to Low" },
-  { id: "rating", label: "Top Customer Rated" },
+  { id: "newest", label: "Mới nhất" },
+  { id: "price_asc", label: "Giá: Thấp đến Cao" },
+  { id: "price_desc", label: "Giá: Cao đến Thấp" },
+  { id: "rating", label: "Đánh giá cao nhất" },
 ];
 
 export const PRICE_PRESETS = [
   { id: "under_500k", label: "< 500k", min: 0, max: 500000 },
-  { id: "500k_1m", label: "500k - 1M", min: 500000, max: 1000000 },
-  { id: "1m_2m", label: "1M - 2M", min: 1000000, max: 2000000 },
-  { id: "over_2m", label: "> 2M", min: 2000000, max: 0 },
+  { id: "500k_1m", label: "500k - 1Tr", min: 500000, max: 1000000 },
+  { id: "1m_2m", label: "1Tr - 2Tr", min: 1000000, max: 2000000 },
+  { id: "over_2m", label: "> 2Tr", min: 2000000, max: 0 },
 ];
 
 export interface FilterResult {
@@ -101,12 +101,12 @@ export function ExploreFilterModal({
       return `${formatVND(draft.minPrice)} — ${formatVND(draft.maxPrice)}`;
     }
     if (draft.minPrice > 0) {
-      return `From ${formatVND(draft.minPrice)}`;
+      return `Từ ${formatVND(draft.minPrice)}`;
     }
     if (draft.maxPrice > 0) {
-      return `Under ${formatVND(draft.maxPrice)}`;
+      return `Dưới ${formatVND(draft.maxPrice)}`;
     }
-    return "All prices";
+    return "Tất cả mức giá";
   };
 
   return (
@@ -133,15 +133,15 @@ export function ExploreFilterModal({
               {/* Modal Header */}
               <View className="mb-5 flex-row items-center justify-between">
                 <View>
-                  <Text className="text-xl font-bold tracking-tight text-white">Filter & Sort</Text>
+                  <Text className="text-xl font-bold tracking-tight text-white">Lọc & Sắp xếp</Text>
                   <Text className="mt-0.5 text-xs font-medium text-zinc-400">
-                    Refine by custom price & ranking
+                    Lọc theo khoảng giá và thứ tự hiển thị
                   </Text>
                 </View>
 
                 <TouchableOpacity activeOpacity={0.7} onPress={handleReset} className="px-2 py-1">
                   <Text className="text-xs font-bold uppercase tracking-wider text-primary">
-                    Reset
+                    Đặt lại
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -149,7 +149,7 @@ export function ExploreFilterModal({
               {/* Section 1: Sort By */}
               <View className="mb-5">
                 <Text className="mb-2.5 text-xs font-bold uppercase tracking-wider text-zinc-400">
-                  Sort By
+                  Sắp xếp theo
                 </Text>
                 <View className="flex-row flex-wrap gap-2">
                   {SORT_OPTIONS.map((opt) => {
@@ -181,7 +181,7 @@ export function ExploreFilterModal({
               <View className="mb-6">
                 <View className="mb-2.5 flex-row items-center justify-between">
                   <Text className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                    Price Range (₫)
+                    Khoảng giá (₫)
                   </Text>
                   <Text className="text-xs font-extrabold text-primary">
                     {getPriceRangeLabel()}
@@ -193,7 +193,7 @@ export function ExploreFilterModal({
                   {/* Min Input */}
                   <View className="bg-card flex-1 rounded-2xl border border-white/15 px-3.5 py-2.5">
                     <Text className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
-                      Min
+                      Tối thiểu
                     </Text>
                     <View className="mt-1 flex-row items-center justify-between">
                       <TextInput
@@ -215,7 +215,7 @@ export function ExploreFilterModal({
                   {/* Max Input */}
                   <View className="bg-card flex-1 rounded-2xl border border-white/15 px-3.5 py-2.5">
                     <Text className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
-                      Max
+                      Tối đa
                     </Text>
                     <View className="mt-1 flex-row items-center justify-between">
                       <TextInput
@@ -224,7 +224,7 @@ export function ExploreFilterModal({
                         onChangeText={(text) =>
                           setDraft((prev) => ({ ...prev, maxPrice: parseNumberInput(text) }))
                         }
-                        placeholder="No limit"
+                        placeholder="Không giới hạn"
                         placeholderTextColor="#52525B"
                         className="flex-1 p-0 text-sm font-bold text-white"
                       />
@@ -236,7 +236,7 @@ export function ExploreFilterModal({
                 {/* Validation Error Message */}
                 {isPriceInvalid ? (
                   <Text className="mt-2 text-xs font-semibold text-red-400">
-                    - Min price cannot exceed max price
+                    - Giá tối thiểu không được lớn hơn giá tối đa
                   </Text>
                 ) : null}
 
@@ -293,7 +293,7 @@ export function ExploreFilterModal({
                   style={{ color: isPriceInvalid ? "#71717A" : "#000000" }}
                   className="text-base font-extrabold tracking-wide"
                 >
-                  Apply Filters
+                  Áp dụng bộ lọc
                 </Text>
               </TouchableOpacity>
             </Pressable>

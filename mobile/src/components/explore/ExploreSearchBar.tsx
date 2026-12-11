@@ -13,7 +13,7 @@ export function ExploreSearchBar({
   value,
   onChangeText,
   onClear,
-  placeholder = "Search streetwear, hoodies, tees...",
+  placeholder = "Tìm tai nghe, bàn phím, sạc nhanh...",
 }: ExploreSearchBarProps) {
   return (
     <View className="flex-row items-center rounded-2xl border border-white/20 bg-surface px-3.5 py-2.5 shadow-sm">

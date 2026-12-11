@@ -14,23 +14,23 @@ interface PaymentStatusConfig {
 
 const PAYMENT_STATUS_CONFIG: Record<PaymentStatus, PaymentStatusConfig> = {
   PAID: {
-    label: "Paid",
+    label: "Đã thanh toán",
     badgeBorder: "border-emerald-500/40",
   },
   PENDING: {
-    label: "Unpaid",
+    label: "Chưa thanh toán",
     badgeBorder: "border-amber-500/40",
   },
   REFUNDED: {
-    label: "Refunded",
+    label: "Đã hoàn tiền",
     badgeBorder: "border-purple-500/40",
   },
   CANCELLED: {
-    label: "Cancelled",
+    label: "Đã hủy",
     badgeBorder: "border-zinc-700",
   },
   FAILED: {
-    label: "Failed",
+    label: "Thất bại",
     badgeBorder: "border-rose-500/40",
   },
 };
@@ -44,7 +44,7 @@ export function OrderPaymentSection({ payment }: OrderPaymentSectionProps) {
       <View className="mb-2.5 flex-row items-center gap-1.5">
         <Ionicons name="card-outline" size={14} color="#1DB954" />
         <Text className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-          Payment Information
+          Thông tin thanh toán
         </Text>
       </View>
 
@@ -52,7 +52,7 @@ export function OrderPaymentSection({ payment }: OrderPaymentSectionProps) {
       <View className="overflow-hidden rounded-2xl border border-white/10 bg-surface p-4 shadow-sm">
         {/* Row 1: Payment Method */}
         <View className="flex-row items-center justify-between border-b border-white/5 pb-3">
-          <Text className="text-sm text-zinc-400">Payment Method</Text>
+          <Text className="text-sm text-zinc-400">Phương thức thanh toán</Text>
           <View className="flex-row items-center gap-1.5">
             <Ionicons
               name={payment.method === "STRIPE" ? "card" : "cash-outline"}
@@ -60,14 +60,14 @@ export function OrderPaymentSection({ payment }: OrderPaymentSectionProps) {
               color={payment.method === "STRIPE" ? "#6366F1" : "#A1A1AA"}
             />
             <Text className="text-sm font-semibold text-white">
-              {payment.method === "STRIPE" ? "Stripe" : "Cash on Delivery"}
+              {payment.method === "STRIPE" ? "Stripe" : "Thanh toán khi nhận hàng"}
             </Text>
           </View>
         </View>
 
         {/* Row 2: Payment Status */}
         <View className="flex-row items-center justify-between pt-3">
-          <Text className="text-sm text-zinc-400">Payment Status</Text>
+          <Text className="text-sm text-zinc-400">Trạng thái thanh toán</Text>
           <View
             className={`rounded-full border bg-transparent px-2.5 py-0.5 ${statusConfig.badgeBorder}`}
           >

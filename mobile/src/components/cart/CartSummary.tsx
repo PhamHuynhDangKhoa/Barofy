@@ -37,12 +37,12 @@ export function CartSummary({ selectedCount, subtotal, config }: CartSummaryProp
 
   const renderShippingMessage = () => {
     if (selectedCount === 0 || subtotal === 0) {
-      return <Text className="text-xs text-zinc-400">Select items to unlock shipping perks</Text>;
+      return <Text className="text-xs text-zinc-400">Chọn sản phẩm để nhận ưu đãi vận chuyển</Text>;
     }
     if (isFreeShipping) {
       return (
         <Text className="text-xs text-zinc-300">
-          <Text className="font-bold text-primary">100% Free Shipping Unlocked!</Text> (Saved{" "}
+          <Text className="font-bold text-primary">Đã mở khóa Miễn phí vận chuyển!</Text> (Tiết kiệm{" "}
           {formatVND(config.baseShippingFee)})
         </Text>
       );
@@ -51,23 +51,26 @@ export function CartSummary({ selectedCount, subtotal, config }: CartSummaryProp
       const remaining = config.freeShippingThreshold - subtotal;
       return (
         <Text className="text-xs text-zinc-300">
-          50% Ship off! Add <Text className="font-bold text-white">{formatVND(remaining)}</Text> for{" "}
-          <Text className="font-bold text-primary">Free Ship</Text>
+          Đã giảm 50% ship! Thêm{" "}
+          <Text className="font-bold text-white">{formatVND(remaining)}</Text> để{" "}
+          <Text className="font-bold text-primary">Miễn phí ship</Text>
         </Text>
       );
     }
     const remaining = config.discountedShippingThreshold - subtotal;
     return (
       <Text className="text-xs text-zinc-300">
-        Add <Text className="font-bold text-white">{formatVND(remaining)}</Text> for{" "}
-        <Text className="font-bold text-primary">50% off shipping</Text>
+        Thêm <Text className="font-bold text-white">{formatVND(remaining)}</Text> để{" "}
+        <Text className="font-bold text-primary">giảm 50% phí ship</Text>
       </Text>
     );
   };
 
   return (
     <View className="mb-4 rounded-2xl border border-white/10 bg-surface p-4 shadow-sm">
-      <Text className="text-sm font-bold uppercase tracking-wider text-white">Order Summary</Text>
+      <Text className="text-sm font-bold uppercase tracking-wider text-white">
+        Tóm tắt đơn hàng
+      </Text>
 
       {/* Integrated Compact Free Shipping Tracker */}
       <View className="bg-card mt-3.5 rounded-xl border border-white/10 p-3">
@@ -111,23 +114,27 @@ export function CartSummary({ selectedCount, subtotal, config }: CartSummaryProp
       <View className="mt-4 gap-2.5">
         {/* Subtotal */}
         <View className="flex-row items-center justify-between">
-          <Text className="text-xs text-zinc-400">Subtotal ({selectedCount} items)</Text>
+          <Text className="text-xs text-zinc-400">Tạm tính ({selectedCount} sản phẩm)</Text>
           <Text className="text-xs font-semibold text-white">{formatVND(subtotal)}</Text>
         </View>
 
         {/* Estimated Shipping */}
         <View className="flex-row items-center justify-between">
-          <Text className="text-xs text-zinc-400">Estimated Shipping</Text>
+          <Text className="text-xs text-zinc-400">Phí vận chuyển dự kiến</Text>
           <Text
             className={`text-xs font-semibold ${isFreeShipping ? "text-primary" : "text-white"}`}
           >
-            {selectedCount === 0 ? "0\u00A0₫" : isFreeShipping ? "FREE" : formatVND(shippingFee)}
+            {selectedCount === 0
+              ? "0\u00A0₫"
+              : isFreeShipping
+                ? "MIỄN PHÍ"
+                : formatVND(shippingFee)}
           </Text>
         </View>
 
         {/* Estimated VAT */}
         <View className="flex-row items-center justify-between">
-          <Text className="text-xs text-zinc-400">Estimated VAT ({vatPercentage}%)</Text>
+          <Text className="text-xs text-zinc-400">Thuế VAT dự kiến ({vatPercentage}%)</Text>
           <Text className="text-xs font-semibold text-white">{formatVND(taxAmount)}</Text>
         </View>
 
@@ -136,7 +143,7 @@ export function CartSummary({ selectedCount, subtotal, config }: CartSummaryProp
 
         {/* Total Amount */}
         <View className="flex-row items-center justify-between">
-          <Text className="text-sm font-bold text-white">Total Amount</Text>
+          <Text className="text-sm font-bold text-white">Tổng cộng</Text>
           <Text className="text-xl font-black text-primary">{formatVND(totalAmount)}</Text>
         </View>
       </View>
@@ -145,15 +152,15 @@ export function CartSummary({ selectedCount, subtotal, config }: CartSummaryProp
       <View className="mt-4 flex-row items-center justify-around border-t border-white/5 pt-3">
         <View className="flex-row items-center gap-1">
           <Ionicons name="lock-closed-outline" size={12} color="#1DB954" />
-          <Text className="text-[10px] text-zinc-400">100% Secure</Text>
+          <Text className="text-[10px] text-zinc-400">Bảo mật 100%</Text>
         </View>
         <View className="flex-row items-center gap-1">
           <Ionicons name="flash-outline" size={12} color="#1DB954" />
-          <Text className="text-[10px] text-zinc-400">Fast Dispatch</Text>
+          <Text className="text-[10px] text-zinc-400">Giao hàng nhanh</Text>
         </View>
         <View className="flex-row items-center gap-1">
           <Ionicons name="refresh-outline" size={12} color="#1DB954" />
-          <Text className="text-[10px] text-zinc-400">7-Day Return</Text>
+          <Text className="text-[10px] text-zinc-400">Đổi trả 7 ngày</Text>
         </View>
       </View>
     </View>

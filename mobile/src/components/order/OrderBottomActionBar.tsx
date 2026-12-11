@@ -37,7 +37,7 @@ export function OrderBottomActionBar({
             {isCancelling ? (
               <ActivityIndicator size="small" color="#A1A1AA" />
             ) : (
-              <Text className="text-xs font-bold text-zinc-400">Cancel</Text>
+              <Text className="text-xs font-bold text-zinc-400">Hủy đơn</Text>
             )}
           </TouchableOpacity>
 
@@ -54,7 +54,9 @@ export function OrderBottomActionBar({
             ) : (
               <>
                 <Ionicons name="card" size={17} color="#000000" />
-                <Text className="text-base font-black tracking-tight text-black">Pay Now</Text>
+                <Text className="text-base font-black tracking-tight text-black">
+                  Thanh toán ngay
+                </Text>
               </>
             )}
           </TouchableOpacity>
@@ -74,7 +76,7 @@ export function OrderBottomActionBar({
             {isCancelling ? (
               <ActivityIndicator size="small" color="#A1A1AA" />
             ) : (
-              <Text className="text-xs font-bold text-zinc-400">Cancel</Text>
+              <Text className="text-xs font-bold text-zinc-400">Hủy đơn</Text>
             )}
           </TouchableOpacity>
 
@@ -87,9 +89,7 @@ export function OrderBottomActionBar({
             accessibilityLabel="Continue shopping"
           >
             <Ionicons name="bag-handle" size={17} color="#000000" />
-            <Text className="text-base font-black tracking-tight text-black">
-              Continue Shopping
-            </Text>
+            <Text className="text-base font-black tracking-tight text-black">Tiếp tục mua sắm</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -103,7 +103,7 @@ export function OrderBottomActionBar({
           accessibilityLabel="Continue shopping"
         >
           <Ionicons name="bag-handle" size={18} color="#000000" />
-          <Text className="text-base font-black tracking-tight text-black">Continue Shopping</Text>
+          <Text className="text-base font-black tracking-tight text-black">Tiếp tục mua sắm</Text>
         </TouchableOpacity>
       )}
     </View>

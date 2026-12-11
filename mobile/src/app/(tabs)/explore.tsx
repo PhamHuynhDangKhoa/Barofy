@@ -90,19 +90,19 @@ export default function ExploreScreen() {
       >
         {/* Screen Header */}
         <ScreenHeader
-          title="Explore"
-          subtitle="Streetwear collections & latest drops"
+          title="Khám phá"
+          subtitle="Bộ sưu tập thiết bị & phụ kiện mới nhất"
           rightElement={
             <>
               <HeaderIconButton
                 icon="heart-outline"
-                accessibilityLabel="Wishlist"
+                accessibilityLabel="Yêu thích"
                 onPress={() => router.push("/wishlist")}
               />
               <HeaderIconButton
                 icon="notifications-outline"
                 hasBadge={true}
-                accessibilityLabel="Notifications"
+                accessibilityLabel="Thông báo"
               />
             </>
           }
@@ -143,7 +143,7 @@ export default function ExploreScreen() {
         {isFetchingNextPage && (
           <View className="items-center py-6">
             <ActivityIndicator size="small" color="#1DB954" />
-            <Text className="mt-2 text-xs text-zinc-500">Loading more streetwear drops...</Text>
+            <Text className="mt-2 text-xs text-zinc-500">Đang tải thêm sản phẩm...</Text>
           </View>
         )}
       </ScrollView>

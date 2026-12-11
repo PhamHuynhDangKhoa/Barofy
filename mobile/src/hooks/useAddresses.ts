@@ -48,14 +48,14 @@ export function useDeleteAddress() {
       queryClient.invalidateQueries({ queryKey: ADDRESSES_QUERY_KEY });
       Toast.show({
         type: "success",
-        text1: "Address Deleted",
-        text2: "Shipping address has been removed",
+        text1: "Đã xóa địa chỉ",
+        text2: "Địa chỉ giao hàng đã được xóa",
       });
     },
     onError: (error) => {
       Toast.show({
         type: "error",
-        text1: "Delete Failed",
+        text1: "Xóa địa chỉ thất bại",
         text2: getErrorMessage(error),
       });
     },
@@ -76,14 +76,14 @@ export function useSetDefaultAddress() {
       queryClient.invalidateQueries({ queryKey: ADDRESSES_QUERY_KEY });
       Toast.show({
         type: "success",
-        text1: "Default Address Set",
-        text2: "This address will be used for future orders",
+        text1: "Đã đặt làm mặc định",
+        text2: "Địa chỉ này sẽ được dùng cho các đơn hàng tới",
       });
     },
     onError: (error) => {
       Toast.show({
         type: "error",
-        text1: "Action Failed",
+        text1: "Thao tác thất bại",
         text2: getErrorMessage(error),
       });
     },
@@ -104,14 +104,14 @@ export function useCreateAddress() {
       queryClient.invalidateQueries({ queryKey: ADDRESSES_QUERY_KEY });
       Toast.show({
         type: "success",
-        text1: "Address Added",
-        text2: "New shipping address added successfully",
+        text1: "Đã thêm địa chỉ",
+        text2: "Địa chỉ giao hàng mới đã được lưu",
       });
     },
     onError: (error) => {
       Toast.show({
         type: "error",
-        text1: "Create Failed",
+        text1: "Thêm địa chỉ thất bại",
         text2: getErrorMessage(error),
       });
     },
@@ -133,14 +133,14 @@ export function useUpdateAddress() {
       queryClient.invalidateQueries({ queryKey: ADDRESSES_QUERY_KEY });
       Toast.show({
         type: "success",
-        text1: "Address Updated",
-        text2: "Shipping address has been updated",
+        text1: "Đã cập nhật địa chỉ",
+        text2: "Địa chỉ giao hàng đã được cập nhật",
       });
     },
     onError: (error) => {
       Toast.show({
         type: "error",
-        text1: "Update Failed",
+        text1: "Cập nhật thất bại",
         text2: getErrorMessage(error),
       });
     },

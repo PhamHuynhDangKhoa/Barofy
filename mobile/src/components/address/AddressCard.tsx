@@ -16,8 +16,13 @@ export function AddressCard({ address, onEdit }: AddressCardProps) {
 
   const getLabelIcon = (label: string): keyof typeof Ionicons.glyphMap => {
     const normalized = (label || "").trim().toLowerCase();
-    if (normalized.includes("home")) return "home";
-    if (normalized.includes("office")) return "briefcase";
+    if (normalized.includes("home") || normalized.includes("nhà")) return "home";
+    if (
+      normalized.includes("office") ||
+      normalized.includes("văn phòng") ||
+      normalized.includes("công ty")
+    )
+      return "briefcase";
     return "location-sharp";
   };
 
@@ -31,9 +36,9 @@ export function AddressCard({ address, onEdit }: AddressCardProps) {
 
   const handleDelete = () => {
     confirm({
-      title: "Delete Address",
-      message: "Are you sure you want to delete this shipping address?",
-      confirmText: "Delete",
+      title: "Xóa địa chỉ",
+      message: "Bạn có chắc muốn xóa địa chỉ giao hàng này?",
+      confirmText: "Xóa",
       onConfirm: () => {
         deleteAddress(address.id);
       },
@@ -119,7 +124,7 @@ export function AddressCard({ address, onEdit }: AddressCardProps) {
         {address.isDefault ? (
           <View className="flex-row items-center gap-2">
             <Ionicons name="checkmark-circle" size={17} color="#1DB954" />
-            <Text className="text-sm font-bold text-primary">Default shipping address</Text>
+            <Text className="text-sm font-bold text-primary">Địa chỉ giao hàng mặc định</Text>
           </View>
         ) : (
           <TouchableOpacity
@@ -133,9 +138,7 @@ export function AddressCard({ address, onEdit }: AddressCardProps) {
             ) : (
               <Ionicons name="radio-button-off" size={17} color="#71717A" />
             )}
-            <Text className="text-sm font-medium text-zinc-300">
-              Set as default shipping address
-            </Text>
+            <Text className="text-sm font-medium text-zinc-300">Đặt làm địa chỉ mặc định</Text>
           </TouchableOpacity>
         )}
       </View>

@@ -18,29 +18,29 @@ interface StatusConfig {
 
 const STATUS_CONFIG_MAP: Record<OrderStatus, StatusConfig> = {
   PENDING: {
-    label: "Pending",
+    label: "Chờ xác nhận",
     badgeBorder: "border-amber-500/40",
     renderIcon: () => <Ionicons name="time-outline" size={13} color="#FBBF24" />,
   },
   CONFIRMED: {
-    label: "Confirmed",
+    label: "Đã xác nhận",
     badgeBorder: "border-primary/40",
     renderIcon: () => <Ionicons name="checkmark-circle-outline" size={13} color="#1DB954" />,
   },
   SHIPPED: {
-    label: "Shipped",
+    label: "Đang giao",
     badgeBorder: "border-sky-500/40",
     renderIcon: () => (
       <MaterialCommunityIcons name="truck-delivery-outline" size={13} color="#38BDF8" />
     ),
   },
   DELIVERED: {
-    label: "Delivered",
+    label: "Đã giao",
     badgeBorder: "border-emerald-500/40",
     renderIcon: () => <Ionicons name="cube-outline" size={13} color="#34D399" />,
   },
   CANCELLED: {
-    label: "Cancelled",
+    label: "Đã hủy",
     badgeBorder: "border-rose-500/40",
     renderIcon: () => <Ionicons name="close-circle-outline" size={13} color="#FB7185" />,
   },
@@ -98,9 +98,7 @@ export function OrderCard({ order }: OrderCardProps) {
           </Text>
 
           <Text className="text-[13px] font-medium text-zinc-400">
-            {remainingItemsCount > 0
-              ? `+${remainingItemsCount} more item${remainingItemsCount > 1 ? "s" : ""}`
-              : "1 item"}
+            {remainingItemsCount > 0 ? `+${remainingItemsCount} sản phẩm khác` : "1 sản phẩm"}
           </Text>
 
           <View className="flex-row items-center justify-between">
@@ -111,12 +109,12 @@ export function OrderCard({ order }: OrderCardProps) {
                 color="#A1A1AA"
               />
               <Text className="text-xs font-semibold text-zinc-300">
-                {order.payment.method === "STRIPE" ? "Stripe" : "Cash on Delivery"}
+                {order.payment.method === "STRIPE" ? "Stripe" : "Tiền mặt (COD)"}
               </Text>
             </View>
 
             <View className="flex-row items-baseline gap-1">
-              <Text className="text-xs text-zinc-400">Total:</Text>
+              <Text className="text-xs text-zinc-400">Tổng:</Text>
               <Text className="text-[15px] font-black text-primary">
                 {formatVND(order.pricing.totalAmount)}
               </Text>
@@ -130,21 +128,21 @@ export function OrderCard({ order }: OrderCardProps) {
         <View className="gap-1">
           {formattedCreatedAt && (
             <View className="flex-row items-center">
-              <Text className="w-14 text-[11px] font-medium text-zinc-400">Placed:</Text>
+              <Text className="w-16 text-[11px] font-medium text-zinc-400">Đặt lúc:</Text>
               <Text className="text-[11px] font-semibold text-zinc-300">{formattedCreatedAt}</Text>
             </View>
           )}
 
           {formattedUpdatedAt && (
             <View className="flex-row items-center">
-              <Text className="w-14 text-[11px] font-medium text-zinc-400">Updated:</Text>
+              <Text className="w-16 text-[11px] font-medium text-zinc-400">Cập nhật:</Text>
               <Text className="text-[11px] font-semibold text-zinc-300">{formattedUpdatedAt}</Text>
             </View>
           )}
         </View>
 
         <View className="flex-row items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5">
-          <Text className="text-xs font-bold text-white">Details</Text>
+          <Text className="text-xs font-bold text-white">Chi tiết</Text>
           <Ionicons name="chevron-forward" size={14} color="#FFFFFF" />
         </View>
       </View>

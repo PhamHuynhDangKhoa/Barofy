@@ -65,7 +65,7 @@ export default function ProductDetailScreen() {
 
     executeWithAuth(() => {
       addToCart({ productId: product.id, quantity: qty });
-    }, "Sign in to add items to your bag. Tap here to login.");
+    }, "Chạm để đăng nhập và thêm vào giỏ.");
   };
 
   const handleToggleWishlist = () => {
@@ -73,7 +73,7 @@ export default function ProductDetailScreen() {
 
     executeWithAuth(() => {
       toggleWishlist(product.id);
-    }, "Sign in to save items to your wishlist. Tap here to login.");
+    }, "Chạm để đăng nhập và lưu yêu thích.");
   };
 
   // 6. Early Returns: Loading & 404 Not Found
@@ -81,7 +81,9 @@ export default function ProductDetailScreen() {
     return (
       <View className="flex-1 items-center justify-center bg-background">
         <ActivityIndicator size="large" color="#1DB954" />
-        <Text className="mt-3 text-xs uppercase tracking-wider text-zinc-400">Loading Drop...</Text>
+        <Text className="mt-3 text-xs uppercase tracking-wider text-zinc-400">
+          Đang tải sản phẩm...
+        </Text>
       </View>
     );
   }
@@ -92,16 +94,16 @@ export default function ProductDetailScreen() {
         <View className="bg-card h-16 w-16 items-center justify-center rounded-full border border-white/10">
           <Ionicons name="alert-circle-outline" size={32} color="#EF4444" />
         </View>
-        <Text className="mt-4 text-lg font-bold text-white">Product Not Found</Text>
+        <Text className="mt-4 text-lg font-bold text-white">Không tìm thấy sản phẩm</Text>
         <Text className="mt-1 text-center text-sm text-zinc-400">
-          This drop might have ended or is no longer available.
+          Sản phẩm này có thể đã ngừng kinh doanh hoặc không còn tồn tại.
         </Text>
         <TouchableOpacity
           onPress={handleGoBack}
           activeOpacity={0.8}
           className="mt-6 rounded-full bg-primary px-6 py-3"
         >
-          <Text className="text-sm font-bold text-black">Go Back</Text>
+          <Text className="text-sm font-bold text-black">Quay lại</Text>
         </TouchableOpacity>
       </View>
     );
@@ -180,7 +182,7 @@ export default function ProductDetailScreen() {
           <View className="flex-row items-center justify-between">
             <View className="rounded-md border border-white/20 bg-surface px-2.5 py-1">
               <Text className="text-[11px] font-bold uppercase tracking-wider text-primary">
-                {product.category?.name || "Streetwear"}
+                {product.category?.name || "Sản phẩm"}
               </Text>
             </View>
 
@@ -193,7 +195,7 @@ export default function ProductDetailScreen() {
                   isOutOfStock ? "text-red-400" : "text-zinc-300"
                 }`}
               >
-                {isOutOfStock ? "Out of Stock" : `In Stock: ${product.stock}`}
+                {isOutOfStock ? "Hết hàng" : `Còn hàng: ${product.stock}`}
               </Text>
             </View>
           </View>
@@ -215,7 +217,7 @@ export default function ProductDetailScreen() {
               <Text className="text-sm font-bold text-white">
                 {Number(product.averageRating || 0).toFixed(1)}
               </Text>
-              <Text className="text-xs text-zinc-400">({product.totalReviews || 0} reviews)</Text>
+              <Text className="text-xs text-zinc-400">({product.totalReviews || 0} đánh giá)</Text>
             </View>
           </View>
 
@@ -231,10 +233,10 @@ export default function ProductDetailScreen() {
           {/* Product Description */}
           <View>
             <Text className="text-xs font-bold uppercase tracking-wider text-white">
-              Product Description
+              Mô tả sản phẩm
             </Text>
             <Text className="mt-2.5 text-sm leading-6 text-zinc-300">
-              {product.description || "No description available for this item."}
+              {product.description || "Chưa có mô tả cho sản phẩm này."}
             </Text>
           </View>
         </View>

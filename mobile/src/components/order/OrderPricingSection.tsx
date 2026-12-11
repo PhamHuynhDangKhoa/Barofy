@@ -17,7 +17,7 @@ export function OrderPricingSection({ pricing }: OrderPricingSectionProps) {
       <View className="mb-2.5 flex-row items-center gap-1.5">
         <Ionicons name="receipt-outline" size={14} color="#1DB954" />
         <Text className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-          Payment Breakdown
+          Chi tiết thanh toán
         </Text>
       </View>
 
@@ -25,7 +25,7 @@ export function OrderPricingSection({ pricing }: OrderPricingSectionProps) {
       <View className="overflow-hidden rounded-2xl border border-white/10 bg-surface p-4 shadow-sm">
         {/* Merchandise Subtotal */}
         <View className="mb-3 flex-row items-center justify-between">
-          <Text className="text-sm text-zinc-400">Merchandise Subtotal</Text>
+          <Text className="text-sm text-zinc-400">Tiền hàng</Text>
           <Text className="text-sm font-semibold text-white">
             {formatVND(pricing.subtotalAmount)}
           </Text>
@@ -34,10 +34,10 @@ export function OrderPricingSection({ pricing }: OrderPricingSectionProps) {
         {/* Shipping Fee */}
         <View className="mb-3 flex-row items-center justify-between">
           <View className="flex-row items-center gap-1.5">
-            <Text className="text-sm text-zinc-400">Shipping Fee</Text>
+            <Text className="text-sm text-zinc-400">Phí vận chuyển</Text>
             {isFreeShipping && (
               <View className="rounded-full border border-primary/30 bg-primary/20 px-2 py-0.5">
-                <Text className="text-[10px] font-bold text-primary">Free Ship</Text>
+                <Text className="text-[10px] font-bold text-primary">Miễn phí ship</Text>
               </View>
             )}
           </View>
@@ -48,13 +48,13 @@ export function OrderPricingSection({ pricing }: OrderPricingSectionProps) {
 
         {/* Estimated VAT (7%) */}
         <View className="mb-4 flex-row items-center justify-between">
-          <Text className="text-sm text-zinc-400">Estimated VAT (7%)</Text>
+          <Text className="text-sm text-zinc-400">Thuế VAT dự kiến (7%)</Text>
           <Text className="text-sm font-semibold text-white">{formatVND(pricing.taxAmount)}</Text>
         </View>
 
         {/* Total Bill */}
         <View className="flex-row items-center justify-between border-t border-white/10 pt-3">
-          <Text className="text-base font-bold text-white">Total Amount</Text>
+          <Text className="text-base font-bold text-white">Tổng thanh toán</Text>
           <Text className="text-lg font-black tracking-tight text-primary">
             {formatVND(pricing.totalAmount)}
           </Text>

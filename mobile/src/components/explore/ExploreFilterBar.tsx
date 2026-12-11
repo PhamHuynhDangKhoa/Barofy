@@ -16,7 +16,7 @@ export function ExploreFilterBar({
   return (
     <View className="mb-3 mt-3 flex-row items-center justify-between px-4">
       <Text className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-        {itemCount} Items Found
+        {itemCount} sản phẩm
       </Text>
 
       <TouchableOpacity
@@ -25,7 +25,7 @@ export function ExploreFilterBar({
         className="flex-row items-center gap-1.5 rounded-full border border-white/20 bg-surface px-3.5 py-1.5 shadow-sm"
       >
         <Ionicons name="options-outline" size={13} color="#1DB954" />
-        <Text className="text-xs font-bold text-white">Filter & Sort</Text>
+        <Text className="text-xs font-bold text-white">Lọc & Sắp xếp</Text>
         {hasActiveFilter ? (
           <View className="h-1.5 w-1.5 rounded-full bg-primary" />
         ) : (

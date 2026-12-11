@@ -12,11 +12,9 @@ export function BrandFooter() {
 
       {/* Slogan & Copyright */}
       <Text className="mt-1 text-center text-[11px] font-semibold uppercase tracking-wider text-zinc-600">
-        Crafted for the Streets • Urban Culture & Apparel
+        Công nghệ chính hãng • Phụ kiện thông minh
       </Text>
-      <Text className="mt-1 text-[10px] text-zinc-700">
-        © 2026 BAROFY INC. ALL RIGHTS RESERVED.
-      </Text>
+      <Text className="mt-1 text-[10px] text-zinc-700">© 2026 BAROFY. BẢO LƯU MỌI QUYỀN.</Text>
     </View>
   );
 }

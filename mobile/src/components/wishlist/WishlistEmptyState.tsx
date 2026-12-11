@@ -15,10 +15,10 @@ export function WishlistEmptyState() {
 
       {/* Title & Description */}
       <Text className="mt-5 w-full text-center text-xl font-bold text-white">
-        Your wishlist is empty
+        Danh sách yêu thích trống
       </Text>
       <Text className="mt-2 text-center text-sm leading-6 text-zinc-400">
-        {"Save items you love to shop later. Check out our freshest streetwear drops."}
+        Lưu lại các sản phẩm bạn thích để mua sau. Hãy khám phá các thiết bị mới nhất nhé!
       </Text>
 
       {/* CTA Button */}
@@ -28,7 +28,7 @@ export function WishlistEmptyState() {
         className="mt-6 flex-row items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 shadow-md"
       >
         <Ionicons name="compass-outline" size={18} color="#000000" />
-        <Text className="text-sm font-black tracking-wide text-black">Explore Drops</Text>
+        <Text className="text-sm font-black tracking-wide text-black">Khám phá ngay</Text>
       </TouchableOpacity>
     </View>
   );

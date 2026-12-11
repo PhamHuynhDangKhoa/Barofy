@@ -11,8 +11,8 @@ export interface SortOptionItem {
 }
 
 export const ORDER_SORT_OPTIONS: SortOptionItem[] = [
-  { id: "created_at_desc", label: "Placed: Newest" },
-  { id: "created_at_asc", label: "Placed: Oldest" },
-  { id: "updated_at_desc", label: "Recently Updated" },
-  { id: "updated_at_asc", label: "Oldest Updated" },
+  { id: "created_at_desc", label: "Đặt hàng: Mới nhất" },
+  { id: "created_at_asc", label: "Đặt hàng: Cũ nhất" },
+  { id: "updated_at_desc", label: "Cập nhật gần nhất" },
+  { id: "updated_at_asc", label: "Cập nhật lâu nhất" },
 ];

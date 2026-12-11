@@ -71,8 +71,8 @@ export function useToggleWishlist() {
         ]);
         Toast.show({
           type: "success",
-          text1: "Added to Wishlist",
-          text2: "Item added to your wishlist",
+          text1: "Đã thêm vào yêu thích",
+          text2: "Đã lưu vào mục yêu thích",
         });
       } else {
         queryClient.setQueryData<WishlistItemResponse[]>(WISHLIST_QUERY_KEY, (old = []) =>
@@ -80,12 +80,12 @@ export function useToggleWishlist() {
         );
         Toast.show({
           type: "success",
-          text1: "Removed from Wishlist",
-          text2: "Item removed from your wishlist",
+          text1: "Đã bỏ yêu thích",
+          text2: "Đã xóa khỏi mục yêu thích",
         });
       }
     },
-    onError: (error) => handleWishlistError("Wishlist Update Failed", error),
+    onError: (error) => handleWishlistError("Cập nhật yêu thích thất bại", error),
   });
 
   return {
@@ -105,11 +105,11 @@ export function useRemoveFromWishlist() {
       );
       Toast.show({
         type: "success",
-        text1: "Removed from Wishlist",
-        text2: "Item was removed from your wishlist",
+        text1: "Đã xóa khỏi yêu thích",
+        text2: "Đã xóa khỏi mục yêu thích",
       });
     },
-    onError: (error) => handleWishlistError("Delete Failed", error),
+    onError: (error) => handleWishlistError("Xóa thất bại", error),
   });
 
   return {
@@ -131,11 +131,11 @@ export function useRemoveWishlistItems() {
       );
       Toast.show({
         type: "success",
-        text1: "Removed from Wishlist",
-        text2: "Selected items removed from your wishlist",
+        text1: "Đã xóa khỏi yêu thích",
+        text2: "Đã xóa các sản phẩm đã chọn",
       });
     },
-    onError: (error) => handleWishlistError("Delete Failed", error),
+    onError: (error) => handleWishlistError("Xóa thất bại", error),
   });
 
   return {
@@ -154,11 +154,11 @@ export function useClearWishlist() {
       queryClient.setQueryData<WishlistItemResponse[]>(WISHLIST_QUERY_KEY, []);
       Toast.show({
         type: "success",
-        text1: "Wishlist Cleared",
-        text2: "All items removed from your wishlist",
+        text1: "Đã xóa toàn bộ yêu thích",
+        text2: "Đã xóa toàn bộ mục yêu thích",
       });
     },
-    onError: (error) => handleWishlistError("Clear Failed", error),
+    onError: (error) => handleWishlistError("Xóa thất bại", error),
   });
 
   return {

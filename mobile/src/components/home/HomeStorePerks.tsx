@@ -11,23 +11,23 @@ interface PerkItem {
 const STORE_PERKS: PerkItem[] = [
   {
     icon: "flash-outline",
-    title: "Fast Dispatch",
-    desc: "Ships within 24 hours",
+    title: "Giao hàng nhanh",
+    desc: "Xử lý đơn trong 24 giờ",
   },
   {
     icon: "shield-checkmark-outline",
-    title: "100% Authentic",
-    desc: "Certified genuine gear",
+    title: "100% Chính hãng",
+    desc: "Bảo hành chính thức đầy đủ",
   },
   {
     icon: "refresh-outline",
-    title: "7-Day Return",
-    desc: "Hassle-free exchange",
+    title: "Đổi trả 7 ngày",
+    desc: "Hỗ trợ đổi trả dễ dàng",
   },
   {
     icon: "headset-outline",
-    title: "24/7 Support",
-    desc: "Dedicated squad care",
+    title: "Hỗ trợ 24/7",
+    desc: "Tư vấn tận tâm mọi lúc",
   },
 ];
 

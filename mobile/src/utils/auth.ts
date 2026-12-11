@@ -12,7 +12,7 @@ export function executeWithAuth(action: () => void, message: string): void {
   if (!user) {
     Toast.show({
       type: "info",
-      text1: "Sign In Required",
+      text1: "Yêu cầu đăng nhập",
       text2: message,
       onPress: () => router.push("/(auth)/login"),
     });

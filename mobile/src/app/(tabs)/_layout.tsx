@@ -30,28 +30,28 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
+          title: "Trang chủ",
           tabBarIcon: ({ focused }) => <TabBarIcon name="home" focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="explore"
         options={{
-          title: "Explore",
+          title: "Khám phá",
           tabBarIcon: ({ focused }) => <TabBarIcon name="compass" focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="cart"
         options={{
-          title: "Cart",
+          title: "Giỏ hàng",
           tabBarIcon: ({ focused }) => <TabBarIcon name="bag-handle" focused={focused} />,
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
-          title: "Profile",
+          title: "Tài khoản",
           tabBarIcon: ({ focused }) => <TabBarIcon name="person" focused={focused} />,
         }}
       />

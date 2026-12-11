@@ -17,11 +17,11 @@ export function CheckoutItemListSection({ items }: CheckoutItemListSectionProps)
         <View className="flex-row items-center gap-1.5">
           <Ionicons name="bag-handle-outline" size={14} color="#1DB954" />
           <Text className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-            Order Items
+            Sản phẩm đặt mua
           </Text>
         </View>
 
-        <Text className="text-xs text-zinc-500">Review selected</Text>
+        <Text className="text-xs text-zinc-500">Kiểm tra lại</Text>
       </View>
 
       {/* Unified Content Card */}
@@ -63,7 +63,7 @@ export function CheckoutItemListSection({ items }: CheckoutItemListSectionProps)
                   {/* Left Column: Quantity on top, Unit Price directly below */}
                   <View>
                     <Text className="text-xs text-zinc-400">
-                      Quantity: <Text className="font-bold text-white">{item.quantity}</Text>
+                      Số lượng: <Text className="font-bold text-white">{item.quantity}</Text>
                     </Text>
                     <Text className="mt-0.5 text-xs font-semibold text-zinc-400">
                       {formatVND(item.product.price)}

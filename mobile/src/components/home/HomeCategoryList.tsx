@@ -22,9 +22,9 @@ export function HomeCategoryList({
       {/* Section Title Row */}
       <View className="mb-3 flex-row items-center justify-between px-4">
         <View>
-          <Text className="text-lg font-black tracking-tight text-white">Featured Collections</Text>
+          <Text className="text-lg font-black tracking-tight text-white">Danh mục nổi bật</Text>
           <Text className="mt-0.5 text-xs font-medium text-zinc-400">
-            Curated streetwear essentials
+            Thiết bị & phụ kiện tuyển chọn
           </Text>
         </View>
 
@@ -34,7 +34,7 @@ export function HomeCategoryList({
             onPress={onSeeAllPress}
             className="flex-row items-center gap-1 rounded-full border border-white/15 bg-surface px-3 py-1"
           >
-            <Text className="text-xs font-bold text-white">See All</Text>
+            <Text className="text-xs font-bold text-white">Xem tất cả</Text>
             <Ionicons name="arrow-forward" size={12} color="#1DB954" />
           </TouchableOpacity>
         ) : null}
@@ -44,11 +44,11 @@ export function HomeCategoryList({
       {isLoading ? (
         <View className="items-center justify-center py-8">
           <ActivityIndicator size="small" color="#1DB954" />
-          <Text className="mt-2.5 text-xs font-semibold text-zinc-500">Loading collections...</Text>
+          <Text className="mt-2.5 text-xs font-semibold text-zinc-500">Đang tải danh mục...</Text>
         </View>
       ) : categories.length === 0 ? (
         <View className="items-center justify-center py-6">
-          <Text className="text-xs font-semibold text-zinc-500">No collections available</Text>
+          <Text className="text-xs font-semibold text-zinc-500">Chưa có danh mục nào</Text>
         </View>
       ) : (
         /* Horizontal Square Poster Cards */
