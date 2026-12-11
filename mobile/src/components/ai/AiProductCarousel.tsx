@@ -38,7 +38,7 @@ export function AiProductCarousel({ products }: AiProductCarouselProps) {
               key={product.id}
               activeOpacity={0.8}
               onPress={() => router.push(`/product/${product.id}`)}
-              className="w-36"
+              className="w-28"
             >
               {/* Clean Square Thumbnail */}
               <View className="aspect-square w-full overflow-hidden rounded-xl bg-[#1A1A1A]">
@@ -57,15 +57,12 @@ export function AiProductCarousel({ products }: AiProductCarouselProps) {
               </View>
 
               {/* Borderless Details Below Image */}
-              <View className="mt-2 px-0.5">
-                <Text
-                  numberOfLines={2}
-                  className="text-[13px] font-medium leading-[18px] text-zinc-100"
-                >
+              <View className="mt-1.5 px-0.5">
+                <Text numberOfLines={2} className="text-xs font-medium leading-4 text-zinc-100">
                   {product.name}
                 </Text>
 
-                <Text numberOfLines={1} className="mt-1 text-sm font-semibold text-primary">
+                <Text numberOfLines={1} className="mt-1 text-[13px] font-semibold text-primary">
                   {formatVND(product.price)}
                 </Text>
 

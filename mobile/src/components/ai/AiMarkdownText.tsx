@@ -29,9 +29,20 @@ export function AiMarkdownText({ content }: AiMarkdownTextProps) {
         }
 
         if (line.type === "bullet") {
+          const isSubBullet = line.level > 0;
           return (
-            <View key={index} className="flex-row items-start gap-2.5 pl-3">
-              <Text className="text-[15px] leading-[22px] text-primary">•</Text>
+            <View
+              key={index}
+              style={{ paddingLeft: 12 + line.level * 16 }}
+              className="flex-row items-start gap-2.5"
+            >
+              <Text
+                className={`text-[15px] leading-[22px] ${
+                  isSubBullet ? "text-zinc-500" : "text-primary"
+                }`}
+              >
+                {isSubBullet ? "◦" : "•"}
+              </Text>
               <Text className="flex-1 text-[15px] leading-[22px] text-zinc-100">
                 {renderSegments(line.segments)}
               </Text>

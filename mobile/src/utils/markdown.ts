@@ -5,6 +5,7 @@ export interface MarkdownSegment {
 
 export interface MarkdownLine {
   type: "blank" | "bullet" | "paragraph";
+  level: number;
   segments: MarkdownSegment[];
 }
 
@@ -21,13 +22,17 @@ export function parseMarkdown(content: string): MarkdownLine[] {
   return content.split("\n").map((rawLine) => {
     const trimmed = rawLine.trim();
     if (!trimmed) {
-      return { type: "blank", segments: [] };
+      return { type: "blank", level: 0, segments: [] };
     }
 
-    if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
-      return { type: "bullet", segments: parseInlineBold(trimmed.slice(2)) };
+    const leadingSpaces = rawLine.match(/^(\s*)/)?.[1].length ?? 0;
+    const level = Math.min(Math.floor(leadingSpaces / 2), 3);
+
+    if (/^[-*+]\s+/.test(trimmed)) {
+      const bulletContent = trimmed.replace(/^[-*+]\s+/, "");
+      return { type: "bullet", level, segments: parseInlineBold(bulletContent) };
     }
 
-    return { type: "paragraph", segments: parseInlineBold(trimmed) };
+    return { type: "paragraph", level: 0, segments: parseInlineBold(trimmed) };
   });
 }

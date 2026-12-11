@@ -51,4 +51,7 @@ export const API_ENDPOINTS = {
   CONFIG: {
     PRICING: "/configs/pricing",
   },
+  AI: {
+    CHAT: "/ai/rag/chat",
+  },
 } as const;

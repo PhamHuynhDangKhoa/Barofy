@@ -14,13 +14,14 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import Animated, { FadeInDown } from "react-native-reanimated";
-import { aiChatActions, useAiChatStore } from "@/store/useAiChatStore";
+import { useAiChat } from "@/hooks/useAiChat";
 import { AI_QUICK_PROMPTS } from "@/mocks/ai";
 import { AiChatMessage } from "@/types/ai";
 import { AiMarkdownText } from "@/components/ai/AiMarkdownText";
 import { AiProductCarousel } from "@/components/ai/AiProductCarousel";
 import { AiOrderCards } from "@/components/ai/AiOrderCards";
 import { TypingIndicator } from "@/components/ai/TypingIndicator";
+import { formatTime } from "@/utils/format";
 
 export default function AiChatScreen() {
   const router = useRouter();
@@ -30,8 +31,7 @@ export default function AiChatScreen() {
   const [inputText, setInputText] = useState("");
   const [keyboardHeight, setKeyboardHeight] = useState(0);
 
-  const messages = useAiChatStore((state) => state.messages);
-  const isSending = useAiChatStore((state) => state.isSending);
+  const { messages, isSending, sendMessage, resetChat } = useAiChat();
 
   const scrollToBottom = () => {
     setTimeout(() => {
@@ -72,32 +72,46 @@ export default function AiChatScreen() {
     if (!preset) {
       setInputText("");
     }
-    aiChatActions.sendMessage(text);
+    sendMessage(text);
   };
 
   const renderMessageItem = ({ item }: { item: AiChatMessage }) => {
     const isUser = item.role === "USER";
+    const timeLabel = formatTime(item.createdAt);
 
     if (isUser) {
       return (
-        <Animated.View entering={FadeInDown.duration(220)} className="mb-5 items-end">
-          <View className="max-w-[80%] rounded-[20px] rounded-br-[6px] bg-[#1A1A1A] px-4 py-3">
+        <Animated.View entering={FadeInDown.duration(220)} className="mb-2.5 items-end">
+          <View className="max-w-[80%] rounded-[20px] rounded-br-[6px] border border-primary/30 bg-[#153522] px-4 py-3">
             <Text className="text-[15px] leading-[22px] text-zinc-100">{item.content}</Text>
           </View>
+          {Boolean(timeLabel) && (
+            <Text className="mt-1 pr-1 text-[10px] text-zinc-500">{timeLabel}</Text>
+          )}
         </Animated.View>
       );
     }
 
     return (
-      <Animated.View entering={FadeInDown.duration(220)} className="mb-6">
-        <AiMarkdownText content={item.content} />
+      <Animated.View entering={FadeInDown.duration(220)} className="mb-7 items-start">
+        <View className="w-full rounded-[20px] rounded-bl-[6px] border border-white/10 bg-[#1A1A1A] px-4 py-3">
+          <AiMarkdownText content={item.content} />
+        </View>
 
         {item.suggestedProducts && item.suggestedProducts.length > 0 && (
-          <AiProductCarousel products={item.suggestedProducts} />
+          <View className="w-full">
+            <AiProductCarousel products={item.suggestedProducts} />
+          </View>
         )}
 
         {item.suggestedOrders && item.suggestedOrders.length > 0 && (
-          <AiOrderCards orders={item.suggestedOrders} />
+          <View className="w-full">
+            <AiOrderCards orders={item.suggestedOrders} />
+          </View>
+        )}
+
+        {Boolean(timeLabel) && (
+          <Text className="mt-1.5 pl-1 text-[10px] text-zinc-500">{timeLabel}</Text>
         )}
       </Animated.View>
     );
@@ -135,7 +149,7 @@ export default function AiChatScreen() {
             {messages.length > 0 && (
               <TouchableOpacity
                 activeOpacity={0.7}
-                onPress={aiChatActions.resetChat}
+                onPress={resetChat}
                 disabled={isSending}
                 className="h-8 w-8 items-center justify-center rounded-full active:bg-[#242424]"
                 accessibilityLabel="Cuộc trò chuyện mới"
@@ -169,11 +183,15 @@ export default function AiChatScreen() {
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            {/* Minimalist Welcome Heading */}
-            <View className="mb-8 px-1">
-              <Text className="text-[22px] font-bold tracking-tight text-zinc-100">Barofy AI</Text>
-              <Text className="mt-1.5 text-sm leading-5 text-zinc-400">
-                Hỏi mình về sản phẩm, đơn hàng hoặc chính sách cửa hàng.
+            {/* Welcome Heading */}
+            <View className="mb-7 px-1">
+              <View className="flex-row items-center gap-2">
+                <Text className="text-2xl font-black tracking-widest text-zinc-100">BAROFY AI</Text>
+                <View className="h-2 w-2 rounded-full bg-primary" />
+              </View>
+              <Text className="mt-2 text-sm leading-6 text-zinc-400">
+                Chào bạn! Mình là trợ lý mua sắm của Barofy. Bạn cần tư vấn sản phẩm, tra cứu đơn
+                hàng hay xem chính sách nào hôm nay?
               </Text>
             </View>
 
@@ -208,16 +226,16 @@ export default function AiChatScreen() {
           />
         )}
 
-        {/* Unified Pill Input Bar */}
+        {/* Rounded-Square Input Bar */}
         <View
           style={{ paddingBottom: keyboardHeight > 0 ? 20 : Math.max(insets.bottom + 16, 28) }}
           className="px-3 pt-2"
         >
-          <View className="flex-row items-end rounded-3xl bg-[#1A1A1A] py-1.5 pl-4 pr-1.5">
+          <View className="flex-row items-end rounded-2xl border border-white/10 bg-[#1A1A1A] py-1.5 pl-3.5 pr-1.5">
             <TextInput
               value={inputText}
               onChangeText={setInputText}
-              placeholder="Hỏi Barofy AI..."
+              placeholder="Nhắn gì đó cho Barofy AI..."
               placeholderTextColor="#71717A"
               multiline
               maxLength={500}
@@ -228,7 +246,7 @@ export default function AiChatScreen() {
               activeOpacity={0.8}
               disabled={!canSend}
               onPress={() => handleSend()}
-              className={`ml-2 h-9 w-9 items-center justify-center rounded-full ${
+              className={`ml-2 h-9 w-9 items-center justify-center rounded-xl ${
                 canSend ? "bg-primary" : "bg-[#27272A]"
               }`}
               accessibilityLabel="Gửi tin nhắn"

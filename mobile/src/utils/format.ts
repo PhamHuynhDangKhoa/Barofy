@@ -24,3 +24,14 @@ export function formatDateTime(isoString?: string | null): string | null {
     minute: "2-digit",
   });
 }
+
+export function formatTime(isoString?: string | null): string {
+  if (!isoString) return "";
+  const date = new Date(isoString);
+  if (isNaN(date.getTime())) return "";
+
+  return date.toLocaleTimeString("vi-VN", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}

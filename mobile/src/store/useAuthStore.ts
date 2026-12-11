@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { User } from "@/types/auth";
 import { storageService } from "@/services/storage";
 import { queryClient } from "@/libs/queryClient";
+import { aiChatStore } from "@/store/useAiChatStore";
 
 interface AuthState {
   user: User | null;
@@ -18,6 +19,7 @@ export const useAuthStore = create<AuthState>(() => ({
 async function setAuth(user: User, accessToken: string, refreshToken: string): Promise<void> {
   await storageService.setAuthSession(accessToken, refreshToken, user);
   useAuthStore.setState({ user, accessToken, refreshToken });
+  aiChatStore.resetChat();
 }
 
 async function setTokens(accessToken: string, refreshToken: string): Promise<void> {
@@ -29,6 +31,7 @@ async function logout(message?: string): Promise<void> {
   await storageService.clearAuth();
   useAuthStore.setState({ user: null, accessToken: null, refreshToken: null });
   queryClient.clear();
+  aiChatStore.resetChat();
 }
 
 async function initAuth(): Promise<void> {
