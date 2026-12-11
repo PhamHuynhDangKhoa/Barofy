@@ -1,5 +1,6 @@
 import "../global.css";
 import { useEffect } from "react";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { Stack } from "expo-router";
@@ -9,6 +10,7 @@ import { queryClient } from "@/libs/queryClient";
 import Toast from "react-native-toast-message";
 import { toastConfig } from "@/components/common/AppToast";
 import { AppConfirmModal } from "@/components/common/AppConfirmModal";
+import { FloatingAiButton } from "@/components/ai/FloatingAiButton";
 import { THEME } from "@/constants/theme";
 import { authActions } from "@/store/useAuthStore";
 import { CONFIG_QUERY_KEY } from "@/hooks/useConfig";
@@ -39,21 +41,33 @@ export default function Layout() {
   }, []);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <SafeAreaProvider>
-        <ThemeProvider value={navDarkTheme}>
-          <StatusBar style="light" />
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              animation: "slide_from_right",
-              contentStyle: { backgroundColor: THEME.colors.background },
-            }}
-          />
-          <AppConfirmModal />
-          <Toast config={toastConfig} position="top" topOffset={55} />
-        </ThemeProvider>
-      </SafeAreaProvider>
-    </QueryClientProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <QueryClientProvider client={queryClient}>
+        <SafeAreaProvider>
+          <ThemeProvider value={navDarkTheme}>
+            <StatusBar style="light" />
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                animation: "slide_from_right",
+                contentStyle: { backgroundColor: THEME.colors.background },
+              }}
+            >
+              <Stack.Screen
+                name="ai-chat"
+                options={{
+                  presentation: "transparentModal",
+                  animation: "slide_from_bottom",
+                  contentStyle: { backgroundColor: "transparent" },
+                }}
+              />
+            </Stack>
+            <FloatingAiButton />
+            <AppConfirmModal />
+            <Toast config={toastConfig} position="top" topOffset={55} />
+          </ThemeProvider>
+        </SafeAreaProvider>
+      </QueryClientProvider>
+    </GestureHandlerRootView>
   );
 }
