@@ -99,37 +99,8 @@ backend/
     └── test/              # Unit & specification tests
 ```
 
-## Project Status
+## Backend Status
 
 The core backend is largely complete, covering the main e-commerce flows, Stripe checkout and webhooks, Cloudflare R2 media handling, and the LangChain4j AI assistant. Small refinements and a few finishing features are still being added to round out the project.
 
 This repository is also shared as a practical reference for building a Spring Boot backend with RAG and AI tool calling.
-
----
-
-## Contributing
-
-Contributions, bug reports, and improvement ideas are always welcome. This project is open as a learning reference, and any feedback that helps make it cleaner or more reliable is appreciated.
-
-### Reporting Issues & Feedback
-
-If you run into a bug, notice a confusing setup step, or have an idea to improve the backend, feel free to open an **Issue** with clear details or steps to reproduce.
-
-### How to Contribute (Pull Requests)
-
-1. **Fork** the repository.
-2. **Create a branch** for your change (`git checkout -b feat/your-feature-name`).
-3. **Commit** your changes with clear, descriptive messages.
-4. **Push** to your branch and open a **Pull Request** explaining what you changed and why.
-
-### Frontend Repository
-
-Since my main focus is backend development, the companion frontend is moving at a steadier pace—the mobile app is nearly complete, while the web version is planned for later.
-
-If you are interested in seeing how this API connects to the client or want to explore/contribute there as well, check out **[Barofy-Frontend](https://github.com/hogiabao7725/Barofy-Frontend)**.
-
----
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
