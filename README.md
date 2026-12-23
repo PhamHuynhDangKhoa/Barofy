@@ -30,4 +30,4 @@ The backend core and main mobile shopping flows are up and running. Remaining UI
 
 ---
 
-© 2026 Barofy. All rights reserved. Source code is published for portfolio and review purposes only.
+© 2026 Barofy. All rights reserved.
