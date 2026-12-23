@@ -2,6 +2,12 @@
 
 E-commerce platform for tech and smart accessories, organized as a monorepo with a Spring Boot backend, a mobile app, and a planned web admin dashboard.
 
+It brings together a modern backend, a mobile app, and an AI shopping assistant under one roof.
+
+Instead of overcomplicating things, it focuses on the core features an online store actually needs: fast search, safe payments, and reliable order tracking.
+
+Feel free to explore the folders below to see how everything fits together.
+
 ## Repository Structure
 
 ```text
